@@ -2,7 +2,7 @@
 
 Width of graph or cluster label, in inches
 
-type: [double](../attribute-types/double.md)
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double)
 
 _Valid on:_
 

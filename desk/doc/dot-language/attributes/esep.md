@@ -2,9 +2,9 @@
 
 Margin used around polygons for purposes of spline edge routing
 
-type: [addDouble](../attribute-types/addDouble.md) | [addPoint](../attribute-types/addPoint.md), default: `+3`
+type: [addDouble](/docs/d/graph-viz/dot-language/attribute-types/add-double) | [addPoint](/docs/d/graph-viz/dot-language/attribute-types/add-point), default: `+3`
 
-The interpretation is the same as given for [sep](sep.md). `esep` should normally be strictly less than [sep](sep.md).
+The interpretation is the same as given for [sep](/docs/d/graph-viz/dot-language/attributes/sep). `esep` should normally be strictly less than [sep](/docs/d/graph-viz/dot-language/attributes/sep).
 
 _Valid on:_
 

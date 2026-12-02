@@ -2,7 +2,7 @@
 
 Vertical placement of labels for nodes, root graphs and clusters
 
-type: [string](../attribute-types/string.md), default: `"t"` (clusters) , `"b"` (root graphs) , `"c"` (nodes)
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `"t"` (clusters) , `"b"` (root graphs) , `"c"` (nodes)
 
 For graphs and clusters, only `labelloc=t` and `labelloc=b` are allowed, corresponding to placement at the top and bottom, respectively.
 

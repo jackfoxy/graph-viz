@@ -2,7 +2,7 @@
 
 Print guide boxes for debugging
 
-type: [int](../attribute-types/int.md), default: `0`, minimum: `0`
+type: [int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `0`, minimum: `0`
 
 Print guide boxes in PostScript at the beginning of routesplines if `showboxes=1`, or at the end if `showboxes=2`. (Debugging, TB mode only!)
 

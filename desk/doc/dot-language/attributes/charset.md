@@ -2,7 +2,7 @@
 
 Character encoding used when interpreting string input as a text label.
 
-type: [string](../attribute-types/string.md), default: `"UTF-8"`
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `"UTF-8"`
 
 The default value is `"UTF-8"`. The other legal values are:
 
@@ -16,7 +16,7 @@ The `charset` attribute is case-insensitive.
 
 Note that if the character encoding used in the input does not match the `charset` value, the resulting output may be very strange.
 
-It is not possible to use [HTML-like labels](../node-shapes.md#html) in combination with Big-5 encoding.
+It is not possible to use [HTML-like labels](/docs/d/graph-viz/dot-language/node-shapes#html) in combination with Big-5 encoding.
 
 Example
 

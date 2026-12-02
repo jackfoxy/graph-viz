@@ -2,7 +2,7 @@
 
 Font used for text
 
-type: [string](../attribute-types/string.md), default: `"Times-Roman"`
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `"Times-Roman"`
 
 This very much depends on the output format and, for non-bitmap output such as PostScript or SVG, the availability of the font when the graph is displayed or printed. As such, it is best to rely on font faces that are generally available, such as Times-Roman, Helvetica or Courier.
 
@@ -10,7 +10,7 @@ How font names are resolved also depends on the underlying library that handles 
 
 Note that various font attributes, such as weight and slant, can be built into the font name. Unfortunately, the syntax varies depending on which font system is dominant. Thus, using `fontname="times bold italic"` will produce a bold, slanted Times font using Pango, the usual main font library. Alternatively, `fontname="times:italic"` will produce a slanted Times font from fontconfig, while `fontname="times-bold"` will resolve to a bold Times using Quartz. You will need to ascertain which package is used by your Graphviz system and refer to the relevant documentation.
 
-If Graphviz is not built with a high-level font library, fontname will be considered the name of a Type 1 or True Type font file. If you specify `fontname=schlbk`, the tool will look for a file named `schlbk.ttf` or `schlbk.pfa` or `schlbk.pfb` in one of the directories specified by the [fontpath](fontpath.md) attribute. The lookup does support various aliases for the common fonts.
+If Graphviz is not built with a high-level font library, fontname will be considered the name of a Type 1 or True Type font file. If you specify `fontname=schlbk`, the tool will look for a file named `schlbk.ttf` or `schlbk.pfa` or `schlbk.pfb` in one of the directories specified by the [fontpath](/docs/d/graph-viz/dot-language/attributes/fontpath) attribute. The lookup does support various aliases for the common fonts.
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">

@@ -2,7 +2,7 @@
 
 Set style information for components of the graph
 
-type: [style](../attribute-types/style.md), default: `""`
+type: [style](/docs/d/graph-viz/dot-language/attribute-types/style), default: `""`
 
 For cluster subgraphs, if `style="filled"`, the cluster box's background is filled.
 

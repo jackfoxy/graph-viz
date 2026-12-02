@@ -2,7 +2,7 @@
 
 Controls how, and if, edges are represented
 
-type: [bool](../attribute-types/bool.md) | [string](../attribute-types/string.md)
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | [string](/docs/d/graph-viz/dot-language/attribute-types/string)
 
 If `splines=true`, edges are drawn as splines routed around nodes; if `splines=false`, edges are drawn as line segments. If `splines=none` or `splines=""`, no edges are drawn at all.
 
@@ -27,7 +27,7 @@ splines=true
 
 By default, `splines` is unset. How this is interpreted depends on the layout engine. For `dot`, the default is to draw edges as splines. For all other layouts, the default is to draw edges as line segments.
 
-Note that for these latter layouts, if `splines="true"`, this requires non-overlapping nodes (cf. [overlap](overlap.md)). If `fdp` is used for layout and `splines="compound"`, then the edges are drawn to avoid clusters as well as nodes.
+Note that for these latter layouts, if `splines="true"`, this requires non-overlapping nodes (cf. [overlap](/docs/d/graph-viz/dot-language/attributes/overlap)). If `fdp` is used for layout and `splines="compound"`, then the edges are drawn to avoid clusters as well as nodes.
 
 _Valid on:_
 

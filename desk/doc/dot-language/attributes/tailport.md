@@ -2,9 +2,9 @@
 
 Indicates where on the tail node to attach the tail of the edge
 
-type: [portPos](../attribute-types/portPos.md), default: `center`
+type: [portPos](/docs/d/graph-viz/dot-language/attribute-types/port-pos), default: `center`
 
-See [limitation](../attributes.md#undir_note).
+See [limitation](/docs/d/graph-viz/dot-language/attributes#undir_note).
 
 _Valid on:_
 

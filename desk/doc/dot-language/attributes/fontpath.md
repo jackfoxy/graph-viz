@@ -2,7 +2,7 @@
 
 Directory list used by [libgd](https://libgd.github.io/) to search for bitmap fonts
 
-type: [string](../attribute-types/string.md), default: `<system-dependent>`
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `<system-dependent>`
 
 Used if Graphviz was not built with the [fontconfig library](https://www.freedesktop.org/wiki/Software/fontconfig/).
 

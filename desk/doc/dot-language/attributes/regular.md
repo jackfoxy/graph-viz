@@ -2,7 +2,7 @@
 
 If true, force polygon to be regular.
 
-type: [bool](../attribute-types/bool.md), default: `false`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`
 
 If true, the vertices of the polygon will lie on a circle whose center is the center of the node.
 

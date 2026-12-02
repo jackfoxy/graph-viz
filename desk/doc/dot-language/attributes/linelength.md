@@ -2,7 +2,7 @@
 
 How long strings should get before overflowing to next line, for text output.
 
-type: [int](../attribute-types/int.md), default: `128`, minimum: `60`
+type: [int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `128`, minimum: `60`
 
 Example, where an 80-character long string (`"a " * 40`) is broken up onto two lines, when printed as [canonical output](/docs/outputs/canon/):
 

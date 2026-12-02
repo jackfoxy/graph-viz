@@ -16,4 +16,4 @@ Values are:
 
 `smoothType` is a valid type for:
 
-  * [smoothing](../attributes/smoothing.md)
+  * [smoothing](/docs/d/graph-viz/dot-language/attributes/smoothing)

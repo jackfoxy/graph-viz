@@ -14,4 +14,4 @@ Rank constraints on the nodes in a subgraph
 
 `rankType` is a valid type for:
 
-  * [rank](../attributes/rank.md)
+  * [rank](/docs/d/graph-viz/dot-language/attributes/rank)

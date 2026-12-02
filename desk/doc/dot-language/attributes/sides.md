@@ -1,8 +1,8 @@
 # sides
 
-Number of sides when `[shape](shape.md)=polygon`
+Number of sides when `[shape](/docs/d/graph-viz/dot-language/attributes/shape)=polygon`
 
-type: [int](../attribute-types/int.md), default: `4`, minimum: `0`
+type: [int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `4`, minimum: `0`
 
 Example: Polygons with 3-6 sides
 

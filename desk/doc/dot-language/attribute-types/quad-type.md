@@ -14,4 +14,4 @@ Using `"fast"` gives about a 2-4 times overall speedup compared with `"normal"`,
 
 `quadType` is a valid type for:
 
-  * [quadtree](../attributes/quadtree.md)
+  * [quadtree](/docs/d/graph-viz/dot-language/attributes/quadtree)

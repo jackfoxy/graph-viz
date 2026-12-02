@@ -2,7 +2,7 @@
 
 Bounding box of drawing in points
 
-type: [rect](../attribute-types/rect.md)
+type: [rect](/docs/d/graph-viz/dot-language/attribute-types/rect)
 
 _Valid on:_
 

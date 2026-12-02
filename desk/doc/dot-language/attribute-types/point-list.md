@@ -8,4 +8,4 @@ A list of [points](/docs/attr-types/point/)
 
 `pointList` is a valid type for:
 
-  * [vertices](../attributes/vertices.md)
+  * [vertices](/docs/d/graph-viz/dot-language/attributes/vertices)

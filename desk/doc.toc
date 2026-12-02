@@ -4,6 +4,7 @@
   /modal-keys/md           Dialog Keys
   /key-policy/md           Key Policy
 /users-guide/md            Users Guide
+/dot-language/md           DOT Language
 /dot-language              DOT Language Reference
   /graph-attributes/md         Graph Attributes
   /node-shapes/md              Node Shapes

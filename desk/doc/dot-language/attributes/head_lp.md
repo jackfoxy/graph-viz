@@ -2,9 +2,9 @@
 
 Center position of an edge's head label
 
-type: [point](../attribute-types/point.md)
+type: [point](/docs/d/graph-viz/dot-language/attribute-types/point)
 
-[In points](../attributes.md#points).
+[In points](/docs/d/graph-viz/dot-language/attributes#points).
 
 _Valid on:_
 

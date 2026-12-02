@@ -1,2 +1,0 @@
-# arrowType
-

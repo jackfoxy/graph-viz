@@ -2,7 +2,7 @@
 
 normalizes coordinates of final layout
 
-type: [double](../attribute-types/double.md) | [bool](../attribute-types/bool.md), default: `false`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double) | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`
 
 So that the first point is at the origin, and then rotates the layout so that the angle of the first edge is specified by the value of `normalize` in degrees.
 

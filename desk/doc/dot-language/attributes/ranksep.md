@@ -2,7 +2,7 @@
 
 Specifies separation between ranks
 
-type: [double](../attribute-types/double.md) | [doubleList](../attribute-types/doubleList.md), default: `0.5` (dot) , `1.0` (twopi) , minimum: `0.02`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double) | [doubleList](/docs/d/graph-viz/dot-language/attribute-types/double-list), default: `0.5` (dot) , `1.0` (twopi) , minimum: `0.02`
 
 In `dot`, sets the desired rank separation, in inches.
 

@@ -2,7 +2,7 @@
 
 Determines the version of `xdot` used in output
 
-type: [string](../attribute-types/string.md)
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string)
 
 Only used for `xdot` output.
 

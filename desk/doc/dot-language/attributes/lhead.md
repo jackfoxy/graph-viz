@@ -2,9 +2,9 @@
 
 Logical head of an edge
 
-type: [string](../attribute-types/string.md), default: `""`
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`
 
-When [compound](compound.md) is true, if `lhead` is defined and is the name of a cluster containing the real head, the edge is clipped to the boundary of the cluster.
+When [compound](/docs/d/graph-viz/dot-language/attributes/compound) is true, if `lhead` is defined and is the name of a cluster containing the real head, the edge is clipped to the boundary of the cluster.
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -33,7 +33,7 @@ When [compound](compound.md) is true, if `lhead` is defined and is the name of a
 }</code></pre>
 </div>
 
-See [limitation](../attributes.md#undir_note).
+See [limitation](/docs/d/graph-viz/dot-language/attributes#undir_note).
 
 _Valid on:_
 

@@ -2,11 +2,11 @@
 
 Sets direction of graph layout
 
-type: [rankdir](../attribute-types/rankdir.md), default: `TB`
+type: [rankdir](/docs/d/graph-viz/dot-language/attribute-types/rankdir), default: `TB`
 
 For example, if `rankdir="LR"`, and barring cycles, an edge `T -> H;` will go from left to right. By default, graphs are laid out from top to bottom.
 
-This attribute also has a side-effect in determining how record nodes are interpreted. See [record shapes](../node-shapes.md#record).
+This attribute also has a side-effect in determining how record nodes are interpreted. See [record shapes](/docs/d/graph-viz/dot-language/node-shapes#record).
 
 Top to bottom (default)
 

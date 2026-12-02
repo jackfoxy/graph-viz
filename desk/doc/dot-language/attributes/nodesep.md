@@ -2,7 +2,7 @@
 
 In `dot`, `nodesep` specifies the minimum space between two adjacent nodes in the same rank, in inches
 
-type: [double](../attribute-types/double.md), default: `0.25`, minimum: `0.02`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.25`, minimum: `0.02`
 
 For other layouts, `nodesep` affects the spacing between loops on a single node, or multiedges between a pair of nodes.
 

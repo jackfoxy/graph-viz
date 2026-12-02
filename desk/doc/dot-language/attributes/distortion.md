@@ -1,12 +1,12 @@
 # distortion
 
-Distortion factor for `[shape](shape.md)=[polygon](../node-shapes.md#polygon)`
+Distortion factor for `[shape](/docs/d/graph-viz/dot-language/attributes/shape)=[polygon](/docs/d/graph-viz/dot-language/node-shapes#polygon)`
 
-type: [double](../attribute-types/double.md), default: `0.0`, minimum: `-100.0`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.0`, minimum: `-100.0`
 
 Positive values cause top part to be larger than bottom; negative values do the opposite.
 
-See also [skew](skew.md).
+See also [skew](/docs/d/graph-viz/dot-language/attributes/skew).
 
 Example
 

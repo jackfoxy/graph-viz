@@ -2,7 +2,7 @@
 
 Tuning margin of Voronoi technique
 
-type: [double](../attribute-types/double.md), default: `0.05`, minimum: `0.0`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.05`, minimum: `0.0`
 
 Factor to scale up drawing to allow margin for expansion in [Voronoi technique](https://en.wikipedia.org/wiki/Voronoi_diagram). `dim' = (1+2*margin)*dim`.
 

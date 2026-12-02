@@ -2,7 +2,7 @@
 
 Rotates the final layout counter-clockwise by the specified number of degrees
 
-type: [double](../attribute-types/double.md), default: `0`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0`
 
 _Valid on:_
 

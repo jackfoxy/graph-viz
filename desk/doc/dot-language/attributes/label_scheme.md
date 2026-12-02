@@ -2,7 +2,7 @@
 
 Whether to treat a node whose name has the form `|edgelabel|*` as a special node representing an edge label.
 
-type: [int](../attribute-types/int.md), default: `0`, minimum: `0`
+type: [int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `0`, minimum: `0`
 
   * The default, `label_scheme=0`, produces no effect.
   * If `label_scheme=1`, `sfdp` uses a penalty-based method to make that kind of node close to the center of its neighbor.

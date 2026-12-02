@@ -15,4 +15,4 @@ If a spline has points p₁ p₂ p₃ ... pₙ, (n = 1 (mod 3)), the points corr
 
 `splineType` is a valid type for:
 
-  * [pos](../attributes/pos.md)
+  * [pos](/docs/d/graph-viz/dot-language/attributes/pos)

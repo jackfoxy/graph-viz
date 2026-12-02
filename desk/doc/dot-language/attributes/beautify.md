@@ -2,7 +2,7 @@
 
 Whether to draw leaf nodes uniformly in a circle around the root node in sfdp.
 
-type: [bool](../attribute-types/bool.md), default: `false`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`
 
 Whether to try to draw leaf nodes uniformly on a circle around the root node.
 

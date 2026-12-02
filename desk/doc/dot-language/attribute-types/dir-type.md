@@ -19,4 +19,4 @@ For undirected edges `T -- H;`, one of the nodes, usually the righthand one, is 
 
 `dirType` is a valid type for:
 
-  * [dir](../attributes/dir.md)
+  * [dir](/docs/d/graph-viz/dot-language/attributes/dir)

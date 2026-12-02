@@ -2,9 +2,9 @@
 
 Width of node, in inches
 
-type: [double](../attribute-types/double.md), default: `0.75`, minimum: `0.01`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.75`, minimum: `0.01`
 
-This is taken as the initial, minimum width of the node. If [fixedsize](fixedsize.md) is true, this will be the final width of the node. Otherwise, if the node label requires more width to fit, the node's width will be increased to contain the label.
+This is taken as the initial, minimum width of the node. If [fixedsize](/docs/d/graph-viz/dot-language/attributes/fixedsize) is true, this will be the final width of the node. Otherwise, if the node label requires more width to fit, the node's width will be increased to contain the label.
 
 If the output format is `dot`, the value given to `width` will be the final value.
 

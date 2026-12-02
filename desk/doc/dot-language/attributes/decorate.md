@@ -2,7 +2,7 @@
 
 Whether to connect the edge label to the edge with a line
 
-type: [bool](../attribute-types/bool.md), default: `false`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`
 
 If true, attach edge label to edge by a 2-segment polyline, underlining the label, then going to the closest point of spline.
 

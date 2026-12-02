@@ -6,7 +6,7 @@ Port Position: where on a node an edge should be aimed
 
 If a compass point is used, it must have the form `"n","ne","e","se","s","sw","w","nw","c","_"`. This modifies the edge placement to aim for the corresponding compass point on the port or, in the second form where no `portname` is supplied, on the node itself. The compass point `"c"` specifies the center of the node or port. The compass point `"_"` specifies that an appropriate side of the port adjacent to the exterior of the node should be used, if such exists. Otherwise, the center is used. If no compass point is used with a portname, the default value is `"_"`.
 
-This attribute can be attached to an edge using the [headport](../attributes/headport.md) and [tailport](../attributes/tailport.md) attributes, or as part of the edge description as in
+This attribute can be attached to an edge using the [headport](/docs/d/graph-viz/dot-language/attributes/headport) and [tailport](/docs/d/graph-viz/dot-language/attributes/tailport) attributes, or as part of the edge description as in
 [code]
     digraph {
       node1:port1 -> node2:port5:nw;
@@ -19,5 +19,5 @@ Note that it is legal to have a portname the same as one of the compass points. 
 
 `portPos` is a valid type for:
 
-  * [headport](../attributes/headport.md)
-  * [tailport](../attributes/tailport.md)
+  * [headport](/docs/d/graph-viz/dot-language/attributes/headport)
+  * [tailport](/docs/d/graph-viz/dot-language/attributes/tailport)

@@ -2,14 +2,14 @@
 
 Tooltip annotation attached to the tail of an edge
 
-type: [escString](../attribute-types/escString.md), default: `""`
+type: [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`
 
-Used only if the edge has a [tailURL](tail-url.md) attribute.
+Used only if the edge has a [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url) attribute.
 
-  * [edgetooltip](edgetooltip.md).
-  * [headtooltip](headtooltip.md).
-  * [labeltooltip](labeltooltip.md).
-  * [tooltip](tooltip.md).
+  * [edgetooltip](/docs/d/graph-viz/dot-language/attributes/edgetooltip).
+  * [headtooltip](/docs/d/graph-viz/dot-language/attributes/headtooltip).
+  * [labeltooltip](/docs/d/graph-viz/dot-language/attributes/labeltooltip).
+  * [tooltip](/docs/d/graph-viz/dot-language/attributes/tooltip).
 
 _Valid on:_
 

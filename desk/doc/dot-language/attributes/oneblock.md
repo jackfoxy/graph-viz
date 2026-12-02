@@ -2,7 +2,7 @@
 
 Whether to draw circo graphs around one circle.
 
-type: [bool](../attribute-types/bool.md), default: `false`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`
 
 Observe two examples of rendering the same graph:
 

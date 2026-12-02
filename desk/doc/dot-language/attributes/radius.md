@@ -2,9 +2,9 @@
 
 Radius of rounded corners on orthogonal edges
 
-type: [double](../attribute-types/double.md), default: `0`, minimum: `0`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0`, minimum: `0`
 
-Controls the radius of rounded corners on orthogonal edges. This attribute only has an effect when [splines=ortho](splines.md) is set in the graph. When set to a value greater than 0, edge corners are rendered as smooth circular arcs instead of sharp 90-degree angles. The value specifies the radius of the arc in points. A value of 0 (default) produces square corners.
+Controls the radius of rounded corners on orthogonal edges. This attribute only has an effect when [splines=ortho](/docs/d/graph-viz/dot-language/attributes/splines) is set in the graph. When set to a value greater than 0, edge corners are rendered as smooth circular arcs instead of sharp 90-degree angles. The value specifies the radius of the arc in points. A value of 0 (default) produces square corners.
 
 Available from Graphviz version ≥ 14.1.0.
 
@@ -38,7 +38,7 @@ Orthogonal Edges with Rounded Corners
 
 See also:
 
-  * [splines](splines.md)
+  * [splines](/docs/d/graph-viz/dot-language/attributes/splines)
 
 _Valid on:_
 

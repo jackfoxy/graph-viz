@@ -16,10 +16,10 @@ If `seed` is present, it specifies a seed for the random number generator. If `s
 
 If the value is just `"random"`, a time-based seed is chosen.
 
-Note that input positions, specified by a node's [pos](../attributes/pos.md) attribute, are only used when the style is `"random"`.
+Note that input positions, specified by a node's [pos](/docs/d/graph-viz/dot-language/attributes/pos) attribute, are only used when the style is `"random"`.
 
 ## Attributes
 
 `startType` is a valid type for:
 
-  * [start](../attributes/start.md)
+  * [start](/docs/d/graph-viz/dot-language/attributes/start)

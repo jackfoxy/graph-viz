@@ -1,11 +1,11 @@
 # doubleList
 
-List of [doubles](double.md)
+List of [doubles](/docs/d/graph-viz/dot-language/attribute-types/double)
 
-A colon-separated list of [doubles](double.md): `"%f(:%f)*"` where each `%f` is a double.
+A colon-separated list of [doubles](/docs/d/graph-viz/dot-language/attribute-types/double): `"%f(:%f)*"` where each `%f` is a double.
 
 ## Attributes
 
 `doubleList` is a valid type for:
 
-  * [ranksep](../attributes/ranksep.md)
+  * [ranksep](/docs/d/graph-viz/dot-language/attributes/ranksep)

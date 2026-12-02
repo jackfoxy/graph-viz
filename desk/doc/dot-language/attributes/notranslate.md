@@ -2,7 +2,7 @@
 
 Whether to avoid translating layout to the origin point
 
-type: [bool](../attribute-types/bool.md), default: `false`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`
 
 By default, the final layout is translated so that the lower-left corner of the bounding box is at the origin.
 

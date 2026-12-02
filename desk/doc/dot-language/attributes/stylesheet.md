@@ -2,14 +2,14 @@
 
 A URL or pathname specifying an XML style sheet, used in SVG output
 
-type: [string](../attribute-types/string.md), default: `""`
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`
 
-Combine with [class](class.md) to style elements using CSS selectors.
+Combine with [class](/docs/d/graph-viz/dot-language/attributes/class) to style elements using CSS selectors.
 
 See also:
 
-  * [class](class.md)
-  * [id](id.md)
+  * [class](/docs/d/graph-viz/dot-language/attributes/class)
+  * [id](/docs/d/graph-viz/dot-language/attributes/id)
 
 _Valid on:_
 

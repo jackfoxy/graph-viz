@@ -2,11 +2,11 @@
 
 For graphs, this sets x and y margins of canvas, in inches
 
-type: [double](../attribute-types/double.md) | [point](../attribute-types/point.md), default: `<device-dependent>`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double) | [point](/docs/d/graph-viz/dot-language/attribute-types/point), default: `<device-dependent>`
 
 If the margin is a single double, both margins are set equal to the given value.
 
-Note that the margin is not part of the drawing but just empty space left around the drawing. The margin basically corresponds to a translation of drawing, as would be necessary to center a drawing on a page. Nothing is actually drawn in the margin. To actually extend the background of a drawing, see the [pad](pad.md) attribute.
+Note that the margin is not part of the drawing but just empty space left around the drawing. The margin basically corresponds to a translation of drawing, as would be necessary to center a drawing on a page. Nothing is actually drawn in the margin. To actually extend the background of a drawing, see the [pad](/docs/d/graph-viz/dot-language/attributes/pad) attribute.
 
 For clusters, `margin` specifies the space between the nodes in the cluster and the cluster bounding box. By default, this is 8 points.
 

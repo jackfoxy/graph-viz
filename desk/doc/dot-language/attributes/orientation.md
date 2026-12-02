@@ -2,11 +2,11 @@
 
 node shape rotation angle, or graph orientation
 
-type: [double](../attribute-types/double.md) | [string](../attribute-types/string.md), default: `0.0`, `""`, minimum: `-360.0`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double) | [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `0.0`, `""`, minimum: `-360.0`
 
 When used on nodes: Angle, in degrees, to rotate polygon node shapes. For any number of polygon sides, 0 degrees rotation results in a flat base. When used on graphs: If `"[lL]*"`, sets graph orientation to landscape.
 
-Used only if [rotate](rotate.md) is not defined.
+Used only if [rotate](/docs/d/graph-viz/dot-language/attributes/rotate) is not defined.
 
 Node Orientations
 
@@ -50,8 +50,8 @@ Landscape Graph Orientation
 
 See also:
 
-  * [orientation](orientation.md)
-  * [rotate](rotate.md)
+  * [orientation](/docs/d/graph-viz/dot-language/attributes/orientation)
+  * [rotate](/docs/d/graph-viz/dot-language/attributes/rotate)
 
 _Valid on:_
 

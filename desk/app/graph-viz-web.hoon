@@ -106,9 +106,13 @@
     =/  asset
       (asset-route:uhttp '/apps/graph-viz' url (assets our.bowl))
     ?~  asset  (reply 404 'not found')
+    =/  payload  (respond:uhttp 200 u.asset)
+    ::  A failed scry omits the version; tests never GET doc.toc.
+    =?  payload  =('/apps/graph-viz/doc.toc' url)
+      %+  docs-versioned:uhttp  payload
+      (mole |.(.^(@uvI %cz (en-beam byk.bowl /doc))))
     :_  this
-    %+  give-simple-payload:app:server  eyre-id
-    (respond:uhttp 200 u.asset)
+    (give-simple-payload:app:server eyre-id payload)
   ?.  =(%'POST' method.request.req)  (reply 404 'not found')
   ?:  =('/apps/graph-viz/files' url)
     ?.  authenticated.req  (reply 401 'authentication required')

@@ -2,12 +2,12 @@
 
 Tooltip annotation attached to label of an edge
 
-type: [escString](../attribute-types/escString.md), default: `""`
+type: [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`
 
-  * [edgetooltip](edgetooltip.md).
-  * [headtooltip](headtooltip.md).
-  * [tailtooltip](tailtooltip.md).
-  * [tooltip](tooltip.md).
+  * [edgetooltip](/docs/d/graph-viz/dot-language/attributes/edgetooltip).
+  * [headtooltip](/docs/d/graph-viz/dot-language/attributes/headtooltip).
+  * [tailtooltip](/docs/d/graph-viz/dot-language/attributes/tailtooltip).
+  * [tooltip](/docs/d/graph-viz/dot-language/attributes/tooltip).
 
 _Valid on:_
 

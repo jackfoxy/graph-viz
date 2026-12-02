@@ -1,10 +1,10 @@
 # forcelabels
 
-Whether to force placement of all [xlabels](xlabel.md), even if overlapping
+Whether to force placement of all [xlabels](/docs/d/graph-viz/dot-language/attributes/xlabel), even if overlapping
 
-type: [bool](../attribute-types/bool.md), default: `true`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `true`
 
-If true, all [xlabel](xlabel.md) attributes are placed, even if there is some overlap with nodes or other labels.
+If true, all [xlabel](/docs/d/graph-viz/dot-language/attributes/xlabel) attributes are placed, even if there is some overlap with nodes or other labels.
 
 _Valid on:_
 

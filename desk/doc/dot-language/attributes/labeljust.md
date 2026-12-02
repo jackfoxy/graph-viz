@@ -2,7 +2,7 @@
 
 Justification for graph & cluster labels
 
-type: [string](../attribute-types/string.md), default: `"c"`
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `"c"`
 
   * If `labeljust=r`, the label is right-justified within bounding rectangle
   * If `labeljust=l`, left-justified

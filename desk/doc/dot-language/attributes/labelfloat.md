@@ -2,7 +2,7 @@
 
 If true, allows edge labels to be less constrained in position
 
-type: [bool](../attribute-types/bool.md), default: `false`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`
 
 In particular, it may appear on top of other edges.
 

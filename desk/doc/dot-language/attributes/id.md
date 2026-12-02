@@ -2,7 +2,7 @@
 
 Identifier for graph objects
 
-type: [escString](../attribute-types/escString.md), default: `""`
+type: [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`
 
 Allows the graph author to provide an identifier for graph objects which is to be included in the output.
 

@@ -2,7 +2,7 @@
 
 Specifies the expected number of pixels per inch on a display device
 
-type: [double](../attribute-types/double.md), default: `96.0`, minimum: `0.0`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `96.0`, minimum: `0.0`
 
 For `bitmap` output, `dpi` guarantees that text rendering will be done more accurately, both in size and in placement.
 

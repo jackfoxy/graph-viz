@@ -2,7 +2,7 @@
 
 Selects a list of layers to be emitted
 
-type: [layerRange](../attribute-types/layerRange.md), default: `""`
+type: [layerRange](/docs/d/graph-viz/dot-language/attribute-types/layer-range), default: `""`
 
 _Valid on:_
 

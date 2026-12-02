@@ -2,11 +2,11 @@
 
 Preferred edge length, in inches
 
-type: [double](../attribute-types/double.md), default: `1.0` (neato) , `0.3` (fdp)
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1.0` (neato) , `0.3` (fdp)
 
 See also:
 
-  * [minlen](minlen.md)
+  * [minlen](/docs/d/graph-viz/dot-language/attributes/minlen)
 
 _Valid on:_
 

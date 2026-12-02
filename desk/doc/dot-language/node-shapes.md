@@ -4,7 +4,7 @@ There are three main types of shapes : [polygon-based](#polygon), [record-based]
 
 The record-based shape has largely been superseded and greatly generalized by [HTML-like labels](#html). That is, instead of using `shape=record`, one might consider using `shape=none`, `margin=0` and an HTML-like label.
 
-The geometry and style of all node shapes are affected by the node attributes [fixedsize](attributes/fixedsize.md), [fontname](attributes/fontname.md), [fontsize](attributes/fontsize.md), [height](attributes/height.md), [label](attributes/label.md), [style](attributes/style.md) and [width](attributes/width.md).
+The geometry and style of all node shapes are affected by the node attributes [fixedsize](/docs/d/graph-viz/dot-language/attributes/fixedsize), [fontname](/docs/d/graph-viz/dot-language/attributes/fontname), [fontsize](/docs/d/graph-viz/dot-language/attributes/fontsize), [height](/docs/d/graph-viz/dot-language/attributes/height), [label](/docs/d/graph-viz/dot-language/attributes/label), [style](/docs/d/graph-viz/dot-language/attributes/style) and [width](/docs/d/graph-viz/dot-language/attributes/width).
 
 ## Polygon-based Nodes {#polygon}
 
@@ -197,9 +197,9 @@ The possible polygon-based shapes are displayed below.
 
 As the figures suggest, the shapes `rect` and `rectangle` are synonyms for `box`, and `none` is a synonym for `plaintext`. The shape `plain` is similar to these two, except that it also enforces `width=0 height=0 margin=0`, which guarantees that the actual size of the node is entirely determined by the label. This is useful, for example, when using [HTML-like labels](#html). Also, unlike the rest, we have shown these three, as well as `underline`, without `style=filled` to indicate the normal use. If fill were turned on, the label text would appear in a filled rectangle.
 
-The geometries of polygon-based shapes are also affected by the node attributes [regular](attributes/regular.md), [peripheries](attributes/peripheries.md) and [orientation](attributes/orientation.md). If `shape="polygon"`, the attributes [sides](attributes/sides.md), [skew](attributes/skew.md) and [distortion](attributes/distortion.md) are also used. If unset, they default to 4, 0.0 and 0.0, respectively. The point shape is special in that it is only affected by the [peripheries](attributes/peripheries.md), [width](attributes/width.md) and [height](attributes/height.md) attributes.
+The geometries of polygon-based shapes are also affected by the node attributes [regular](/docs/d/graph-viz/dot-language/attributes/regular), [peripheries](/docs/d/graph-viz/dot-language/attributes/peripheries) and [orientation](/docs/d/graph-viz/dot-language/attributes/orientation). If `shape="polygon"`, the attributes [sides](/docs/d/graph-viz/dot-language/attributes/sides), [skew](/docs/d/graph-viz/dot-language/attributes/skew) and [distortion](/docs/d/graph-viz/dot-language/attributes/distortion) are also used. If unset, they default to 4, 0.0 and 0.0, respectively. The point shape is special in that it is only affected by the [peripheries](/docs/d/graph-viz/dot-language/attributes/peripheries), [width](/docs/d/graph-viz/dot-language/attributes/width) and [height](/docs/d/graph-viz/dot-language/attributes/height) attributes.
 
-Normally, the size of a node is determined by smallest width and height needed to contain its label and image, if any, with a margin specified by the [margin](attributes/margin.md) attribute. The width and height must also be at least as large as the sizes specified by the [width](attributes/width.md) and [height](attributes/height.md) attributes, which specify the minimum values for these parameters. See the [fixedsize](attributes/fixedsize.md) attribute for ways of restricting the node size. In particular, if `fixedsize=shape`, the node's shape will be fixed by the [width](attributes/width.md) and [height](attributes/height.md) attributes, and the shape is used for edge termination, but both the shape and label sizes are used preventing node overlap. For example, the following graph:
+Normally, the size of a node is determined by smallest width and height needed to contain its label and image, if any, with a margin specified by the [margin](/docs/d/graph-viz/dot-language/attributes/margin) attribute. The width and height must also be at least as large as the sizes specified by the [width](/docs/d/graph-viz/dot-language/attributes/width) and [height](/docs/d/graph-viz/dot-language/attributes/height) attributes, which specify the minimum values for these parameters. See the [fixedsize](/docs/d/graph-viz/dot-language/attributes/fixedsize) attribute for ways of restricting the node size. In particular, if `fixedsize=shape`, the node's shape will be fixed by the [width](/docs/d/graph-viz/dot-language/attributes/width) and [height](/docs/d/graph-viz/dot-language/attributes/height) attributes, and the shape is used for edge termination, but both the shape and label sizes are used preventing node overlap. For example, the following graph:
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -231,7 +231,7 @@ The shapes: `note`, `tab`, `folder`, `box3d` and `component` were provided by Pa
 
 **NOTE:** There are problems using non-trivial edges (edges with ports or labels) between adjacent nodes on the same rank if one or both nodes has a record shape.
 
-These are specified by shape values of "record" and "Mrecord". The structure of a record-based node is determined by its [label](attributes/label.md), which has the following schema:
+These are specified by shape values of "record" and "Mrecord". The structure of a record-based node is determined by its [label](/docs/d/graph-viz/dot-language/attributes/label), which has the following schema:
 
 _rlabel_ | = | _field_ ( '|' _field_ )*  
 ---|---|---  
@@ -240,11 +240,11 @@ and _fieldId_ | = |  [ '<' _string_ '>'] [ _string_ ]
   
 Braces, vertical bars and angle brackets must be escaped with a backslash character if you wish them to appear as a literal character. Spaces are interpreted as separators between tokens, so they must be escaped if you want spaces in the text.
 
-The first string in _fieldId_ assigns a portname to the field and can be combined with the node name to indicate where to attach an edge to the node. (See [portPos](attribute-types/port-pos.md).) The second string is used as the text for the field; it supports the usual [escape sequences](attribute-types/esc-string.md) `\n`, `\l` and `\r`.
+The first string in _fieldId_ assigns a portname to the field and can be combined with the node name to indicate where to attach an edge to the node. (See [portPos](/docs/d/graph-viz/dot-language/attribute-types/port-pos).) The second string is used as the text for the field; it supports the usual [escape sequences](/docs/d/graph-viz/dot-language/attribute-types/esc-string) `\n`, `\l` and `\r`.
 
 Visually, a record is a box, with fields represented by alternating rows of horizontal or vertical subboxes. The Mrecord shape is identical to a record shape, except that the outermost box has rounded corners. Flipping between horizontal and vertical layouts is done by nesting fields in braces "{...}". The top-level orientation in a record is horizontal. Thus, a record with label "A | B | C | D" will have 4 fields oriented left to right, while "{A | B | C | D}" will have them from top to bottom and "A | { B | C } | D" will have "B" over "C", with "A" to the left and "D" to the right of "B" and "C".
 
-The initial orientation of a record node depends on the [rankdir](attributes/rankdir.md) attribute. If this attribute is `TB` (the default) or `BT`, corresponding to vertical layouts, the top-level fields in a record are displayed horizontally. If, however, this attribute is `LR` or `RL`, corresponding to horizontal layouts, the top-level fields are displayed vertically.
+The initial orientation of a record node depends on the [rankdir](/docs/d/graph-viz/dot-language/attributes/rankdir) attribute. If this attribute is `TB` (the default) or `BT`, corresponding to vertical layouts, the top-level fields in a record are displayed horizontally. If, however, this attribute is `LR` or `RL`, corresponding to horizontal layouts, the top-level fields are displayed vertically.
 
 As an example of a record node, the dot input:
 
@@ -285,7 +285,7 @@ If we change node `struct1` to have shape `Mrecord`, it then looks like:
 
 ## Styles for Nodes
 
-The [style](attributes/style.md) attribute can be used to modify the appearance of a node. At present, there are 8 style values recognized: `filled`, `invisible`, `diagonals`, `rounded`. `dashed`, `dotted`, `solid` and `bold`. As usual, the value of the [style](attributes/style.md) attribute can be a comma-separated list of any of these. If the style contains conflicts (e.g, `style="dotted, solid"`), the last attribute wins.
+The [style](/docs/d/graph-viz/dot-language/attributes/style) attribute can be used to modify the appearance of a node. At present, there are 8 style values recognized: `filled`, `invisible`, `diagonals`, `rounded`. `dashed`, `dotted`, `solid` and `bold`. As usual, the value of the [style](/docs/d/graph-viz/dot-language/attributes/style) attribute can be a comma-separated list of any of these. If the style contains conflicts (e.g, `style="dotted, solid"`), the last attribute wins.
 
 `filled`
     This value indicates that the node's interior should be filled. The color used is the node's `fillcolor` or, if that's not defined, its `color`. For unfilled nodes, the interior of the node is transparent to whatever color is the current graph or cluster background color. Note that `point` shapes are always filled. 
@@ -350,7 +350,7 @@ to produce the figure:
 `solid`
     This style causes the node's border to be drawn as a solid line, which is the default.
 `bold`
-    This style causes the node's border to be drawn as a bold line. See also [penwidth](attributes/penwidth.md).
+    This style causes the node's border to be drawn as a bold line. See also [penwidth](/docs/d/graph-viz/dot-language/attributes/penwidth).
 
 Additional styles may be available with a specific code generator.
 
@@ -360,13 +360,13 @@ Additional styles may be available with a specific code generator.
 
 **NOTE:** One can use `shape=plain` so that the size of the node is totally determined by the label. Otherwise, the node's margin, width and height values may cause the node to be larger, so that edges are clipped away from the label. In effect, `shape=plain` is shorthand for `shape=none width=0 height=0 margin=0`.
 
-If the value of a label attribute ([label](attributes/label.md) for nodes, edges, clusters, and graphs, and the [headlabel](attributes/headlabel.md) and [taillabel](attributes/taillabel.md) attributes of an edge) is given as an [HTML string](../dot-language.md#html-strings), that is, delimited by `<...>` rather than `"..."`, the label is interpreted as an HTML description. At their simplest, such labels can describe multiple lines of variously aligned text as provided by ordinary [string labels](attribute-types/esc-string.md). More generally, the label can specify a table similar to those provided by HTML, with different graphical attributes at each level.
+If the value of a label attribute ([label](/docs/d/graph-viz/dot-language/attributes/label) for nodes, edges, clusters, and graphs, and the [headlabel](/docs/d/graph-viz/dot-language/attributes/headlabel) and [taillabel](/docs/d/graph-viz/dot-language/attributes/taillabel) attributes of an edge) is given as an [HTML string](/docs/d/graph-viz/dot-language#html-strings), that is, delimited by `<...>` rather than `"..."`, the label is interpreted as an HTML description. At their simplest, such labels can describe multiple lines of variously aligned text as provided by ordinary [string labels](/docs/d/graph-viz/dot-language/attribute-types/esc-string). More generally, the label can specify a table similar to those provided by HTML, with different graphical attributes at each level.
 
-As [HTML strings](../dot-language.md#html-strings) are processed like HTML input, any use of the `"`, `&`, `<`, and `>` characters in literal text or in attribute values need to be replaced by the corresponding escape sequence. For example, if you want to use `&` in an `href` value, this should be represented as `&amp;`.
+As [HTML strings](/docs/d/graph-viz/dot-language#html-strings) are processed like HTML input, any use of the `"`, `&`, `<`, and `>` characters in literal text or in attribute values need to be replaced by the corresponding escape sequence. For example, if you want to use `&` in an `href` value, this should be represented as `&amp;`.
 
 **NOTE:** The features and syntax supported by these labels are modeled on HTML. However, there are many aspects that are relevant to Graphviz labels that are not in HTML and, conversely, HTML allows various constructs which are meaningless in Graphviz. We will generally refer to these labels as "HTML labels" rather than the cumbersome "HTML-like labels" but the reader is warned that these are not really HTML. The grammar below describes precisely what Graphviz will accept.
 
-Although HTML labels are not, strictly speaking, a shape, they can be viewed as a generalization of the record shapes described above. In particular, if a node has set its [shape](attribute-types/shape.md) attribute to `none` or `plaintext`, the HTML label will be the node's shape. On the other hand, if the node has any other shape (except `point`), the HTML label will be embedded within the node the same way an ordinary label would be. Adding HTML labels to record-based shapes (record and Mrecord) is discouraged and may lead to unexpected behavior because of their conflicting label schemas and overlapping functionality.
+Although HTML labels are not, strictly speaking, a shape, they can be viewed as a generalization of the record shapes described above. In particular, if a node has set its [shape](/docs/d/graph-viz/dot-language/attribute-types/shape) attribute to `none` or `plaintext`, the HTML label will be the node's shape. On the other hand, if the node has any other shape (except `point`), the HTML label will be embedded within the node the same way an ordinary label would be. Adding HTML labels to record-based shapes (record and Mrecord) is discouraged and may lead to unexpected behavior because of their conflicting label schemas and overlapping functionality.
 
 The following is an abstract grammar for HTML labels. Terminals, corresponding to elements, are shown in bold font, and nonterminals in italics. Square brackets `[ and `]` enclose optional items. Vertical bars `|` separate alternatives. Note that, as in HTML, element and attribute names are case-insensitive. (cf. sections 3.2.1 and 3.2.2 of the [HTML 4.01 specification](http://www.w3.org/TR/html401)).
 
@@ -610,7 +610,7 @@ The contents of a cell are normally aligned as a block. In particular, lines of 
     specifies the space, in points, between cells in a table and between a cell and the table's border. The default is 2. The maximum value is 127.
 
 **COLOR="color"**
-    sets the color of the font within the scope of [\<FONT>...\</FONT>](#font), or the border color of the table or cell within the scope of [\<TABLE>...\</TABLE>](#table), or [\<TD>...</TD>](#td). This color can be overridden by a **_COLOR_** attribute in descendents. By default, the font color is determined by the [fontcolor](attributes/fontcolor.md) attribute of the corresponding node, edge or graph, and the border color is determined by the [color](attributes/color.md) attribute of the corresponding node, edge or graph.
+    sets the color of the font within the scope of [\<FONT>...\</FONT>](#font), or the border color of the table or cell within the scope of [\<TABLE>...\</TABLE>](#table), or [\<TD>...</TD>](#td). This color can be overridden by a **_COLOR_** attribute in descendents. By default, the font color is determined by the [fontcolor](/docs/d/graph-viz/dot-language/attributes/fontcolor) attribute of the corresponding node, edge or graph, and the border color is determined by the [color](/docs/d/graph-viz/dot-language/attributes/color) attribute of the corresponding node, edge or graph.
 
 **COLSPAN="value"**
     specifies the number of columns spanned by the cell. The default is 1. The maximum value is 65535.
@@ -621,7 +621,7 @@ The contents of a cell are normally aligned as a block. In particular, lines of 
     provides general formatting information concerning the columns. At present, the only legal value is `*`, which causes a vertical rule to appear between every cell in every row.
 
 **FACE="fontname"**
-    specifies the font to use within the scope of [\<FONT>...\</FONT>](#font). This can be overridden by a **_FACE_** attribute in descendents. By default, the font name is determined by the [fontname](attributes/fontname.md) attribute of the corresponding node, edge or graph.
+    specifies the font to use within the scope of [\<FONT>...\</FONT>](#font). This can be overridden by a **_FACE_** attribute in descendents. By default, the font name is determined by the [fontname](/docs/d/graph-viz/dot-language/attributes/fontname) attribute of the corresponding node, edge or graph.
 
 <a id="fixedsize"></a>
 
@@ -644,16 +644,16 @@ The contents of a cell are normally aligned as a block. In particular, lines of 
 <a id="href"></a>
 
 **HREF="value"**
-    attaches a URL to the object. Note that the `"value"` is treated as an [escString](attribute-types/esc-string.md) similarly to the [URL](attributes/url.md) attribute.
+    attaches a URL to the object. Note that the `"value"` is treated as an [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) similarly to the [URL](/docs/d/graph-viz/dot-language/attributes/url) attribute.
 
 **ID="value"**
-    allows the user to specify a unique ID for a table or cell. See the [id](attributes/id.md) attribute for more information. Note that the `"value"` is treated as an [escString](attribute-types/esc-string.md) similarly to the [id](attributes/id.md) attribute.
+    allows the user to specify a unique ID for a table or cell. See the [id](/docs/d/graph-viz/dot-language/attributes/id) attribute for more information. Note that the `"value"` is treated as an [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) similarly to the [id](/docs/d/graph-viz/dot-language/attributes/id) attribute.
 
 **POINT-SIZE="value"**
-    sets the size of the font, in points, used within the scope of `\<FONT>...\</FONT>`. This can be overridden by a **_POINT-SIZE_** attribute in descendents. By default, the font size is determined by the [fontsize](attributes/fontsize.md) attribute of the corresponding node, edge or graph.
+    sets the size of the font, in points, used within the scope of `\<FONT>...\</FONT>`. This can be overridden by a **_POINT-SIZE_** attribute in descendents. By default, the font size is determined by the [fontsize](/docs/d/graph-viz/dot-language/attributes/fontsize) attribute of the corresponding node, edge or graph.
 
 **PORT="value"**
-    attaches a portname to the object. (See [portPos](attribute-types/port-pos.md).) This can be used to modify the head or tail of an edge, so that the end attaches directly to the object.
+    attaches a portname to the object. (See [portPos](/docs/d/graph-viz/dot-language/attribute-types/port-pos).) This can be used to modify the head or tail of an edge, so that the end attaches directly to the object.
 
 <a id="rows"></a>
 
@@ -672,7 +672,7 @@ The contents of a cell are normally aligned as a block. In particular, lines of 
   * `TRUE` : scale image uniformly to fit.
   * `WIDTH` : expand image width to fill
   * `HEIGHT` : expand image height to fill
-  * `BOTH` : expand both image width height to fill If this attribute is undefined, the image inherits the [imagescale](attributes/imagescale.md) attribute of the graph object being drawn. As with the [imagescale](attributes/imagescale.md) attribute, if the cell has a fixed size and the image is too large, any offending dimension will be shrunk to fit the space, the scaling being uniform in width and height if _SCALE=`"true"`_. Note that the containing cell's [ALIGN](#align) and [VALIGN](#valign) attributes override an image's [SCALE](#scale) attribute.
+  * `BOTH` : expand both image width height to fill If this attribute is undefined, the image inherits the [imagescale](/docs/d/graph-viz/dot-language/attributes/imagescale) attribute of the graph object being drawn. As with the [imagescale](/docs/d/graph-viz/dot-language/attributes/imagescale) attribute, if the cell has a fixed size and the image is too large, any offending dimension will be shrunk to fit the space, the scaling being uniform in width and height if _SCALE=`"true"`_. Note that the containing cell's [ALIGN](#align) and [VALIGN](#valign) attributes override an image's [SCALE](#scale) attribute.
 
 <a id="sides"></a>
 
@@ -690,12 +690,12 @@ The contents of a cell are normally aligned as a block. In particular, lines of 
 The `RADIAL` attribute indicates a radial gradient fill. See the [BGCOLOR](#bgcolor) and [GRADIENTANGLE](#gradientangle) attributes.
 
 **TARGET="value"**
-    determines which window of the browser is used for the URL if the object has one. See [W3C documentation](http://www.w3.org/TR/html401/present/frames.html#adef-target). Note that the `"value"` is treated as an [escString](attribute-types/esc-string.md) similarly to the [target](attributes/target.md) attribute.
+    determines which window of the browser is used for the URL if the object has one. See [W3C documentation](http://www.w3.org/TR/html401/present/frames.html#adef-target). Note that the `"value"` is treated as an [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) similarly to the [target](/docs/d/graph-viz/dot-language/attributes/target) attribute.
 
 <a id="title"></a>
 
 **TITLE="value"**
-    sets the tooltip annotation attached to the element. This is used only if the element has a [HREF](#href) attribute. Note that the `"value"` is treated as an [escString](attribute-types/esc-string.md) similarly to the [tooltip](attributes/tooltip.md) attribute.
+    sets the tooltip annotation attached to the element. This is used only if the element has a [HREF](#href) attribute. Note that the `"value"` is treated as an [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) similarly to the [tooltip](/docs/d/graph-viz/dot-language/attributes/tooltip) attribute.
 
 **TOOLTIP="value"**
     is an alias for [TITLE](#title).

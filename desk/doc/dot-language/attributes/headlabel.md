@@ -2,9 +2,9 @@
 
 Text label to be placed near head of edge
 
-type: [lblString](../attribute-types/lblString.md), default: `""`
+type: [lblString](/docs/d/graph-viz/dot-language/attribute-types/lbl-string), default: `""`
 
-See [limitation](../attributes.md#undir_note).
+See [limitation](/docs/d/graph-viz/dot-language/attributes#undir_note).
 
 _Valid on:_
 

@@ -1,8 +1,8 @@
 # tail_lp
 
-Position of an edge's tail label, [in points](../attributes.md#points).
+Position of an edge's tail label, [in points](/docs/d/graph-viz/dot-language/attributes#points).
 
-type: [point](../attribute-types/point.md)
+type: [point](/docs/d/graph-viz/dot-language/attribute-types/point)
 
 The position indicates the center of the label.
 

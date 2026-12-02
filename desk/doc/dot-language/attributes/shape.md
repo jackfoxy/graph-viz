@@ -1,8 +1,8 @@
 # shape
 
-Sets the [shape](../node-shapes.md) of a node
+Sets the [shape](/docs/d/graph-viz/dot-language/node-shapes) of a node
 
-type: [shape](../attribute-types/shape.md), default: `ellipse`
+type: [shape](/docs/d/graph-viz/dot-language/attribute-types/shape), default: `ellipse`
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">

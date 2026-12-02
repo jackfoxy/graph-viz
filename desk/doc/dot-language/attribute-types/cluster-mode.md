@@ -10,4 +10,4 @@
 
 `clusterMode` is a valid type for:
 
-  * [clusterrank](../attributes/clusterrank.md)
+  * [clusterrank](/docs/d/graph-viz/dot-language/attributes/clusterrank)

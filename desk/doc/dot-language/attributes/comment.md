@@ -2,7 +2,7 @@
 
 Comments are inserted into output
 
-type: [string](../attribute-types/string.md), default: `""`
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`
 
 Device-dependent.
 

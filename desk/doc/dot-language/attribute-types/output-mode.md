@@ -21,4 +21,4 @@ The order in which nodes and edges are drawn in output.
 
 `outputMode` is a valid type for:
 
-  * [outputorder](../attributes/outputorder.md)
+  * [outputorder](/docs/d/graph-viz/dot-language/attributes/outputorder)

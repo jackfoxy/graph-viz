@@ -2,7 +2,7 @@
 
 Scale factor for mincross (mc) edge crossing minimizer parameters
 
-type: [double](../attribute-types/double.md), default: `1.0`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1.0`
 
 Multiplicative scale factor used to alter the `MinQuit` (default = 8) and `MaxIter` (default = 24) parameters used during crossing minimization.
 

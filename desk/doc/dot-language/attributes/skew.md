@@ -1,12 +1,12 @@
 # skew
 
-Skew factor for `[shape](shape.md)=polygon`
+Skew factor for `[shape](/docs/d/graph-viz/dot-language/attributes/shape)=polygon`
 
-type: [double](../attribute-types/double.md), default: `0.0`, minimum: `-100.0`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.0`, minimum: `-100.0`
 
 Positive values skew top of polygon to right; negative to left.
 
-See also [distortion](distortion.md).
+See also [distortion](/docs/d/graph-viz/dot-language/attributes/distortion).
 
 Example
 

@@ -2,7 +2,7 @@
 
 If `rotate=90`, sets drawing orientation to landscape
 
-type: [int](../attribute-types/int.md), default: `0`
+type: [int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `0`
 
 Rotations
 
@@ -21,8 +21,8 @@ Rotations
 
 See also:
 
-  * [landscape](landscape.md)
-  * [orientation](orientation.md)
+  * [landscape](/docs/d/graph-viz/dot-language/attributes/landscape)
+  * [orientation](/docs/d/graph-viz/dot-language/attributes/orientation)
 
 _Valid on:_
 

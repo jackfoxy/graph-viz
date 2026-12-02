@@ -2,7 +2,7 @@
 
 Color used for text
 
-type: [color](../attribute-types/color.md), default: `black`
+type: [color](/docs/d/graph-viz/dot-language/attribute-types/color), default: `black`
 
 _Valid on:_
 

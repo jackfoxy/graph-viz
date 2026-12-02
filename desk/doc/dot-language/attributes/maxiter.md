@@ -2,7 +2,7 @@
 
 Sets the number of iterations used
 
-type: [int](../attribute-types/int.md), default: `100 * # nodes` (mode == KK) , `200` (mode == major) , `30` (mode == sgd) , `600` (fdp)
+type: [int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `100 * # nodes` (mode == KK) , `200` (mode == major) , `30` (mode == sgd) , `600` (fdp)
 
 _Valid on:_
 

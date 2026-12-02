@@ -19,4 +19,4 @@ For more information on the `xdot` format, see:
 
 `xdot` is a valid type for:
 
-  * [_background](../attributes/background.md)
+  * [_background](/docs/d/graph-viz/dot-language/attributes/background)

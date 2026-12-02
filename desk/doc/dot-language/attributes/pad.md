@@ -2,7 +2,7 @@
 
 Inches to extend the drawing area around the minimal area needed to draw the graph
 
-type: [double](../attribute-types/double.md) | [point](../attribute-types/point.md), default: `0.0555` (4 points)
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double) | [point](/docs/d/graph-viz/dot-language/attribute-types/point), default: `0.0555` (4 points)
 
 If `pad` is a single double, both the x and y pad values are set equal to the given value. This area is part of the drawing and will be filled with the background color, if appropriate.
 

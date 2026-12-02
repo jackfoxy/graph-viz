@@ -2,7 +2,7 @@
 
 Whether the overlap removal algorithm should perform a compression pass to reduce the size of the layout
 
-type: [bool](../attribute-types/bool.md), default: `true`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `true`
 
 _Valid on:_
 
@@ -10,4 +10,4 @@ _Valid on:_
 
 
 
-**Note:** [prism](overlap.md) only.
+**Note:** [prism](/docs/d/graph-viz/dot-language/attributes/overlap) only.

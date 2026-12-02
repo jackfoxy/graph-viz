@@ -2,13 +2,13 @@
 
 Text label attached to objects
 
-type: [lblString](../attribute-types/lblString.md), default: `"\N"` (nodes) , `""` (otherwise)
+type: [lblString](/docs/d/graph-viz/dot-language/attribute-types/lbl-string), default: `"\N"` (nodes) , `""` (otherwise)
 
-If a node's [shape](shape.md) is record, then the label can have a [special format](../node-shapes.md#record) which describes the record layout.
+If a node's [shape](/docs/d/graph-viz/dot-language/attributes/shape) is record, then the label can have a [special format](/docs/d/graph-viz/dot-language/node-shapes#record) which describes the record layout.
 
 Note that a node's default label is `"\N"`, so the node's name or ID becomes its label.
 
-Technically, a node's name can be an HTML string but this will not mean that the node's label will be interpreted as an [HTML-like label](../node-shapes.md#html). This is because the node's actual label is an ordinary string, which will be replaced by the raw bytes stored in the node's name.
+Technically, a node's name can be an HTML string but this will not mean that the node's label will be interpreted as an [HTML-like label](/docs/d/graph-viz/dot-language/node-shapes#html). This is because the node's actual label is an ordinary string, which will be replaced by the raw bytes stored in the node's name.
 
 To get an HTML-like label, the label attribute value itself must be an HTML string.
 

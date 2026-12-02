@@ -2,7 +2,7 @@
 
 If true, use edge concentrators
 
-type: [bool](../attribute-types/bool.md), default: `false`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`
 
 This merges multiedges into a single edge and causes partially parallel edges to share part of their paths. The latter feature is not yet available outside of `dot`.
 Only works for non-contiguous nodes.

@@ -2,11 +2,11 @@
 
 Controls how an image fills its containing node
 
-type: [bool](../attribute-types/bool.md) | [string](../attribute-types/string.md), default: `false`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `false`
 
-In general, the image is given its natural size, (cf. [dpi](dpi.md)), and the node size is made large enough to contain its image, its label, its margin, and its peripheries.
+In general, the image is given its natural size, (cf. [dpi](/docs/d/graph-viz/dot-language/attributes/dpi)), and the node size is made large enough to contain its image, its label, its margin, and its peripheries.
 
-Its width and height will also be at least as large as its minimum [width](width.md) and [height](height.md). If, however, `fixedsize=true`, the width and height attributes specify the exact size of the node.
+Its width and height will also be at least as large as its minimum [width](/docs/d/graph-viz/dot-language/attributes/width) and [height](/docs/d/graph-viz/dot-language/attributes/height). If, however, `fixedsize=true`, the width and height attributes specify the exact size of the node.
 
   * During rendering, in the default case (`imagescale=false`), the image retains its natural size.
   * If `imagescale=true`, the image is uniformly scaled (i.e., its aspect ratio is preserved) to fit inside the node. At least one dimension of the image will be as large as possible given the size of the node.

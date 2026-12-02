@@ -2,7 +2,7 @@
 
 Set the number of dimensions used for rendering
 
-type: [int](../attribute-types/int.md), default: `2`, minimum: `2`
+type: [int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `2`, minimum: `2`
 
 The maximum value allowed is `10`.
 

@@ -2,7 +2,7 @@
 
 Margin to leave around nodes when removing node overlap
 
-type: [addDouble](../attribute-types/addDouble.md) | [addPoint](../attribute-types/addPoint.md), default: `+4`
+type: [addDouble](/docs/d/graph-viz/dot-language/attribute-types/add-double) | [addPoint](/docs/d/graph-viz/dot-language/attribute-types/add-point), default: `+4`
 
 This guarantees a minimal non-zero distance between nodes.
 
@@ -12,7 +12,7 @@ Without a plus sign, the node is scaled by `1 + w` in the x coordinate and `1 + 
 
 If only a single number is given, this is used for both dimensions.
 
-If unset but [esep](esep.md) is defined, the `sep` values will be set to the [esep](esep.md) values divided by `0.8`. If [esep](esep.md) is unset, the default value is used.
+If unset but [esep](/docs/d/graph-viz/dot-language/attributes/esep) is defined, the `sep` values will be set to the [esep](/docs/d/graph-viz/dot-language/attributes/esep) values divided by `0.8`. If [esep](/docs/d/graph-viz/dot-language/attributes/esep) is unset, the default value is used.
 
 Example: No separation
 

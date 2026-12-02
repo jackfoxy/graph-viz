@@ -1,8 +1,8 @@
 # resolution
 
-Synonym for [dpi](dpi.md).
+Synonym for [dpi](/docs/d/graph-viz/dot-language/attributes/dpi).
 
-type: [double](../attribute-types/double.md), default: `96.0`, minimum: `0.0`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `96.0`, minimum: `0.0`
 
 _Valid on:_
 

@@ -2,7 +2,7 @@
 
 During network simplex, the maximum number of edges with negative cut values to search when looking for an edge with minimum cut value.
 
-type: [int](../attribute-types/int.md), default: `30`
+type: [int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `30`
 
 _Valid on:_
 

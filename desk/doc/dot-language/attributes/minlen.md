@@ -2,11 +2,11 @@
 
 Minimum edge length (rank difference between head and tail)
 
-type: [int](../attribute-types/int.md), default: `1`, minimum: `0`
+type: [int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `1`, minimum: `0`
 
 See also:
 
-  * [len](len.md)
+  * [len](/docs/d/graph-viz/dot-language/attributes/len)
 
 _Valid on:_
 

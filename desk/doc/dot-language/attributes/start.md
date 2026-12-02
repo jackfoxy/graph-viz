@@ -2,7 +2,7 @@
 
 Parameter used to determine the initial layout of nodes
 
-type: [startType](../attribute-types/startType.md), default: `""`
+type: [startType](/docs/d/graph-viz/dot-language/attribute-types/start-type), default: `""`
 
 If unset, the nodes are randomly placed in a unit square with the same seed is always used for the random number generator, so the initial placement is repeatable.
 

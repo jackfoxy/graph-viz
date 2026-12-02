@@ -4,19 +4,19 @@
 
 `"%f,%f('!')?"` representing the point `(x,y)`. The optional `'!'` indicates the node position should not change (input-only).
 
-If `[dim](../attributes/dim.md)=3`, `point` may also have the format `"%f,%f,%f('!')?"` to represent the point `(x,y,z)`.
+If `[dim](/docs/d/graph-viz/dot-language/attributes/dim)=3`, `point` may also have the format `"%f,%f,%f('!')?"` to represent the point `(x,y,z)`.
 
 ## Attributes
 
 `point` is a valid type for:
 
-  * [head_lp](../attributes/head_lp.md)
-  * [lp](../attributes/lp.md)
-  * [margin](../attributes/margin.md)
-  * [pad](../attributes/pad.md)
-  * [page](../attributes/page.md)
-  * [pos](../attributes/pos.md)
-  * [scale](../attributes/scale.md)
-  * [size](../attributes/size.md)
-  * [tail_lp](../attributes/tail_lp.md)
-  * [xlp](../attributes/xlp.md)
+  * [head_lp](/docs/d/graph-viz/dot-language/attributes/head_lp)
+  * [lp](/docs/d/graph-viz/dot-language/attributes/lp)
+  * [margin](/docs/d/graph-viz/dot-language/attributes/margin)
+  * [pad](/docs/d/graph-viz/dot-language/attributes/pad)
+  * [page](/docs/d/graph-viz/dot-language/attributes/page)
+  * [pos](/docs/d/graph-viz/dot-language/attributes/pos)
+  * [scale](/docs/d/graph-viz/dot-language/attributes/scale)
+  * [size](/docs/d/graph-viz/dot-language/attributes/size)
+  * [tail_lp](/docs/d/graph-viz/dot-language/attributes/tail_lp)
+  * [xlp](/docs/d/graph-viz/dot-language/attributes/xlp)

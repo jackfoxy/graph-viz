@@ -2,7 +2,7 @@
 
 Controls how an image is positioned within its containing node
 
-type: [string](../attribute-types/string.md), default: `"mc"`
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `"mc"`
 
 `imagepos` only has an effect when the image is smaller than the containing node.
 

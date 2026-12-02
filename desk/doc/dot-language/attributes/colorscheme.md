@@ -2,11 +2,11 @@
 
 A color scheme namespace: the context for interpreting color names
 
-type: [string](../attribute-types/string.md), default: `""`
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`
 
-In particular, if a [color](../attribute-types/color.md) value has form `"xxx"` or `"//xxx"`, then the color `xxx` will be evaluated according to the current color scheme. If no color scheme is set, the standard [X11 naming](../color-names.md#x11) is used.
+In particular, if a [color](/docs/d/graph-viz/dot-language/attribute-types/color) value has form `"xxx"` or `"//xxx"`, then the color `xxx` will be evaluated according to the current color scheme. If no color scheme is set, the standard [X11 naming](/docs/d/graph-viz/dot-language/color-names#x11) is used.
 
-For example, if `colorscheme=oranges9` (from [Brewer color schemes](../color-names.md#brewer)), then `color=7` is interpreted as `color="/oranges9/7"`, the 7th color in the `oranges9` colorscheme.
+For example, if `colorscheme=oranges9` (from [Brewer color schemes](/docs/d/graph-viz/dot-language/color-names#brewer)), then `color=7` is interpreted as `color="/oranges9/7"`, the 7th color in the `oranges9` colorscheme.
 
 Orange Colorscheme
 
@@ -56,7 +56,7 @@ Green Colorscheme
 
 See also:
 
-  * [color](color.md)
+  * [color](/docs/d/graph-viz/dot-language/attributes/color)
 
 _Valid on:_
 

@@ -1,6 +1,6 @@
 # Attributes
 
-Instructions to customise the layout of Graphviz [nodes](node-attributes.md), [edges](edge-attributes.md), [graphs](graph-attributes.md), subgraphs, and [clusters](cluster-attributes.md).
+Instructions to customise the layout of Graphviz [nodes](/docs/d/graph-viz/dot-language/node-attributes), [edges](/docs/d/graph-viz/dot-language/edge-attributes), [graphs](/docs/d/graph-viz/dot-language/graph-attributes), subgraphs, and [clusters](/docs/d/graph-viz/dot-language/cluster-attributes).
 
 The table below describes the attributes used by various Graphviz tools. The table gives the name of the attribute, the graph components (node, edge, etc.) which use the attribute and the type of the attribute (strings representing legal values of that type). Where applicable, the table also gives a default value for the attribute, a minimum allowed setting for numeric attributes, and certain restrictions on the use of the attribute.
 
@@ -34,13 +34,13 @@ Similarly, to set the arrowhead style of an edge `abc -> def`, one would use:
 }</code></pre>
 </div>
 
-Further details concerning the setting of attributes can be found in the description of the [DOT language.](../dot-language.md)
+Further details concerning the setting of attributes can be found in the description of the [DOT language.](/docs/d/graph-viz/dot-language)
 
 At present, most device-independent units are either inches or [points](http://en.wikipedia.org/wiki/Point_\(typography\)), which we take as 72 points per inch.
 
 <a id="undir_note"></a>
 
-**Note:** Some attributes, such as [dir](../dot-language/attributes/dir.md) or [arrowtail](../dot-language/attributes/arrowtail.md), are ambiguous when used in [DOT](../dot-language.md) with an undirected graph since the head and tail of an edge are meaningless. As a convention, the first time an undirected edge appears, the [DOT](../dot-language.md) parser will assign the left node as the tail node and the right node as the head. For example, the edge `A -- B` will have tail `A` and head `B`. It is the user's responsibility to handle such edges consistently. If the edge appears later, in the format
+**Note:** Some attributes, such as [dir](/docs/d/graph-viz/dot-language/attributes/dir) or [arrowtail](/docs/d/graph-viz/dot-language/attributes/arrowtail), are ambiguous when used in [DOT](/docs/d/graph-viz/dot-language) with an undirected graph since the head and tail of an edge are meaningless. As a convention, the first time an undirected edge appears, the [DOT](/docs/d/graph-viz/dot-language) parser will assign the left node as the tail node and the right node as the head. For example, the edge `A -- B` will have tail `A` and head `B`. It is the user's responsibility to handle such edges consistently. If the edge appears later, in the format
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -54,7 +54,7 @@ At present, most device-independent units are either inches or [points](http://e
 }</code></pre>
 </div>
 
-the drawing will attach the tail label to node `A`. To avoid possible confusion when such attributes are required, the user is encouraged to use a directed graph. If it is important to make the graph appear undirected, this can be done using the [dir](../dot-language/attributes/dir.md), [arrowtail](../dot-language/attributes/arrowtail.md) or [arrowhead](../dot-language/attributes/arrowhead.md) attributes.
+the drawing will attach the tail label to node `A`. To avoid possible confusion when such attributes are required, the user is encouraged to use a directed graph. If it is important to make the graph appear undirected, this can be done using the [dir](/docs/d/graph-viz/dot-language/attributes/dir), [arrowtail](/docs/d/graph-viz/dot-language/attributes/arrowtail) or [arrowhead](/docs/d/graph-viz/dot-language/attributes/arrowhead) attributes.
 
 The tools accept standard C representations for `int` and `double` types. For the `bool` type, TRUE values are represented by `true` or `yes` (case-insensitive) and any non-zero integer, and FALSE values by `false` or `no` (case-insensitive) and zero. In addition, there are a variety of specialized types such as `arrowType`, `color`, `point` and `rankdir`. Legal values for these types are given at the end.
 
@@ -62,216 +62,216 @@ The **Used By** column field indicates which graph component(s) the attribute ap
 
 In the **Notes** field, an annotation of _write only_ indicates that the attribute is used for output, and is not used or read by any of the layout programs.
 
-Name | Used By | Type | Default | Minimum | Description, notes  
----|---|---|---|---|---  
-[_background](../dot-language/attributes/background.md) | Graphs | [xdot](../dot-language/attribute-types/xdot.md) | `<none>` |  |  A string in the [xdot` format](../dot-language/attribute-types/xdot.md) specifying an arbitrary background.   
-[area](../dot-language/attributes/area.md) | Nodes, Clusters | [double](../dot-language/attribute-types/double.md) | `1.0` | `>0` |  Indicates the preferred area for a node or empty cluster. [patchwork](/docs/layouts/patchwork/) only.   
-[arrowhead](../dot-language/attributes/arrowhead.md) | Edges | [arrowType](../dot-language/attribute-types/arrow-type.md) | `normal` |  |  Style of arrowhead on the head node of an edge.   
-[arrowsize](../dot-language/attributes/arrowsize.md) | Edges | [double](../dot-language/attribute-types/double.md) | `1.0` | `0.0` |  Multiplicative scale factor for arrowheads.   
-[arrowtail](../dot-language/attributes/arrowtail.md) | Edges | [arrowType](../dot-language/attribute-types/arrow-type.md) | `normal` |  |  Style of arrowhead on the tail node of an edge.   
-[bb](../dot-language/attributes/bb.md) | Clusters, Graphs | [rect](../dot-language/attribute-types/rect.md) |  |  |  Bounding box of drawing in points. write only.   
-[beautify](../dot-language/attributes/beautify.md) | Graphs | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  Whether to draw leaf nodes uniformly in a circle around the root node in sfdp.. [sfdp](/docs/layouts/sfdp/) only.   
-[bgcolor](../dot-language/attributes/bgcolor.md) | Graphs, Clusters | [color](../dot-language/attribute-types/color.md), [colorList](../dot-language/attribute-types/color-list.md) | `<none>` |  |  Canvas background color.   
-[center](../dot-language/attributes/center.md) | Graphs | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  Whether to center the drawing in the output canvas.   
-[charset](../dot-language/attributes/charset.md) | Graphs | [string](../dot-language/attribute-types/string.md) | `"UTF-8"` |  |  Character encoding used when interpreting string input as a text label..   
-[class](../dot-language/attributes/class.md) | Edges, Nodes, Clusters, Graphs | [string](../dot-language/attribute-types/string.md) | `""` |  |  Classnames to attach to the node, edge, graph, or cluster's SVG element. [svg](/docs/outputs/svg/) only.   
-[cluster](../dot-language/attributes/cluster.md) | Clusters, Subgraphs | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  Whether the subgraph is a cluster.   
-[clusterrank](../dot-language/attributes/clusterrank.md) | Graphs | [clusterMode](../dot-language/attribute-types/cluster-mode.md) | `local` |  |  Mode used for handling clusters. [dot](/docs/layouts/dot/) only.   
-[color](../dot-language/attributes/color.md) | Edges, Nodes, Clusters | [color](../dot-language/attribute-types/color.md), [colorList](../dot-language/attribute-types/color-list.md) | `black` |  |  Basic drawing color for graphics, not text.   
-[colorscheme](../dot-language/attributes/colorscheme.md) | Edges, Nodes, Clusters, Graphs | [string](../dot-language/attribute-types/string.md) | `""` |  |  A color scheme namespace: the context for interpreting color names.   
-[comment](../dot-language/attributes/comment.md) | Edges, Nodes, Graphs | [string](../dot-language/attribute-types/string.md) | `""` |  |  Comments are inserted into output.   
-[compound](../dot-language/attributes/compound.md) | Graphs | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  If true, allow edges between clusters. [dot](/docs/layouts/dot/) only.   
-[concentrate](../dot-language/attributes/concentrate.md) | Graphs | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  If true, use edge concentrators.   
-[constraint](../dot-language/attributes/constraint.md) | Edges | [bool](../dot-language/attribute-types/bool.md) | `true` |  |  If false, the edge is not used in ranking the nodes. [dot](/docs/layouts/dot/) only.   
-[Damping](../dot-language/attributes/damping.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `0.99` | `0.0` |  Factor damping force motions.. [neato](/docs/layouts/neato/) only.   
-[decorate](../dot-language/attributes/decorate.md) | Edges | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  Whether to connect the edge label to the edge with a line.   
-[defaultdist](../dot-language/attributes/defaultdist.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `1+(avg. len)*sqrt(|V|)` | `epsilon` |  The distance between nodes in separate connected components. [neato](/docs/layouts/neato/) only.   
-[dim](../dot-language/attributes/dim.md) | Graphs | [int](../dot-language/attribute-types/int.md) | `2` | `2` |  Set the number of dimensions used for the layout. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/) only.   
-[dimen](../dot-language/attributes/dimen.md) | Graphs | [int](../dot-language/attribute-types/int.md) | `2` | `2` |  Set the number of dimensions used for rendering. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/) only.   
-[dir](../dot-language/attributes/dir.md) | Edges | [dirType](../dot-language/attribute-types/dir-type.md) | `forward` (directed)   
-`none` (undirected)  |  |  Edge type for drawing arrowheads.   
-[diredgeconstraints](../dot-language/attributes/diredgeconstraints.md) | Graphs | [string](../dot-language/attribute-types/string.md), [bool](../dot-language/attribute-types/bool.md) | `false` |  |  Whether to constrain most edges to point downwards. [neato](/docs/layouts/neato/) only.   
-[distortion](../dot-language/attributes/distortion.md) | Nodes | [double](../dot-language/attribute-types/double.md) | `0.0` | `-100.0` |  Distortion factor for `[shape](../dot-language/attributes/shape.md)=[polygon](/doc/info/shapes.html#polygon)`.   
-[dpi](../dot-language/attributes/dpi.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `96.0` | `0.0` |  Specifies the expected number of pixels per inch on a display device. bitmap output, [svg](/docs/outputs/svg/) only.   
-[edgehref](../dot-language/attributes/edgehref.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  Synonym for [edgeURL](../dot-language/attributes/edge-url.md). map, [svg](/docs/outputs/svg/) only.   
-[edgetarget](../dot-language/attributes/edgetarget.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `<none>` |  |  Browser window to use for the [edgeURL](../dot-language/attributes/edge-url.md) link. map, [svg](/docs/outputs/svg/) only.   
-[edgetooltip](../dot-language/attributes/edgetooltip.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  Tooltip annotation attached to the non-label part of an edge. [cmap](/docs/outputs/cmap/), [svg](/docs/outputs/svg/) only.   
-[edgeURL](../dot-language/attributes/edge-url.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  The link for the non-label parts of an edge. map, [svg](/docs/outputs/svg/) only.   
-[epsilon](../dot-language/attributes/epsilon.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `.0001 * # nodes` (mode == KK)   
-`.0001` (mode == major)   
-`.01` (mode == sgd)  |  |  Terminating condition. [neato](/docs/layouts/neato/) only.   
-[esep](../dot-language/attributes/esep.md) | Graphs | [addDouble](../dot-language/attribute-types/add-double.md), [addPoint](../dot-language/attribute-types/add-point.md) | `+3` |  |  Margin used around polygons for purposes of spline edge routing. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/), osage, [circo](/docs/layouts/circo/), [twopi](/docs/layouts/twopi/) only.   
-[fillcolor](../dot-language/attributes/fillcolor.md) | Nodes, Edges, Clusters | [color](../dot-language/attribute-types/color.md), [colorList](../dot-language/attribute-types/color-list.md) | `lightgrey` (nodes)   
-`black` (clusters)  |  |  Color used to fill the background of a node or cluster.   
-[fixedsize](../dot-language/attributes/fixedsize.md) | Nodes | [bool](../dot-language/attribute-types/bool.md), [string](../dot-language/attribute-types/string.md) | `false` |  |  Whether to use the specified width and height attributes to choose node size (rather than sizing to fit the node contents).   
-[fontcolor](../dot-language/attributes/fontcolor.md) | Edges, Nodes, Graphs, Clusters | [color](../dot-language/attribute-types/color.md) | `black` |  |  Color used for text.   
-[fontname](../dot-language/attributes/fontname.md) | Edges, Nodes, Graphs, Clusters | [string](../dot-language/attribute-types/string.md) | `"Times-Roman"` |  |  Font used for text.   
-[fontnames](../dot-language/attributes/fontnames.md) | Graphs | [string](../dot-language/attribute-types/string.md) | `""` |  |  Allows user control of how basic fontnames are represented in SVG output. [svg](/docs/outputs/svg/) only.   
-[fontpath](../dot-language/attributes/fontpath.md) | Graphs | [string](../dot-language/attribute-types/string.md) | `<system-dependent>` |  |  Directory list used by [libgd](https://libgd.github.io/) to search for bitmap fonts.   
-[fontsize](../dot-language/attributes/fontsize.md) | Edges, Nodes, Graphs, Clusters | [double](../dot-language/attribute-types/double.md) | `14.0` | `1.0` |  Font size, [in points](/doc/info/attrs.html#points), used for text.   
-[forcelabels](../dot-language/attributes/forcelabels.md) | Graphs | [bool](../dot-language/attribute-types/bool.md) | `true` |  |  Whether to force placement of all [xlabels](../dot-language/attributes/xlabel.md), even if overlapping.   
-[gradientangle](../dot-language/attributes/gradientangle.md) | Nodes, Clusters, Graphs | [int](../dot-language/attribute-types/int.md) | `0` | `0` |  If a gradient fill is being used, this determines the angle of the fill.   
-[group](../dot-language/attributes/group.md) | Nodes | [string](../dot-language/attribute-types/string.md) | `""` |  |  Name for a group of nodes, for bundling edges avoiding crossings.. [dot](/docs/layouts/dot/) only.   
-[head_lp](../dot-language/attributes/head_lp.md) | Edges | [point](../dot-language/attribute-types/point.md) |  |  |  Center position of an edge's head label. write only.   
-[headclip](../dot-language/attributes/headclip.md) | Edges | [bool](../dot-language/attribute-types/bool.md) | `true` |  |  If true, the head of an edge is clipped to the boundary of the head node.   
-[headhref](../dot-language/attributes/headhref.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  Synonym for [headURL](../dot-language/attributes/head-url.md). map, [svg](/docs/outputs/svg/) only.   
-[headlabel](../dot-language/attributes/headlabel.md) | Edges | [lblString](../dot-language/attribute-types/lbl-string.md) | `""` |  |  Text label to be placed near head of edge.   
-[headport](../dot-language/attributes/headport.md) | Edges | [portPos](../dot-language/attribute-types/port-pos.md) | `center` |  |  Indicates where on the head node to attach the head of the edge.   
-[headtarget](../dot-language/attributes/headtarget.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `<none>` |  |  Browser window to use for the [headURL](../dot-language/attributes/head-url.md) link. map, [svg](/docs/outputs/svg/) only.   
-[headtooltip](../dot-language/attributes/headtooltip.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  Tooltip annotation attached to the head of an edge. [cmap](/docs/outputs/cmap/), [svg](/docs/outputs/svg/) only.   
-[headURL](../dot-language/attributes/head-url.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  If defined, `headURL` is output as part of the head label of the edge. map, [svg](/docs/outputs/svg/) only.   
-[height](../dot-language/attributes/height.md) | Nodes | [double](../dot-language/attribute-types/double.md) | `0.5` | `0.02` |  Height of node, in inches.   
-[href](../dot-language/attributes/href.md) | Graphs, Clusters, Nodes, Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  Synonym for [URL](../dot-language/attributes/url.md). map, [postscript](/docs/outputs/ps/), [svg](/docs/outputs/svg/) only.   
-[id](../dot-language/attributes/id.md) | Graphs, Clusters, Nodes, Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  Identifier for graph objects. map, [postscript](/docs/outputs/ps/), [svg](/docs/outputs/svg/) only.   
-[image](../dot-language/attributes/image.md) | Nodes | [string](../dot-language/attribute-types/string.md) | `""` |  |  Gives the name of a file containing an image to be displayed inside a node.   
-[imagepath](../dot-language/attributes/imagepath.md) | Graphs | [string](../dot-language/attribute-types/string.md) | `""` |  |  A list of directories in which to look for image files.   
-[imagepos](../dot-language/attributes/imagepos.md) | Nodes | [string](../dot-language/attribute-types/string.md) | `"mc"` |  |  Controls how an image is positioned within its containing node.   
-[imagescale](../dot-language/attributes/imagescale.md) | Nodes | [bool](../dot-language/attribute-types/bool.md), [string](../dot-language/attribute-types/string.md) | `false` |  |  Controls how an image fills its containing node.   
-[inputscale](../dot-language/attributes/inputscale.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `<none>` |  |  Scales the input [positions](../dot-language/attributes/pos.md) to convert between length units. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/) only.   
-[K](../dot-language/attributes/k.md) | Graphs, Clusters | [double](../dot-language/attribute-types/double.md) | `0.3` | `0` |  Spring constant used in virtual physical model. [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/) only.   
-[label](../dot-language/attributes/label.md) | Edges, Nodes, Graphs, Clusters | [lblString](../dot-language/attribute-types/lbl-string.md) | `"\N"` (nodes)   
-`""` (otherwise)  |  |  Text label attached to objects.   
-[label_scheme](../dot-language/attributes/label_scheme.md) | Graphs | [int](../dot-language/attribute-types/int.md) | `0` | `0` |  Whether to treat a node whose name has the form `|edgelabel|*` as a special node representing an edge label.. [sfdp](/docs/layouts/sfdp/) only.   
-[labelangle](../dot-language/attributes/labelangle.md) | Edges | [double](../dot-language/attribute-types/double.md) | `-25.0` | `-180.0` |  The angle (in degrees) in polar coordinates of the head & tail edge labels..   
-[labeldistance](../dot-language/attributes/labeldistance.md) | Edges | [double](../dot-language/attribute-types/double.md) | `1.0` | `0.0` |  Scaling factor for the distance of [headlabel](../dot-language/attributes/headlabel.md) / [taillabel](../dot-language/attributes/taillabel.md) from the head / tail nodes..   
-[labelfloat](../dot-language/attributes/labelfloat.md) | Edges | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  If true, allows edge labels to be less constrained in position.   
-[labelfontcolor](../dot-language/attributes/labelfontcolor.md) | Edges | [color](../dot-language/attribute-types/color.md) | `black` |  |  Color used for [headlabel](../dot-language/attributes/headlabel.md) and [taillabel](../dot-language/attributes/taillabel.md)..   
-[labelfontname](../dot-language/attributes/labelfontname.md) | Edges | [string](../dot-language/attribute-types/string.md) | `"Times-Roman"` |  |  Font for `headlabel` and `taillabel`.   
-[labelfontsize](../dot-language/attributes/labelfontsize.md) | Edges | [double](../dot-language/attribute-types/double.md) | `14.0` | `1.0` |  Font size of `headlabel` and `taillabel`.   
-[labelhref](../dot-language/attributes/labelhref.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  Synonym for [labelURL](../dot-language/attributes/label-url.md). map, [svg](/docs/outputs/svg/) only.   
-[labeljust](../dot-language/attributes/labeljust.md) | Graphs, Clusters | [string](../dot-language/attribute-types/string.md) | `"c"` |  |  Justification for graph & cluster labels.   
-[labelloc](../dot-language/attributes/labelloc.md) | Nodes, Graphs, Clusters | [string](../dot-language/attribute-types/string.md) | `"t"` (clusters)   
-`"b"` (root graphs)   
-`"c"` (nodes)  |  |  Vertical placement of labels for nodes, root graphs and clusters.   
-[labeltarget](../dot-language/attributes/labeltarget.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `<none>` |  |  Browser window to open [labelURL](../dot-language/attributes/label-url.md) links in. map, [svg](/docs/outputs/svg/) only.   
-[labeltooltip](../dot-language/attributes/labeltooltip.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  Tooltip annotation attached to label of an edge. [cmap](/docs/outputs/cmap/), [svg](/docs/outputs/svg/) only.   
-[labelURL](../dot-language/attributes/label-url.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  If defined, `labelURL` is the link used for the label of an edge. map, [svg](/docs/outputs/svg/) only.   
-[landscape](../dot-language/attributes/landscape.md) | Graphs | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  If true, the graph is rendered in landscape mode.   
-[layer](../dot-language/attributes/layer.md) | Edges, Nodes, Clusters | [layerRange](../dot-language/attribute-types/layer-range.md) | `""` |  |  Specifies layers in which the node, edge or cluster is present.   
-[layerlistsep](../dot-language/attributes/layerlistsep.md) | Graphs | [string](../dot-language/attribute-types/string.md) | `","` |  |  The separator characters used to split attributes of type [layerRange](../dot-language/attribute-types/layer-range.md) into a list of ranges..   
-[layers](../dot-language/attributes/layers.md) | Graphs | [layerList](../dot-language/attribute-types/layer-list.md) | `""` |  |  A linearly ordered list of layer names attached to the graph.   
-[layerselect](../dot-language/attributes/layerselect.md) | Graphs | [layerRange](../dot-language/attribute-types/layer-range.md) | `""` |  |  Selects a list of layers to be emitted.   
-[layersep](../dot-language/attributes/layersep.md) | Graphs | [string](../dot-language/attribute-types/string.md) | `":\t "` |  |  The separator characters for splitting the [layers](../dot-language/attributes/layers.md) attribute into a list of layer names..   
-[layout](../dot-language/attributes/layout.md) | Graphs | [string](../dot-language/attribute-types/string.md) | `""` |  |  Which [layout engine](/docs/layouts/) to use.   
-[len](../dot-language/attributes/len.md) | Edges | [double](../dot-language/attribute-types/double.md) | `1.0` (neato)   
-`0.3` (fdp)  |  |  Preferred edge length, in inches. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/) only.   
-[levels](../dot-language/attributes/levels.md) | Graphs | [int](../dot-language/attribute-types/int.md) | `INT_MAX` | `0.0` |  Number of levels allowed in the multilevel scheme. [sfdp](/docs/layouts/sfdp/) only.   
-[levelsgap](../dot-language/attributes/levelsgap.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `0.0` |  |  strictness of neato level constraints. [neato](/docs/layouts/neato/) only.   
-[lhead](../dot-language/attributes/lhead.md) | Edges | [string](../dot-language/attribute-types/string.md) | `""` |  |  Logical head of an edge. [dot](/docs/layouts/dot/) only.   
-[lheight](../dot-language/attributes/lheight.md) | Graphs, Clusters | [double](../dot-language/attribute-types/double.md) |  |  |  Height of graph or cluster label, in inches. write only.   
-[linelength](../dot-language/attributes/linelength.md) | Graphs | [int](../dot-language/attribute-types/int.md) | `128` | `60` |  How long strings should get before overflowing to next line, for text output..   
-[lp](../dot-language/attributes/lp.md) | Edges, Graphs, Clusters | [point](../dot-language/attribute-types/point.md) |  |  |  Label center position. write only.   
-[ltail](../dot-language/attributes/ltail.md) | Edges | [string](../dot-language/attribute-types/string.md) | `""` |  |  Logical tail of an edge. [dot](/docs/layouts/dot/) only.   
-[lwidth](../dot-language/attributes/lwidth.md) | Graphs, Clusters | [double](../dot-language/attribute-types/double.md) |  |  |  Width of graph or cluster label, in inches. write only.   
-[margin](../dot-language/attributes/margin.md) | Nodes, Clusters, Graphs | [double](../dot-language/attribute-types/double.md), [point](../dot-language/attribute-types/point.md) | `<device-dependent>` |  |  For graphs, this sets x and y margins of canvas, in inches.   
-[maxiter](../dot-language/attributes/maxiter.md) | Graphs | [int](../dot-language/attribute-types/int.md) | `100 * # nodes` (mode == KK)   
-`200` (mode == major)   
-`30` (mode == sgd)   
-`600` (fdp)  |  |  Sets the number of iterations used. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/) only.   
-[mclimit](../dot-language/attributes/mclimit.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `1.0` |  |  Scale factor for mincross (mc) edge crossing minimizer parameters. [dot](/docs/layouts/dot/) only.   
-[mindist](../dot-language/attributes/mindist.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `1.0` | `0.0` |  Specifies the minimum separation between all nodes. [circo](/docs/layouts/circo/) only.   
-[minlen](../dot-language/attributes/minlen.md) | Edges | [int](../dot-language/attribute-types/int.md) | `1` | `0` |  Minimum edge length (rank difference between head and tail). [dot](/docs/layouts/dot/) only.   
-[mode](../dot-language/attributes/mode.md) | Graphs | [string](../dot-language/attribute-types/string.md) | `major` |  |  Technique for optimizing the layout. [neato](/docs/layouts/neato/) only.   
-[model](../dot-language/attributes/model.md) | Graphs | [string](../dot-language/attribute-types/string.md) | `shortpath` |  |  Specifies how the distance matrix is computed for the input graph. [neato](/docs/layouts/neato/) only.   
-[newrank](../dot-language/attributes/newrank.md) | Graphs | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  Whether to use a single global ranking, ignoring clusters. [dot](/docs/layouts/dot/) only.   
-[nodesep](../dot-language/attributes/nodesep.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `0.25` | `0.02` |  In `dot`, `nodesep` specifies the minimum space between two adjacent nodes in the same rank, in inches.   
-[nojustify](../dot-language/attributes/nojustify.md) | Graphs, Clusters, Nodes, Edges | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  Whether to justify multiline text vs the previous text line (rather than the side of the container)..   
-[normalize](../dot-language/attributes/normalize.md) | Graphs | [double](../dot-language/attribute-types/double.md), [bool](../dot-language/attribute-types/bool.md) | `false` |  |  normalizes coordinates of final layout. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/), [twopi](/docs/layouts/twopi/), [circo](/docs/layouts/circo/) only.   
-[notranslate](../dot-language/attributes/notranslate.md) | Graphs | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  Whether to avoid translating layout to the origin point. [neato](/docs/layouts/neato/) only.   
-[nslimit](../dot-language/attributes/nslimit.md) | Graphs | [double](../dot-language/attribute-types/double.md) |  |  |  Sets number of iterations in network simplex applications. [dot](/docs/layouts/dot/) only.   
-[nslimit1](../dot-language/attributes/nslimit1.md) | Graphs | [double](../dot-language/attribute-types/double.md) |  |  |  Sets number of iterations in network simplex applications. [dot](/docs/layouts/dot/) only.   
-[oneblock](../dot-language/attributes/oneblock.md) | Graphs | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  Whether to draw circo graphs around one circle.. [circo](/docs/layouts/circo/) only.   
-[ordering](../dot-language/attributes/ordering.md) | Graphs, Nodes | [string](../dot-language/attribute-types/string.md) | `""` |  |  Constrains the left-to-right ordering of node edges.. [dot](/docs/layouts/dot/) only.   
-[orientation](../dot-language/attributes/orientation.md) | Nodes, Graphs | [double](../dot-language/attribute-types/double.md), [string](../dot-language/attribute-types/string.md) | `0.0`  
-`""` | `-360.0` |  node shape rotation angle, or graph orientation.   
-[outputorder](../dot-language/attributes/outputorder.md) | Graphs | [outputMode](../dot-language/attribute-types/output-mode.md) | `breadthfirst` |  |  Specify order in which nodes and edges are drawn.   
-[overlap](../dot-language/attributes/overlap.md) | Graphs | [string](../dot-language/attribute-types/string.md), [bool](../dot-language/attribute-types/bool.md) | `true` |  |  Determines if and how node overlaps should be removed. [fdp](/docs/layouts/fdp/), [neato](/docs/layouts/neato/), [sfdp](/docs/layouts/sfdp/), [circo](/docs/layouts/circo/), [twopi](/docs/layouts/twopi/) only.   
-[overlap_scaling](../dot-language/attributes/overlap_scaling.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `-4` | `-1e+10` |  Scale layout by factor, to reduce node overlap.. [prism](../dot-language/attributes/overlap.md), [neato](/docs/layouts/neato/), [sfdp](/docs/layouts/sfdp/), [fdp](/docs/layouts/fdp/), [circo](/docs/layouts/circo/), [twopi](/docs/layouts/twopi/) only.   
-[overlap_shrink](../dot-language/attributes/overlap_shrink.md) | Graphs | [bool](../dot-language/attribute-types/bool.md) | `true` |  |  Whether the overlap removal algorithm should perform a compression pass to reduce the size of the layout. [prism](../dot-language/attributes/overlap.md) only.   
-[pack](../dot-language/attributes/pack.md) | Graphs | [bool](../dot-language/attribute-types/bool.md), [int](../dot-language/attribute-types/int.md) | `false` |  |  Whether each connected component of the graph should be laid out separately, and then the graphs packed together..   
-[packmode](../dot-language/attributes/packmode.md) | Graphs | [packMode](../dot-language/attribute-types/pack-mode.md) | `node` |  |  How connected components should be packed.   
-[pad](../dot-language/attributes/pad.md) | Graphs | [double](../dot-language/attribute-types/double.md), [point](../dot-language/attribute-types/point.md) | `0.0555` (4 points) |  |  Inches to extend the drawing area around the minimal area needed to draw the graph.   
-[page](../dot-language/attributes/page.md) | Graphs | [double](../dot-language/attribute-types/double.md), [point](../dot-language/attribute-types/point.md) |  |  |  Width and height of output pages, in inches.   
-[pagedir](../dot-language/attributes/pagedir.md) | Graphs | [pagedir](../dot-language/attribute-types/pagedir.md) | `BL` |  |  The order in which pages are emitted.   
-[pencolor](../dot-language/attributes/pencolor.md) | Clusters | [color](../dot-language/attribute-types/color.md) | `black` |  |  Color used to draw the bounding box around a cluster.   
-[penwidth](../dot-language/attributes/penwidth.md) | Clusters, Nodes, Edges | [double](../dot-language/attribute-types/double.md) | `1.0` | `0.0` |  Specifies the width of the pen, in points, used to draw lines and curves.   
-[peripheries](../dot-language/attributes/peripheries.md) | Nodes, Clusters | [int](../dot-language/attribute-types/int.md) | `<shape default>` (nodes)   
-`1` (clusters)  | `0` |  Set number of peripheries used in polygonal shapes and cluster boundaries.   
-[pin](../dot-language/attributes/pin.md) | Nodes | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  Keeps the node at the node's given input position. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/) only.   
-[pos](../dot-language/attributes/pos.md) | Edges, Nodes | [point](../dot-language/attribute-types/point.md), [splineType](../dot-language/attribute-types/spline-type.md) |  |  |  Position of node, or spline control points. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/) only.   
-[quadtree](../dot-language/attributes/quadtree.md) | Graphs | [quadType](../dot-language/attribute-types/quad-type.md), [bool](../dot-language/attribute-types/bool.md) | `normal` |  |  Quadtree scheme to use. [sfdp](/docs/layouts/sfdp/) only.   
-[quantum](../dot-language/attributes/quantum.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `0.0` | `0.0` |  If `quantum > 0.0`, node label dimensions will be rounded to integral multiples of the quantum.   
-[radius](../dot-language/attributes/radius.md) | Edges | [double](../dot-language/attribute-types/double.md) | `0` | `0` |  Radius of rounded corners on orthogonal edges.   
-[rank](../dot-language/attributes/rank.md) | Subgraphs | [rankType](../dot-language/attribute-types/rank-type.md) |  |  |  Rank constraints on the nodes in a subgraph. [dot](/docs/layouts/dot/) only.   
-[rankdir](../dot-language/attributes/rankdir.md) | Graphs | [rankdir](../dot-language/attribute-types/rankdir.md) | `TB` |  |  Sets direction of graph layout. [dot](/docs/layouts/dot/) only.   
-[ranksep](../dot-language/attributes/ranksep.md) | Graphs | [double](../dot-language/attribute-types/double.md), [doubleList](../dot-language/attribute-types/double-list.md) | `0.5` (dot)   
-`1.0` (twopi)  | `0.02` |  Specifies separation between ranks. [dot](/docs/layouts/dot/), [twopi](/docs/layouts/twopi/) only.   
-[ratio](../dot-language/attributes/ratio.md) | Graphs | [double](../dot-language/attribute-types/double.md), [string](../dot-language/attribute-types/string.md) |  |  |  Sets the aspect ratio (drawing height/drawing width) for the drawing.   
-[rects](../dot-language/attributes/rects.md) | Nodes | [rect](../dot-language/attribute-types/rect.md) |  |  |  Rectangles for fields of records, [in points](/doc/info/attrs.html#points). write only.   
-[regular](../dot-language/attributes/regular.md) | Nodes | [bool](../dot-language/attribute-types/bool.md) | `false` |  |  If true, force polygon to be regular..   
-[remincross](../dot-language/attributes/remincross.md) | Graphs | [bool](../dot-language/attribute-types/bool.md) | `true` |  |  If there are multiple clusters, whether to run edge crossing minimization a second time.. [dot](/docs/layouts/dot/) only.   
-[repulsiveforce](../dot-language/attributes/repulsiveforce.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `1.0` | `0.0` |  The power of the repulsive force used in an extended Fruchterman-Reingold. [sfdp](/docs/layouts/sfdp/) only.   
-[resolution](../dot-language/attributes/resolution.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `96.0` | `0.0` |  Synonym for [dpi](../dot-language/attributes/dpi.md).. bitmap output, [svg](/docs/outputs/svg/) only.   
-[root](../dot-language/attributes/root.md) | Graphs, Nodes | [string](../dot-language/attribute-types/string.md), [bool](../dot-language/attribute-types/bool.md) | `<none>` (graphs)   
-`false` (nodes)  |  |  Specifies nodes to be used as the center of the layout. [twopi](/docs/layouts/twopi/), [circo](/docs/layouts/circo/) only.   
-[rotate](../dot-language/attributes/rotate.md) | Graphs | [int](../dot-language/attribute-types/int.md) | `0` |  |  If `rotate=90`, sets drawing orientation to landscape.   
-[rotation](../dot-language/attributes/rotation.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `0` |  |  Rotates the final layout counter-clockwise by the specified number of degrees. [sfdp](/docs/layouts/sfdp/) only.   
-[samehead](../dot-language/attributes/samehead.md) | Edges | [string](../dot-language/attribute-types/string.md) | `""` |  |  Edges with the same head and the same `samehead` value are aimed at the same point on the head. [dot](/docs/layouts/dot/) only.   
-[sametail](../dot-language/attributes/sametail.md) | Edges | [string](../dot-language/attribute-types/string.md) | `""` |  |  Edges with the same tail and the same `sametail` value are aimed at the same point on the tail.. [dot](/docs/layouts/dot/) only.   
-[samplepoints](../dot-language/attributes/samplepoints.md) | Nodes | [int](../dot-language/attribute-types/int.md) | `8` (output)   
-`20` (overlap and image maps)  |  |  Gives the number of points used for a circle/ellipse node.   
-[scale](../dot-language/attributes/scale.md) | Graphs | [double](../dot-language/attribute-types/double.md), [point](../dot-language/attribute-types/point.md) |  |  |  Scales layout by the given factor after the initial layout. [neato](/docs/layouts/neato/), [twopi](/docs/layouts/twopi/) only.   
-[searchsize](../dot-language/attributes/searchsize.md) | Graphs | [int](../dot-language/attribute-types/int.md) | `30` |  |  During network simplex, the maximum number of edges with negative cut values to search when looking for an edge with minimum cut value.. [dot](/docs/layouts/dot/) only.   
-[sep](../dot-language/attributes/sep.md) | Graphs | [addDouble](../dot-language/attribute-types/add-double.md), [addPoint](../dot-language/attribute-types/add-point.md) | `+4` |  |  Margin to leave around nodes when removing node overlap. [fdp](/docs/layouts/fdp/), [neato](/docs/layouts/neato/), [sfdp](/docs/layouts/sfdp/), osage, [circo](/docs/layouts/circo/), [twopi](/docs/layouts/twopi/) only.   
-[shape](../dot-language/attributes/shape.md) | Nodes | [shape](../dot-language/attribute-types/shape.md) | `ellipse` |  |  Sets the [shape](/doc/info/shapes.html) of a node.   
-[shapefile](../dot-language/attributes/shapefile.md) | Nodes | [string](../dot-language/attribute-types/string.md) | `""` |  |  A file containing user-supplied node content.   
-[showboxes](../dot-language/attributes/showboxes.md) | Edges, Nodes, Graphs | [int](../dot-language/attribute-types/int.md) | `0` | `0` |  Print guide boxes for debugging. [dot](/docs/layouts/dot/) only.   
-[sides](../dot-language/attributes/sides.md) | Nodes | [int](../dot-language/attribute-types/int.md) | `4` | `0` |  Number of sides when `[shape](../dot-language/attributes/shape.md)=polygon`.   
-[size](../dot-language/attributes/size.md) | Graphs | [double](../dot-language/attribute-types/double.md), [point](../dot-language/attribute-types/point.md) |  |  |  Maximum width and height of drawing, in inches.   
-[skew](../dot-language/attributes/skew.md) | Nodes | [double](../dot-language/attribute-types/double.md) | `0.0` | `-100.0` |  Skew factor for `[shape](../dot-language/attributes/shape.md)=polygon`.   
-[smoothing](../dot-language/attributes/smoothing.md) | Graphs | [smoothType](../dot-language/attribute-types/smooth-type.md) | `"none"` |  |  Specifies a post-processing step used to smooth out an uneven distribution of nodes.. [sfdp](/docs/layouts/sfdp/) only.   
-[sortv](../dot-language/attributes/sortv.md) | Graphs, Clusters, Nodes | [int](../dot-language/attribute-types/int.md) | `0` | `0` |  Sort order of graph components for ordering [packmode](../dot-language/attributes/packmode.md) packing..   
-[splines](../dot-language/attributes/splines.md) | Graphs | [bool](../dot-language/attribute-types/bool.md), [string](../dot-language/attribute-types/string.md) |  |  |  Controls how, and if, edges are represented.   
-[start](../dot-language/attributes/start.md) | Graphs | [startType](../dot-language/attribute-types/start-type.md) | `""` |  |  Parameter used to determine the initial layout of nodes. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/) only.   
-[style](../dot-language/attributes/style.md) | Edges, Nodes, Clusters, Graphs | [style](../dot-language/attribute-types/style.md) | `""` |  |  Set style information for components of the graph.   
-[stylesheet](../dot-language/attributes/stylesheet.md) | Graphs | [string](../dot-language/attribute-types/string.md) | `""` |  |  A URL or pathname specifying an XML style sheet, used in SVG output. [svg](/docs/outputs/svg/) only.   
-[tail_lp](../dot-language/attributes/tail_lp.md) | Edges | [point](../dot-language/attribute-types/point.md) |  |  |  Position of an edge's tail label, [in points](/doc/info/attrs.html#points).. write only.   
-[tailclip](../dot-language/attributes/tailclip.md) | Edges | [bool](../dot-language/attribute-types/bool.md) | `true` |  |  If true, the tail of an edge is clipped to the boundary of the tail node.   
-[tailhref](../dot-language/attributes/tailhref.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  Synonym for [tailURL](../dot-language/attributes/tail-url.md).. map, [svg](/docs/outputs/svg/) only.   
-[taillabel](../dot-language/attributes/taillabel.md) | Edges | [lblString](../dot-language/attribute-types/lbl-string.md) | `""` |  |  Text label to be placed near tail of edge.   
-[tailport](../dot-language/attributes/tailport.md) | Edges | [portPos](../dot-language/attribute-types/port-pos.md) | `center` |  |  Indicates where on the tail node to attach the tail of the edge.   
-[tailtarget](../dot-language/attributes/tailtarget.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `<none>` |  |  Browser window to use for the [tailURL](../dot-language/attributes/tail-url.md) link. map, [svg](/docs/outputs/svg/) only.   
-[tailtooltip](../dot-language/attributes/tailtooltip.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  Tooltip annotation attached to the tail of an edge. [cmap](/docs/outputs/cmap/), [svg](/docs/outputs/svg/) only.   
-[tailURL](../dot-language/attributes/tail-url.md) | Edges | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  If defined, `tailURL` is output as part of the tail label of the edge. map, [svg](/docs/outputs/svg/) only.   
-[target](../dot-language/attributes/target.md) | Edges, Nodes, Graphs, Clusters | [escString](../dot-language/attribute-types/esc-string.md), [string](../dot-language/attribute-types/string.md) | `<none>` |  |  If the object has a [URL](../dot-language/attributes/url.md), this attribute determines which window of the browser is used for the URL.. map, [svg](/docs/outputs/svg/) only.   
-[TBbalance](../dot-language/attributes/t-bbalance.md) | Graphs | [string](../dot-language/attribute-types/string.md) | `''` |  |  Which [rank](../dot-language/attributes/rank.md) to move floating (loose) nodes to. [dot](/docs/layouts/dot/) only.   
-[tooltip](../dot-language/attributes/tooltip.md) | Nodes, Edges, Clusters, Graphs | [escString](../dot-language/attribute-types/esc-string.md) | `""` |  |  Tooltip (mouse hover text) attached to the node, edge, cluster, or graph. [cmap](/docs/outputs/cmap/), [svg](/docs/outputs/svg/) only.   
-[truecolor](../dot-language/attributes/truecolor.md) | Graphs | [bool](../dot-language/attribute-types/bool.md) |  |  |  Whether internal bitmap rendering relies on a truecolor color model or uses. bitmap output only.   
-[URL](../dot-language/attributes/url.md) | Edges, Nodes, Graphs, Clusters | [escString](../dot-language/attribute-types/esc-string.md) | `<none>` |  |  Hyperlinks incorporated into device-dependent output. map, [postscript](/docs/outputs/ps/), [svg](/docs/outputs/svg/) only.   
-[vertices](../dot-language/attributes/vertices.md) | Nodes | [pointList](../dot-language/attribute-types/point-list.md) |  |  |  Sets the coordinates of the vertices of the node's polygon, in inches. write only.   
-[viewport](../dot-language/attributes/viewport.md) | Graphs | [viewPort](../dot-language/attribute-types/view-port.md) | `""` |  |  Clipping window on final drawing.   
-[voro_margin](../dot-language/attributes/voro_margin.md) | Graphs | [double](../dot-language/attribute-types/double.md) | `0.05` | `0.0` |  Tuning margin of Voronoi technique. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/), [twopi](/docs/layouts/twopi/), [circo](/docs/layouts/circo/) only.   
-[weight](../dot-language/attributes/weight.md) | Edges | [int](../dot-language/attribute-types/int.md), [double](../dot-language/attribute-types/double.md) | `1` | `0(dot,twopi)`  
-`1(neato,fdp)` |  Weight of edge.   
-[width](../dot-language/attributes/width.md) | Nodes | [double](../dot-language/attribute-types/double.md) | `0.75` | `0.01` |  Width of node, in inches.   
-[xdotversion](../dot-language/attributes/xdotversion.md) | Graphs | [string](../dot-language/attribute-types/string.md) |  |  |  Determines the version of `xdot` used in output. [xdot](/docs/outputs/canon/) only.   
-[xlabel](../dot-language/attributes/xlabel.md) | Edges, Nodes | [lblString](../dot-language/attribute-types/lbl-string.md) | `""` |  |  External label for a node or edge.   
-[xlp](../dot-language/attributes/xlp.md) | Nodes, Edges | [point](../dot-language/attribute-types/point.md) |  |  |  Position of an exterior label, [in points](/doc/info/attrs.html#points). write only.   
-[z](../dot-language/attributes/z.md) | Nodes | [double](../dot-language/attribute-types/double.md) | `0.0` |  |  Z-coordinate value for 3D layouts and displays.   
-  
+Name | Used By | Type | Default | Minimum | Description, notes
+---|---|---|---|---|---
+[_background](/docs/d/graph-viz/dot-language/attributes/background) | Graphs | [xdot](/docs/d/graph-viz/dot-language/attribute-types/xdot) | `<none>` |  |  A string in the [xdot` format](/docs/d/graph-viz/dot-language/attribute-types/xdot) specifying an arbitrary background.
+[area](/docs/d/graph-viz/dot-language/attributes/area) | Nodes, Clusters | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `1.0` | `>0` |  Indicates the preferred area for a node or empty cluster. [patchwork](/docs/layouts/patchwork/) only.
+[arrowhead](/docs/d/graph-viz/dot-language/attributes/arrowhead) | Edges | [arrowType](/docs/d/graph-viz/dot-language/attribute-types/arrow-type) | `normal` |  |  Style of arrowhead on the head node of an edge.
+[arrowsize](/docs/d/graph-viz/dot-language/attributes/arrowsize) | Edges | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `1.0` | `0.0` |  Multiplicative scale factor for arrowheads.
+[arrowtail](/docs/d/graph-viz/dot-language/attributes/arrowtail) | Edges | [arrowType](/docs/d/graph-viz/dot-language/attribute-types/arrow-type) | `normal` |  |  Style of arrowhead on the tail node of an edge.
+[bb](/docs/d/graph-viz/dot-language/attributes/bb) | Clusters, Graphs | [rect](/docs/d/graph-viz/dot-language/attribute-types/rect) |  |  |  Bounding box of drawing in points. write only.
+[beautify](/docs/d/graph-viz/dot-language/attributes/beautify) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  Whether to draw leaf nodes uniformly in a circle around the root node in sfdp.. [sfdp](/docs/layouts/sfdp/) only.
+[bgcolor](/docs/d/graph-viz/dot-language/attributes/bgcolor) | Graphs, Clusters | [color](/docs/d/graph-viz/dot-language/attribute-types/color), [colorList](/docs/d/graph-viz/dot-language/attribute-types/color-list) | `<none>` |  |  Canvas background color.
+[center](/docs/d/graph-viz/dot-language/attributes/center) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  Whether to center the drawing in the output canvas.
+[charset](/docs/d/graph-viz/dot-language/attributes/charset) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `"UTF-8"` |  |  Character encoding used when interpreting string input as a text label..
+[class](/docs/d/graph-viz/dot-language/attributes/class) | Edges, Nodes, Clusters, Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  Classnames to attach to the node, edge, graph, or cluster's SVG element. [svg](/docs/outputs/svg/) only.
+[cluster](/docs/d/graph-viz/dot-language/attributes/cluster) | Clusters, Subgraphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  Whether the subgraph is a cluster.
+[clusterrank](/docs/d/graph-viz/dot-language/attributes/clusterrank) | Graphs | [clusterMode](/docs/d/graph-viz/dot-language/attribute-types/cluster-mode) | `local` |  |  Mode used for handling clusters. [dot](/docs/layouts/dot/) only.
+[color](/docs/d/graph-viz/dot-language/attributes/color) | Edges, Nodes, Clusters | [color](/docs/d/graph-viz/dot-language/attribute-types/color), [colorList](/docs/d/graph-viz/dot-language/attribute-types/color-list) | `black` |  |  Basic drawing color for graphics, not text.
+[colorscheme](/docs/d/graph-viz/dot-language/attributes/colorscheme) | Edges, Nodes, Clusters, Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  A color scheme namespace: the context for interpreting color names.
+[comment](/docs/d/graph-viz/dot-language/attributes/comment) | Edges, Nodes, Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  Comments are inserted into output.
+[compound](/docs/d/graph-viz/dot-language/attributes/compound) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  If true, allow edges between clusters. [dot](/docs/layouts/dot/) only.
+[concentrate](/docs/d/graph-viz/dot-language/attributes/concentrate) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  If true, use edge concentrators.
+[constraint](/docs/d/graph-viz/dot-language/attributes/constraint) | Edges | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `true` |  |  If false, the edge is not used in ranking the nodes. [dot](/docs/layouts/dot/) only.
+[Damping](/docs/d/graph-viz/dot-language/attributes/damping) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `0.99` | `0.0` |  Factor damping force motions.. [neato](/docs/layouts/neato/) only.
+[decorate](/docs/d/graph-viz/dot-language/attributes/decorate) | Edges | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  Whether to connect the edge label to the edge with a line.
+[defaultdist](/docs/d/graph-viz/dot-language/attributes/defaultdist) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `1+(avg. len)*sqrt(|V|)` | `epsilon` |  The distance between nodes in separate connected components. [neato](/docs/layouts/neato/) only.
+[dim](/docs/d/graph-viz/dot-language/attributes/dim) | Graphs | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `2` | `2` |  Set the number of dimensions used for the layout. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/) only.
+[dimen](/docs/d/graph-viz/dot-language/attributes/dimen) | Graphs | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `2` | `2` |  Set the number of dimensions used for rendering. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/) only.
+[dir](/docs/d/graph-viz/dot-language/attributes/dir) | Edges | [dirType](/docs/d/graph-viz/dot-language/attribute-types/dir-type) | `forward` (directed)
+`none` (undirected)  |  |  Edge type for drawing arrowheads.
+[diredgeconstraints](/docs/d/graph-viz/dot-language/attributes/diredgeconstraints) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string), [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  Whether to constrain most edges to point downwards. [neato](/docs/layouts/neato/) only.
+[distortion](/docs/d/graph-viz/dot-language/attributes/distortion) | Nodes | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `0.0` | `-100.0` |  Distortion factor for `[shape](/docs/d/graph-viz/dot-language/attributes/shape)=[polygon](/doc/info/shapes.html#polygon)`.
+[dpi](/docs/d/graph-viz/dot-language/attributes/dpi) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `96.0` | `0.0` |  Specifies the expected number of pixels per inch on a display device. bitmap output, [svg](/docs/outputs/svg/) only.
+[edgehref](/docs/d/graph-viz/dot-language/attributes/edgehref) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  Synonym for [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url). map, [svg](/docs/outputs/svg/) only.
+[edgetarget](/docs/d/graph-viz/dot-language/attributes/edgetarget) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `<none>` |  |  Browser window to use for the [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url) link. map, [svg](/docs/outputs/svg/) only.
+[edgetooltip](/docs/d/graph-viz/dot-language/attributes/edgetooltip) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  Tooltip annotation attached to the non-label part of an edge. [cmap](/docs/outputs/cmap/), [svg](/docs/outputs/svg/) only.
+[edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  The link for the non-label parts of an edge. map, [svg](/docs/outputs/svg/) only.
+[epsilon](/docs/d/graph-viz/dot-language/attributes/epsilon) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `.0001 * # nodes` (mode == KK)
+`.0001` (mode == major)
+`.01` (mode == sgd)  |  |  Terminating condition. [neato](/docs/layouts/neato/) only.
+[esep](/docs/d/graph-viz/dot-language/attributes/esep) | Graphs | [addDouble](/docs/d/graph-viz/dot-language/attribute-types/add-double), [addPoint](/docs/d/graph-viz/dot-language/attribute-types/add-point) | `+3` |  |  Margin used around polygons for purposes of spline edge routing. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/), osage, [circo](/docs/layouts/circo/), [twopi](/docs/layouts/twopi/) only.
+[fillcolor](/docs/d/graph-viz/dot-language/attributes/fillcolor) | Nodes, Edges, Clusters | [color](/docs/d/graph-viz/dot-language/attribute-types/color), [colorList](/docs/d/graph-viz/dot-language/attribute-types/color-list) | `lightgrey` (nodes)
+`black` (clusters)  |  |  Color used to fill the background of a node or cluster.
+[fixedsize](/docs/d/graph-viz/dot-language/attributes/fixedsize) | Nodes | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `false` |  |  Whether to use the specified width and height attributes to choose node size (rather than sizing to fit the node contents).
+[fontcolor](/docs/d/graph-viz/dot-language/attributes/fontcolor) | Edges, Nodes, Graphs, Clusters | [color](/docs/d/graph-viz/dot-language/attribute-types/color) | `black` |  |  Color used for text.
+[fontname](/docs/d/graph-viz/dot-language/attributes/fontname) | Edges, Nodes, Graphs, Clusters | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `"Times-Roman"` |  |  Font used for text.
+[fontnames](/docs/d/graph-viz/dot-language/attributes/fontnames) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  Allows user control of how basic fontnames are represented in SVG output. [svg](/docs/outputs/svg/) only.
+[fontpath](/docs/d/graph-viz/dot-language/attributes/fontpath) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `<system-dependent>` |  |  Directory list used by [libgd](https://libgd.github.io/) to search for bitmap fonts.
+[fontsize](/docs/d/graph-viz/dot-language/attributes/fontsize) | Edges, Nodes, Graphs, Clusters | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `14.0` | `1.0` |  Font size, [in points](/doc/info/attrs.html#points), used for text.
+[forcelabels](/docs/d/graph-viz/dot-language/attributes/forcelabels) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `true` |  |  Whether to force placement of all [xlabels](/docs/d/graph-viz/dot-language/attributes/xlabel), even if overlapping.
+[gradientangle](/docs/d/graph-viz/dot-language/attributes/gradientangle) | Nodes, Clusters, Graphs | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `0` | `0` |  If a gradient fill is being used, this determines the angle of the fill.
+[group](/docs/d/graph-viz/dot-language/attributes/group) | Nodes | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  Name for a group of nodes, for bundling edges avoiding crossings.. [dot](/docs/layouts/dot/) only.
+[head_lp](/docs/d/graph-viz/dot-language/attributes/head_lp) | Edges | [point](/docs/d/graph-viz/dot-language/attribute-types/point) |  |  |  Center position of an edge's head label. write only.
+[headclip](/docs/d/graph-viz/dot-language/attributes/headclip) | Edges | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `true` |  |  If true, the head of an edge is clipped to the boundary of the head node.
+[headhref](/docs/d/graph-viz/dot-language/attributes/headhref) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  Synonym for [headURL](/docs/d/graph-viz/dot-language/attributes/head-url). map, [svg](/docs/outputs/svg/) only.
+[headlabel](/docs/d/graph-viz/dot-language/attributes/headlabel) | Edges | [lblString](/docs/d/graph-viz/dot-language/attribute-types/lbl-string) | `""` |  |  Text label to be placed near head of edge.
+[headport](/docs/d/graph-viz/dot-language/attributes/headport) | Edges | [portPos](/docs/d/graph-viz/dot-language/attribute-types/port-pos) | `center` |  |  Indicates where on the head node to attach the head of the edge.
+[headtarget](/docs/d/graph-viz/dot-language/attributes/headtarget) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `<none>` |  |  Browser window to use for the [headURL](/docs/d/graph-viz/dot-language/attributes/head-url) link. map, [svg](/docs/outputs/svg/) only.
+[headtooltip](/docs/d/graph-viz/dot-language/attributes/headtooltip) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  Tooltip annotation attached to the head of an edge. [cmap](/docs/outputs/cmap/), [svg](/docs/outputs/svg/) only.
+[headURL](/docs/d/graph-viz/dot-language/attributes/head-url) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  If defined, `headURL` is output as part of the head label of the edge. map, [svg](/docs/outputs/svg/) only.
+[height](/docs/d/graph-viz/dot-language/attributes/height) | Nodes | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `0.5` | `0.02` |  Height of node, in inches.
+[href](/docs/d/graph-viz/dot-language/attributes/href) | Graphs, Clusters, Nodes, Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  Synonym for [URL](/docs/d/graph-viz/dot-language/attributes/url). map, [postscript](/docs/outputs/ps/), [svg](/docs/outputs/svg/) only.
+[id](/docs/d/graph-viz/dot-language/attributes/id) | Graphs, Clusters, Nodes, Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  Identifier for graph objects. map, [postscript](/docs/outputs/ps/), [svg](/docs/outputs/svg/) only.
+[image](/docs/d/graph-viz/dot-language/attributes/image) | Nodes | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  Gives the name of a file containing an image to be displayed inside a node.
+[imagepath](/docs/d/graph-viz/dot-language/attributes/imagepath) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  A list of directories in which to look for image files.
+[imagepos](/docs/d/graph-viz/dot-language/attributes/imagepos) | Nodes | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `"mc"` |  |  Controls how an image is positioned within its containing node.
+[imagescale](/docs/d/graph-viz/dot-language/attributes/imagescale) | Nodes | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `false` |  |  Controls how an image fills its containing node.
+[inputscale](/docs/d/graph-viz/dot-language/attributes/inputscale) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `<none>` |  |  Scales the input [positions](/docs/d/graph-viz/dot-language/attributes/pos) to convert between length units. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/) only.
+[K](/docs/d/graph-viz/dot-language/attributes/k) | Graphs, Clusters | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `0.3` | `0` |  Spring constant used in virtual physical model. [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/) only.
+[label](/docs/d/graph-viz/dot-language/attributes/label) | Edges, Nodes, Graphs, Clusters | [lblString](/docs/d/graph-viz/dot-language/attribute-types/lbl-string) | `"\N"` (nodes)
+`""` (otherwise)  |  |  Text label attached to objects.
+[label_scheme](/docs/d/graph-viz/dot-language/attributes/label_scheme) | Graphs | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `0` | `0` |  Whether to treat a node whose name has the form `|edgelabel|*` as a special node representing an edge label.. [sfdp](/docs/layouts/sfdp/) only.
+[labelangle](/docs/d/graph-viz/dot-language/attributes/labelangle) | Edges | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `-25.0` | `-180.0` |  The angle (in degrees) in polar coordinates of the head & tail edge labels..
+[labeldistance](/docs/d/graph-viz/dot-language/attributes/labeldistance) | Edges | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `1.0` | `0.0` |  Scaling factor for the distance of [headlabel](/docs/d/graph-viz/dot-language/attributes/headlabel) / [taillabel](/docs/d/graph-viz/dot-language/attributes/taillabel) from the head / tail nodes..
+[labelfloat](/docs/d/graph-viz/dot-language/attributes/labelfloat) | Edges | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  If true, allows edge labels to be less constrained in position.
+[labelfontcolor](/docs/d/graph-viz/dot-language/attributes/labelfontcolor) | Edges | [color](/docs/d/graph-viz/dot-language/attribute-types/color) | `black` |  |  Color used for [headlabel](/docs/d/graph-viz/dot-language/attributes/headlabel) and [taillabel](/docs/d/graph-viz/dot-language/attributes/taillabel)..
+[labelfontname](/docs/d/graph-viz/dot-language/attributes/labelfontname) | Edges | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `"Times-Roman"` |  |  Font for `headlabel` and `taillabel`.
+[labelfontsize](/docs/d/graph-viz/dot-language/attributes/labelfontsize) | Edges | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `14.0` | `1.0` |  Font size of `headlabel` and `taillabel`.
+[labelhref](/docs/d/graph-viz/dot-language/attributes/labelhref) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  Synonym for [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url). map, [svg](/docs/outputs/svg/) only.
+[labeljust](/docs/d/graph-viz/dot-language/attributes/labeljust) | Graphs, Clusters | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `"c"` |  |  Justification for graph & cluster labels.
+[labelloc](/docs/d/graph-viz/dot-language/attributes/labelloc) | Nodes, Graphs, Clusters | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `"t"` (clusters)
+`"b"` (root graphs)
+`"c"` (nodes)  |  |  Vertical placement of labels for nodes, root graphs and clusters.
+[labeltarget](/docs/d/graph-viz/dot-language/attributes/labeltarget) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `<none>` |  |  Browser window to open [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url) links in. map, [svg](/docs/outputs/svg/) only.
+[labeltooltip](/docs/d/graph-viz/dot-language/attributes/labeltooltip) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  Tooltip annotation attached to label of an edge. [cmap](/docs/outputs/cmap/), [svg](/docs/outputs/svg/) only.
+[labelURL](/docs/d/graph-viz/dot-language/attributes/label-url) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  If defined, `labelURL` is the link used for the label of an edge. map, [svg](/docs/outputs/svg/) only.
+[landscape](/docs/d/graph-viz/dot-language/attributes/landscape) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  If true, the graph is rendered in landscape mode.
+[layer](/docs/d/graph-viz/dot-language/attributes/layer) | Edges, Nodes, Clusters | [layerRange](/docs/d/graph-viz/dot-language/attribute-types/layer-range) | `""` |  |  Specifies layers in which the node, edge or cluster is present.
+[layerlistsep](/docs/d/graph-viz/dot-language/attributes/layerlistsep) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `","` |  |  The separator characters used to split attributes of type [layerRange](/docs/d/graph-viz/dot-language/attribute-types/layer-range) into a list of ranges..
+[layers](/docs/d/graph-viz/dot-language/attributes/layers) | Graphs | [layerList](/docs/d/graph-viz/dot-language/attribute-types/layer-list) | `""` |  |  A linearly ordered list of layer names attached to the graph.
+[layerselect](/docs/d/graph-viz/dot-language/attributes/layerselect) | Graphs | [layerRange](/docs/d/graph-viz/dot-language/attribute-types/layer-range) | `""` |  |  Selects a list of layers to be emitted.
+[layersep](/docs/d/graph-viz/dot-language/attributes/layersep) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `":\t "` |  |  The separator characters for splitting the [layers](/docs/d/graph-viz/dot-language/attributes/layers) attribute into a list of layer names..
+[layout](/docs/d/graph-viz/dot-language/attributes/layout) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  Which [layout engine](/docs/layouts/) to use.
+[len](/docs/d/graph-viz/dot-language/attributes/len) | Edges | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `1.0` (neato)
+`0.3` (fdp)  |  |  Preferred edge length, in inches. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/) only.
+[levels](/docs/d/graph-viz/dot-language/attributes/levels) | Graphs | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `INT_MAX` | `0.0` |  Number of levels allowed in the multilevel scheme. [sfdp](/docs/layouts/sfdp/) only.
+[levelsgap](/docs/d/graph-viz/dot-language/attributes/levelsgap) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `0.0` |  |  strictness of neato level constraints. [neato](/docs/layouts/neato/) only.
+[lhead](/docs/d/graph-viz/dot-language/attributes/lhead) | Edges | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  Logical head of an edge. [dot](/docs/layouts/dot/) only.
+[lheight](/docs/d/graph-viz/dot-language/attributes/lheight) | Graphs, Clusters | [double](/docs/d/graph-viz/dot-language/attribute-types/double) |  |  |  Height of graph or cluster label, in inches. write only.
+[linelength](/docs/d/graph-viz/dot-language/attributes/linelength) | Graphs | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `128` | `60` |  How long strings should get before overflowing to next line, for text output..
+[lp](/docs/d/graph-viz/dot-language/attributes/lp) | Edges, Graphs, Clusters | [point](/docs/d/graph-viz/dot-language/attribute-types/point) |  |  |  Label center position. write only.
+[ltail](/docs/d/graph-viz/dot-language/attributes/ltail) | Edges | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  Logical tail of an edge. [dot](/docs/layouts/dot/) only.
+[lwidth](/docs/d/graph-viz/dot-language/attributes/lwidth) | Graphs, Clusters | [double](/docs/d/graph-viz/dot-language/attribute-types/double) |  |  |  Width of graph or cluster label, in inches. write only.
+[margin](/docs/d/graph-viz/dot-language/attributes/margin) | Nodes, Clusters, Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double), [point](/docs/d/graph-viz/dot-language/attribute-types/point) | `<device-dependent>` |  |  For graphs, this sets x and y margins of canvas, in inches.
+[maxiter](/docs/d/graph-viz/dot-language/attributes/maxiter) | Graphs | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `100 * # nodes` (mode == KK)
+`200` (mode == major)
+`30` (mode == sgd)
+`600` (fdp)  |  |  Sets the number of iterations used. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/) only.
+[mclimit](/docs/d/graph-viz/dot-language/attributes/mclimit) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `1.0` |  |  Scale factor for mincross (mc) edge crossing minimizer parameters. [dot](/docs/layouts/dot/) only.
+[mindist](/docs/d/graph-viz/dot-language/attributes/mindist) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `1.0` | `0.0` |  Specifies the minimum separation between all nodes. [circo](/docs/layouts/circo/) only.
+[minlen](/docs/d/graph-viz/dot-language/attributes/minlen) | Edges | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `1` | `0` |  Minimum edge length (rank difference between head and tail). [dot](/docs/layouts/dot/) only.
+[mode](/docs/d/graph-viz/dot-language/attributes/mode) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `major` |  |  Technique for optimizing the layout. [neato](/docs/layouts/neato/) only.
+[model](/docs/d/graph-viz/dot-language/attributes/model) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `shortpath` |  |  Specifies how the distance matrix is computed for the input graph. [neato](/docs/layouts/neato/) only.
+[newrank](/docs/d/graph-viz/dot-language/attributes/newrank) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  Whether to use a single global ranking, ignoring clusters. [dot](/docs/layouts/dot/) only.
+[nodesep](/docs/d/graph-viz/dot-language/attributes/nodesep) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `0.25` | `0.02` |  In `dot`, `nodesep` specifies the minimum space between two adjacent nodes in the same rank, in inches.
+[nojustify](/docs/d/graph-viz/dot-language/attributes/nojustify) | Graphs, Clusters, Nodes, Edges | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  Whether to justify multiline text vs the previous text line (rather than the side of the container)..
+[normalize](/docs/d/graph-viz/dot-language/attributes/normalize) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double), [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  normalizes coordinates of final layout. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/), [twopi](/docs/layouts/twopi/), [circo](/docs/layouts/circo/) only.
+[notranslate](/docs/d/graph-viz/dot-language/attributes/notranslate) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  Whether to avoid translating layout to the origin point. [neato](/docs/layouts/neato/) only.
+[nslimit](/docs/d/graph-viz/dot-language/attributes/nslimit) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) |  |  |  Sets number of iterations in network simplex applications. [dot](/docs/layouts/dot/) only.
+[nslimit1](/docs/d/graph-viz/dot-language/attributes/nslimit1) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) |  |  |  Sets number of iterations in network simplex applications. [dot](/docs/layouts/dot/) only.
+[oneblock](/docs/d/graph-viz/dot-language/attributes/oneblock) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  Whether to draw circo graphs around one circle.. [circo](/docs/layouts/circo/) only.
+[ordering](/docs/d/graph-viz/dot-language/attributes/ordering) | Graphs, Nodes | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  Constrains the left-to-right ordering of node edges.. [dot](/docs/layouts/dot/) only.
+[orientation](/docs/d/graph-viz/dot-language/attributes/orientation) | Nodes, Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double), [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `0.0`
+`""` | `-360.0` |  node shape rotation angle, or graph orientation.
+[outputorder](/docs/d/graph-viz/dot-language/attributes/outputorder) | Graphs | [outputMode](/docs/d/graph-viz/dot-language/attribute-types/output-mode) | `breadthfirst` |  |  Specify order in which nodes and edges are drawn.
+[overlap](/docs/d/graph-viz/dot-language/attributes/overlap) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string), [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `true` |  |  Determines if and how node overlaps should be removed. [fdp](/docs/layouts/fdp/), [neato](/docs/layouts/neato/), [sfdp](/docs/layouts/sfdp/), [circo](/docs/layouts/circo/), [twopi](/docs/layouts/twopi/) only.
+[overlap_scaling](/docs/d/graph-viz/dot-language/attributes/overlap_scaling) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `-4` | `-1e+10` |  Scale layout by factor, to reduce node overlap.. [prism](/docs/d/graph-viz/dot-language/attributes/overlap), [neato](/docs/layouts/neato/), [sfdp](/docs/layouts/sfdp/), [fdp](/docs/layouts/fdp/), [circo](/docs/layouts/circo/), [twopi](/docs/layouts/twopi/) only.
+[overlap_shrink](/docs/d/graph-viz/dot-language/attributes/overlap_shrink) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `true` |  |  Whether the overlap removal algorithm should perform a compression pass to reduce the size of the layout. [prism](/docs/d/graph-viz/dot-language/attributes/overlap) only.
+[pack](/docs/d/graph-viz/dot-language/attributes/pack) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `false` |  |  Whether each connected component of the graph should be laid out separately, and then the graphs packed together..
+[packmode](/docs/d/graph-viz/dot-language/attributes/packmode) | Graphs | [packMode](/docs/d/graph-viz/dot-language/attribute-types/pack-mode) | `node` |  |  How connected components should be packed.
+[pad](/docs/d/graph-viz/dot-language/attributes/pad) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double), [point](/docs/d/graph-viz/dot-language/attribute-types/point) | `0.0555` (4 points) |  |  Inches to extend the drawing area around the minimal area needed to draw the graph.
+[page](/docs/d/graph-viz/dot-language/attributes/page) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double), [point](/docs/d/graph-viz/dot-language/attribute-types/point) |  |  |  Width and height of output pages, in inches.
+[pagedir](/docs/d/graph-viz/dot-language/attributes/pagedir) | Graphs | [pagedir](/docs/d/graph-viz/dot-language/attribute-types/pagedir) | `BL` |  |  The order in which pages are emitted.
+[pencolor](/docs/d/graph-viz/dot-language/attributes/pencolor) | Clusters | [color](/docs/d/graph-viz/dot-language/attribute-types/color) | `black` |  |  Color used to draw the bounding box around a cluster.
+[penwidth](/docs/d/graph-viz/dot-language/attributes/penwidth) | Clusters, Nodes, Edges | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `1.0` | `0.0` |  Specifies the width of the pen, in points, used to draw lines and curves.
+[peripheries](/docs/d/graph-viz/dot-language/attributes/peripheries) | Nodes, Clusters | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `<shape default>` (nodes)
+`1` (clusters)  | `0` |  Set number of peripheries used in polygonal shapes and cluster boundaries.
+[pin](/docs/d/graph-viz/dot-language/attributes/pin) | Nodes | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  Keeps the node at the node's given input position. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/) only.
+[pos](/docs/d/graph-viz/dot-language/attributes/pos) | Edges, Nodes | [point](/docs/d/graph-viz/dot-language/attribute-types/point), [splineType](/docs/d/graph-viz/dot-language/attribute-types/spline-type) |  |  |  Position of node, or spline control points. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/) only.
+[quadtree](/docs/d/graph-viz/dot-language/attributes/quadtree) | Graphs | [quadType](/docs/d/graph-viz/dot-language/attribute-types/quad-type), [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `normal` |  |  Quadtree scheme to use. [sfdp](/docs/layouts/sfdp/) only.
+[quantum](/docs/d/graph-viz/dot-language/attributes/quantum) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `0.0` | `0.0` |  If `quantum > 0.0`, node label dimensions will be rounded to integral multiples of the quantum.
+[radius](/docs/d/graph-viz/dot-language/attributes/radius) | Edges | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `0` | `0` |  Radius of rounded corners on orthogonal edges.
+[rank](/docs/d/graph-viz/dot-language/attributes/rank) | Subgraphs | [rankType](/docs/d/graph-viz/dot-language/attribute-types/rank-type) |  |  |  Rank constraints on the nodes in a subgraph. [dot](/docs/layouts/dot/) only.
+[rankdir](/docs/d/graph-viz/dot-language/attributes/rankdir) | Graphs | [rankdir](/docs/d/graph-viz/dot-language/attribute-types/rankdir) | `TB` |  |  Sets direction of graph layout. [dot](/docs/layouts/dot/) only.
+[ranksep](/docs/d/graph-viz/dot-language/attributes/ranksep) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double), [doubleList](/docs/d/graph-viz/dot-language/attribute-types/double-list) | `0.5` (dot)
+`1.0` (twopi)  | `0.02` |  Specifies separation between ranks. [dot](/docs/layouts/dot/), [twopi](/docs/layouts/twopi/) only.
+[ratio](/docs/d/graph-viz/dot-language/attributes/ratio) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double), [string](/docs/d/graph-viz/dot-language/attribute-types/string) |  |  |  Sets the aspect ratio (drawing height/drawing width) for the drawing.
+[rects](/docs/d/graph-viz/dot-language/attributes/rects) | Nodes | [rect](/docs/d/graph-viz/dot-language/attribute-types/rect) |  |  |  Rectangles for fields of records, [in points](/doc/info/attrs.html#points). write only.
+[regular](/docs/d/graph-viz/dot-language/attributes/regular) | Nodes | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `false` |  |  If true, force polygon to be regular..
+[remincross](/docs/d/graph-viz/dot-language/attributes/remincross) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `true` |  |  If there are multiple clusters, whether to run edge crossing minimization a second time.. [dot](/docs/layouts/dot/) only.
+[repulsiveforce](/docs/d/graph-viz/dot-language/attributes/repulsiveforce) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `1.0` | `0.0` |  The power of the repulsive force used in an extended Fruchterman-Reingold. [sfdp](/docs/layouts/sfdp/) only.
+[resolution](/docs/d/graph-viz/dot-language/attributes/resolution) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `96.0` | `0.0` |  Synonym for [dpi](/docs/d/graph-viz/dot-language/attributes/dpi).. bitmap output, [svg](/docs/outputs/svg/) only.
+[root](/docs/d/graph-viz/dot-language/attributes/root) | Graphs, Nodes | [string](/docs/d/graph-viz/dot-language/attribute-types/string), [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `<none>` (graphs)
+`false` (nodes)  |  |  Specifies nodes to be used as the center of the layout. [twopi](/docs/layouts/twopi/), [circo](/docs/layouts/circo/) only.
+[rotate](/docs/d/graph-viz/dot-language/attributes/rotate) | Graphs | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `0` |  |  If `rotate=90`, sets drawing orientation to landscape.
+[rotation](/docs/d/graph-viz/dot-language/attributes/rotation) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `0` |  |  Rotates the final layout counter-clockwise by the specified number of degrees. [sfdp](/docs/layouts/sfdp/) only.
+[samehead](/docs/d/graph-viz/dot-language/attributes/samehead) | Edges | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  Edges with the same head and the same `samehead` value are aimed at the same point on the head. [dot](/docs/layouts/dot/) only.
+[sametail](/docs/d/graph-viz/dot-language/attributes/sametail) | Edges | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  Edges with the same tail and the same `sametail` value are aimed at the same point on the tail.. [dot](/docs/layouts/dot/) only.
+[samplepoints](/docs/d/graph-viz/dot-language/attributes/samplepoints) | Nodes | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `8` (output)
+`20` (overlap and image maps)  |  |  Gives the number of points used for a circle/ellipse node.
+[scale](/docs/d/graph-viz/dot-language/attributes/scale) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double), [point](/docs/d/graph-viz/dot-language/attribute-types/point) |  |  |  Scales layout by the given factor after the initial layout. [neato](/docs/layouts/neato/), [twopi](/docs/layouts/twopi/) only.
+[searchsize](/docs/d/graph-viz/dot-language/attributes/searchsize) | Graphs | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `30` |  |  During network simplex, the maximum number of edges with negative cut values to search when looking for an edge with minimum cut value.. [dot](/docs/layouts/dot/) only.
+[sep](/docs/d/graph-viz/dot-language/attributes/sep) | Graphs | [addDouble](/docs/d/graph-viz/dot-language/attribute-types/add-double), [addPoint](/docs/d/graph-viz/dot-language/attribute-types/add-point) | `+4` |  |  Margin to leave around nodes when removing node overlap. [fdp](/docs/layouts/fdp/), [neato](/docs/layouts/neato/), [sfdp](/docs/layouts/sfdp/), osage, [circo](/docs/layouts/circo/), [twopi](/docs/layouts/twopi/) only.
+[shape](/docs/d/graph-viz/dot-language/attributes/shape) | Nodes | [shape](/docs/d/graph-viz/dot-language/attribute-types/shape) | `ellipse` |  |  Sets the [shape](/doc/info/shapes.html) of a node.
+[shapefile](/docs/d/graph-viz/dot-language/attributes/shapefile) | Nodes | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  A file containing user-supplied node content.
+[showboxes](/docs/d/graph-viz/dot-language/attributes/showboxes) | Edges, Nodes, Graphs | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `0` | `0` |  Print guide boxes for debugging. [dot](/docs/layouts/dot/) only.
+[sides](/docs/d/graph-viz/dot-language/attributes/sides) | Nodes | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `4` | `0` |  Number of sides when `[shape](/docs/d/graph-viz/dot-language/attributes/shape)=polygon`.
+[size](/docs/d/graph-viz/dot-language/attributes/size) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double), [point](/docs/d/graph-viz/dot-language/attribute-types/point) |  |  |  Maximum width and height of drawing, in inches.
+[skew](/docs/d/graph-viz/dot-language/attributes/skew) | Nodes | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `0.0` | `-100.0` |  Skew factor for `[shape](/docs/d/graph-viz/dot-language/attributes/shape)=polygon`.
+[smoothing](/docs/d/graph-viz/dot-language/attributes/smoothing) | Graphs | [smoothType](/docs/d/graph-viz/dot-language/attribute-types/smooth-type) | `"none"` |  |  Specifies a post-processing step used to smooth out an uneven distribution of nodes.. [sfdp](/docs/layouts/sfdp/) only.
+[sortv](/docs/d/graph-viz/dot-language/attributes/sortv) | Graphs, Clusters, Nodes | [int](/docs/d/graph-viz/dot-language/attribute-types/int) | `0` | `0` |  Sort order of graph components for ordering [packmode](/docs/d/graph-viz/dot-language/attributes/packmode) packing..
+[splines](/docs/d/graph-viz/dot-language/attributes/splines) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), [string](/docs/d/graph-viz/dot-language/attribute-types/string) |  |  |  Controls how, and if, edges are represented.
+[start](/docs/d/graph-viz/dot-language/attributes/start) | Graphs | [startType](/docs/d/graph-viz/dot-language/attribute-types/start-type) | `""` |  |  Parameter used to determine the initial layout of nodes. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/) only.
+[style](/docs/d/graph-viz/dot-language/attributes/style) | Edges, Nodes, Clusters, Graphs | [style](/docs/d/graph-viz/dot-language/attribute-types/style) | `""` |  |  Set style information for components of the graph.
+[stylesheet](/docs/d/graph-viz/dot-language/attributes/stylesheet) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `""` |  |  A URL or pathname specifying an XML style sheet, used in SVG output. [svg](/docs/outputs/svg/) only.
+[tail_lp](/docs/d/graph-viz/dot-language/attributes/tail_lp) | Edges | [point](/docs/d/graph-viz/dot-language/attribute-types/point) |  |  |  Position of an edge's tail label, [in points](/doc/info/attrs.html#points).. write only.
+[tailclip](/docs/d/graph-viz/dot-language/attributes/tailclip) | Edges | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | `true` |  |  If true, the tail of an edge is clipped to the boundary of the tail node.
+[tailhref](/docs/d/graph-viz/dot-language/attributes/tailhref) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  Synonym for [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url).. map, [svg](/docs/outputs/svg/) only.
+[taillabel](/docs/d/graph-viz/dot-language/attributes/taillabel) | Edges | [lblString](/docs/d/graph-viz/dot-language/attribute-types/lbl-string) | `""` |  |  Text label to be placed near tail of edge.
+[tailport](/docs/d/graph-viz/dot-language/attributes/tailport) | Edges | [portPos](/docs/d/graph-viz/dot-language/attribute-types/port-pos) | `center` |  |  Indicates where on the tail node to attach the tail of the edge.
+[tailtarget](/docs/d/graph-viz/dot-language/attributes/tailtarget) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `<none>` |  |  Browser window to use for the [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url) link. map, [svg](/docs/outputs/svg/) only.
+[tailtooltip](/docs/d/graph-viz/dot-language/attributes/tailtooltip) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  Tooltip annotation attached to the tail of an edge. [cmap](/docs/outputs/cmap/), [svg](/docs/outputs/svg/) only.
+[tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url) | Edges | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  If defined, `tailURL` is output as part of the tail label of the edge. map, [svg](/docs/outputs/svg/) only.
+[target](/docs/d/graph-viz/dot-language/attributes/target) | Edges, Nodes, Graphs, Clusters | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `<none>` |  |  If the object has a [URL](/docs/d/graph-viz/dot-language/attributes/url), this attribute determines which window of the browser is used for the URL.. map, [svg](/docs/outputs/svg/) only.
+[TBbalance](/docs/d/graph-viz/dot-language/attributes/t-bbalance) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) | `''` |  |  Which [rank](/docs/d/graph-viz/dot-language/attributes/rank) to move floating (loose) nodes to. [dot](/docs/layouts/dot/) only.
+[tooltip](/docs/d/graph-viz/dot-language/attributes/tooltip) | Nodes, Edges, Clusters, Graphs | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `""` |  |  Tooltip (mouse hover text) attached to the node, edge, cluster, or graph. [cmap](/docs/outputs/cmap/), [svg](/docs/outputs/svg/) only.
+[truecolor](/docs/d/graph-viz/dot-language/attributes/truecolor) | Graphs | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool) |  |  |  Whether internal bitmap rendering relies on a truecolor color model or uses. bitmap output only.
+[URL](/docs/d/graph-viz/dot-language/attributes/url) | Edges, Nodes, Graphs, Clusters | [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | `<none>` |  |  Hyperlinks incorporated into device-dependent output. map, [postscript](/docs/outputs/ps/), [svg](/docs/outputs/svg/) only.
+[vertices](/docs/d/graph-viz/dot-language/attributes/vertices) | Nodes | [pointList](/docs/d/graph-viz/dot-language/attribute-types/point-list) |  |  |  Sets the coordinates of the vertices of the node's polygon, in inches. write only.
+[viewport](/docs/d/graph-viz/dot-language/attributes/viewport) | Graphs | [viewPort](/docs/d/graph-viz/dot-language/attribute-types/view-port) | `""` |  |  Clipping window on final drawing.
+[voro_margin](/docs/d/graph-viz/dot-language/attributes/voro_margin) | Graphs | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `0.05` | `0.0` |  Tuning margin of Voronoi technique. [neato](/docs/layouts/neato/), [fdp](/docs/layouts/fdp/), [sfdp](/docs/layouts/sfdp/), [twopi](/docs/layouts/twopi/), [circo](/docs/layouts/circo/) only.
+[weight](/docs/d/graph-viz/dot-language/attributes/weight) | Edges | [int](/docs/d/graph-viz/dot-language/attribute-types/int), [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `1` | `0(dot,twopi)`
+`1(neato,fdp)` |  Weight of edge.
+[width](/docs/d/graph-viz/dot-language/attributes/width) | Nodes | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `0.75` | `0.01` |  Width of node, in inches.
+[xdotversion](/docs/d/graph-viz/dot-language/attributes/xdotversion) | Graphs | [string](/docs/d/graph-viz/dot-language/attribute-types/string) |  |  |  Determines the version of `xdot` used in output. [xdot](/docs/outputs/canon/) only.
+[xlabel](/docs/d/graph-viz/dot-language/attributes/xlabel) | Edges, Nodes | [lblString](/docs/d/graph-viz/dot-language/attribute-types/lbl-string) | `""` |  |  External label for a node or edge.
+[xlp](/docs/d/graph-viz/dot-language/attributes/xlp) | Nodes, Edges | [point](/docs/d/graph-viz/dot-language/attribute-types/point) |  |  |  Position of an exterior label, [in points](/doc/info/attrs.html#points). write only.
+[z](/docs/d/graph-viz/dot-language/attributes/z) | Nodes | [double](/docs/d/graph-viz/dot-language/attribute-types/double) | `0.0` |  |  Z-coordinate value for 3D layouts and displays.
+
 ###  _background
 
-A string in the [xdot` format](../dot-language/attribute-types/xdot.md) specifying an arbitrary background
+A string in the [xdot` format](/docs/d/graph-viz/dot-language/attribute-types/xdot) specifying an arbitrary background
 
-type: _[xdot](../dot-language/attribute-types/xdot.md), default: `<none>`_
+type: _[xdot](/docs/d/graph-viz/dot-language/attribute-types/xdot), default: `<none>`_
 
-During rendering, the canvas is first filled as described in the [bgcolor` attribute](../dot-language/attributes/bgcolor.md).
+During rendering, the canvas is first filled as described in the [bgcolor` attribute](/docs/d/graph-viz/dot-language/attributes/bgcolor).
 
 Then, if `_background` is defined, the graphics operations described in the string are performed on the canvas.
 
-See [xdot` format](../dot-language/attribute-types/xdot.md) page for more information.
+See [xdot` format](/docs/d/graph-viz/dot-language/attribute-types/xdot) page for more information.
 
-Render a red square in the background 
+Render a red square in the background
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -298,9 +298,9 @@ _Valid on:_
 
 Indicates the preferred area for a node or empty cluster
 
-type: _[double](../dot-language/attribute-types/double.md), default: `1.0`, minimum: `>0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1.0`, minimum: `>0`_
 
-Example: Australian Coins, area proportional to value 
+Example: Australian Coins, area proportional to value
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -336,15 +336,15 @@ _Valid on:_
 
 Style of arrowhead on the head node of an edge
 
-type: _[arrowType](../dot-language/attribute-types/arrow-type.md), default: `normal`_
+type: _[arrowType](/docs/d/graph-viz/dot-language/attribute-types/arrow-type), default: `normal`_
 
-This will only appear if the [dir` attribute](../dot-language/attributes/dir.md) is `forward` or `both`.
+This will only appear if the [dir` attribute](/docs/d/graph-viz/dot-language/attributes/dir) is `forward` or `both`.
 
 See the [limitation](#undir_note).
 
 See also:
 
-  * [arrowtail](../dot-language/attributes/arrowtail.md)
+  * [arrowtail](/docs/d/graph-viz/dot-language/attributes/arrowtail)
 
 _Valid on:_
 
@@ -358,9 +358,9 @@ _Valid on:_
 
 Multiplicative scale factor for arrowheads
 
-type: _[double](../dot-language/attribute-types/double.md), default: `1.0`, minimum: `0.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1.0`, minimum: `0.0`_
 
-Example 
+Example
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -389,15 +389,15 @@ _Valid on:_
 
 Style of arrowhead on the tail node of an edge
 
-type: _[arrowType](../dot-language/attribute-types/arrow-type.md), default: `normal`_
+type: _[arrowType](/docs/d/graph-viz/dot-language/attribute-types/arrow-type), default: `normal`_
 
-This will only appear if the [dir` attribute](../dot-language/attributes/dir.md) is `back` or `both`.
+This will only appear if the [dir` attribute](/docs/d/graph-viz/dot-language/attributes/dir) is `back` or `both`.
 
 See the [limitation](#undir_note).
 
 See also:
 
-  * [arrowhead](../dot-language/attributes/arrowhead.md)
+  * [arrowhead](/docs/d/graph-viz/dot-language/attributes/arrowhead)
 
 _Valid on:_
 
@@ -411,7 +411,7 @@ _Valid on:_
 
 Bounding box of drawing in points
 
-type: _[rect](../dot-language/attribute-types/rect.md)_
+type: _[rect](/docs/d/graph-viz/dot-language/attribute-types/rect)_
 
 _Valid on:_
 
@@ -428,7 +428,7 @@ _Valid on:_
 
 Whether to draw leaf nodes uniformly in a circle around the root node in sfdp.
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
 Whether to try to draw leaf nodes uniformly on a circle around the root node.
 
@@ -436,7 +436,7 @@ Prior to Graphviz 8.0.1, this is affected by [Issue 2283](https://gitlab.com/gra
 
 Examples:
 
-Beautify 
+Beautify
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -453,7 +453,7 @@ Beautify
 }</code></pre>
 </div>
 
-No beautify 
+No beautify
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -484,19 +484,19 @@ _Valid on:_
 
 Canvas background color
 
-type: _[color](../dot-language/attribute-types/color.md) | [colorList](../dot-language/attribute-types/color-list.md), default: `<none>`_
+type: _[color](/docs/d/graph-viz/dot-language/attribute-types/color) | [colorList](/docs/d/graph-viz/dot-language/attribute-types/color-list), default: `<none>`_
 
 When attached to the root graph, this color is used as the background for entire canvas.
 
-When a cluster attribute, it is used as the initial background for the cluster. If a cluster has a filled [style](../dot-language/attributes/style.md), the cluster's [fillcolor](../dot-language/attributes/fillcolor.md) will overlay the background color.
+When a cluster attribute, it is used as the initial background for the cluster. If a cluster has a filled [style](/docs/d/graph-viz/dot-language/attributes/style), the cluster's [fillcolor](/docs/d/graph-viz/dot-language/attributes/fillcolor) will overlay the background color.
 
-If the value is a [colorList](../dot-language/attribute-types/color-list.md), a gradient fill is used. By default, this is a linear fill; setting `[style](../dot-language/attributes/style.md)=radial` will cause a radial fill. Only two colors are used. If the second color (after a colon) is missing, the default color is used for it. See also the [gradientangle](../dot-language/attributes/gradientangle.md) attribute for setting the gradient angle.
+If the value is a [colorList](/docs/d/graph-viz/dot-language/attribute-types/color-list), a gradient fill is used. By default, this is a linear fill; setting `[style](/docs/d/graph-viz/dot-language/attributes/style)=radial` will cause a radial fill. Only two colors are used. If the second color (after a colon) is missing, the default color is used for it. See also the [gradientangle](/docs/d/graph-viz/dot-language/attributes/gradientangle) attribute for setting the gradient angle.
 
 For certain output formats, such as PostScript, no fill is done for the root graph unless `bgcolor` is explicitly set.
 
 For bitmap formats, however, the bits need to be initialized to something, so the canvas is filled with white by default. This means that if the bitmap output is included in some other document, all of the bits within the bitmap's bounding box will be set, overwriting whatever color or graphics were already on the page. If this effect is not desired, and you only want to set bits explicitly assigned in drawing the graph, set `bgcolor="transparent"`.
 
-Example 
+Example
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -536,7 +536,7 @@ _Valid on:_
 
 Whether to center the drawing in the output canvas
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
 Can be `true` or `false`.
 
@@ -552,7 +552,7 @@ _Valid on:_
 
 Character encoding used when interpreting string input as a text label.
 
-type: _[string](../dot-language/attribute-types/string.md), default: `"UTF-8"`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `"UTF-8"`_
 
 The default value is `"UTF-8"`. The other legal values are:
 
@@ -568,7 +568,7 @@ Note that if the character encoding used in the input does not match the `charse
 
 It is not possible to use [HTML-like labels](/doc/info/shapes.html#html) in combination with Big-5 encoding.
 
-Example 
+Example
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -595,16 +595,16 @@ _Valid on:_
 
 Classnames to attach to the node, edge, graph, or cluster's SVG element
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
-Combine with [stylesheet](../dot-language/attributes/stylesheet.md) for styling SVG output using CSS classnames.
+Combine with [stylesheet](/docs/d/graph-viz/dot-language/attributes/stylesheet) for styling SVG output using CSS classnames.
 
 Multiple space-separated classes are supported.
 
 See also:
 
-  * [stylesheet](../dot-language/attributes/stylesheet.md)
-  * [id](../dot-language/attributes/id.md)
+  * [stylesheet](/docs/d/graph-viz/dot-language/attributes/stylesheet)
+  * [id](/docs/d/graph-viz/dot-language/attributes/id)
 
 
 
@@ -646,7 +646,7 @@ _Valid on:_
 
 Whether the subgraph is a cluster
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
 Subgraph clusters are rendered differently, e.g. [dot](/docs/layouts/dot/) renders a box around subgraph clusters, but doesn't draw a box around non-subgraph clusters.
 
@@ -662,7 +662,7 @@ Example:
   <pre><code class="language-dot">digraph cats {
   subgraph cluster_big_cats {
     // This subgraph is a cluster, because the name begins with "cluster"
-    
+
     "Lion";
     "Snow Leopard";
   }
@@ -678,7 +678,7 @@ Example:
   subgraph not_a_cluster {
     // This subgraph is not a cluster, because it doesn't start with "cluster",
     // nor sets cluster=true.
-    
+
     "Wildcat";
   }
 }</code></pre>
@@ -697,11 +697,11 @@ _Valid on:_
 
 Mode used for handling clusters
 
-type: _[clusterMode](../dot-language/attribute-types/cluster-mode.md), default: `local`_
+type: _[clusterMode](/docs/d/graph-viz/dot-language/attribute-types/cluster-mode), default: `local`_
 
 If `clusterrank=local`, a subgraph whose name begins with `cluster` is given special treatment.
 
-The subgraph is laid out separately, and then integrated as a unit into its parent graph, with a bounding rectangle drawn about it. If the cluster has a [label](../dot-language/attributes/label.md) parameter, this label is displayed within the rectangle.
+The subgraph is laid out separately, and then integrated as a unit into its parent graph, with a bounding rectangle drawn about it. If the cluster has a [label](/docs/d/graph-viz/dot-language/attributes/label) parameter, this label is displayed within the rectangle.
 
 Note also that there can be clusters within clusters.
 
@@ -721,11 +721,11 @@ _Valid on:_
 
 Basic drawing color for graphics, not text
 
-type: _[color](../dot-language/attribute-types/color.md) | [colorList](../dot-language/attribute-types/color-list.md), default: `black`_
+type: _[color](/docs/d/graph-viz/dot-language/attribute-types/color) | [colorList](/docs/d/graph-viz/dot-language/attribute-types/color-list), default: `black`_
 
-For the latter, use the [fontcolor](../dot-language/attributes/fontcolor.md) attribute.
+For the latter, use the [fontcolor](/docs/d/graph-viz/dot-language/attributes/fontcolor) attribute.
 
-For edges, the value can either be a single color or a [colorList](../dot-language/attribute-types/color-list.md).
+For edges, the value can either be a single color or a [colorList](/docs/d/graph-viz/dot-language/attribute-types/color-list).
 
 In the latter case, if `colorList` has no fractions, the edge is drawn using parallel splines or lines, one for each color in the list, in the order given.
 
@@ -735,7 +735,7 @@ If any fraction is used, the colors are drawn in series, with each color being g
 
 For example, the graph:
 
-Edge Color Example 
+Edge Color Example
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -754,7 +754,7 @@ yields:
 
 ![](/doc/info/colorlist.svg)
 
-Subgraph & Node Color Example 
+Subgraph & Node Color Example
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -778,7 +778,7 @@ yields:
 
 See also:
 
-  * [colorscheme](../dot-language/attributes/colorscheme.md)
+  * [colorscheme](/docs/d/graph-viz/dot-language/attributes/colorscheme)
 
 _Valid on:_
 
@@ -794,13 +794,13 @@ _Valid on:_
 
 A color scheme namespace: the context for interpreting color names
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
-In particular, if a [color](../dot-language/attribute-types/color.md) value has form `"xxx"` or `"//xxx"`, then the color `xxx` will be evaluated according to the current color scheme. If no color scheme is set, the standard [X11 naming](/doc/info/colors.html#x11) is used.
+In particular, if a [color](/docs/d/graph-viz/dot-language/attribute-types/color) value has form `"xxx"` or `"//xxx"`, then the color `xxx` will be evaluated according to the current color scheme. If no color scheme is set, the standard [X11 naming](/doc/info/colors.html#x11) is used.
 
 For example, if `colorscheme=oranges9` (from [Brewer color schemes](/doc/info/colors.html#brewer)), then `color=7` is interpreted as `color="/oranges9/7"`, the 7th color in the `oranges9` colorscheme.
 
-Orange Colorscheme 
+Orange Colorscheme
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -823,7 +823,7 @@ Orange Colorscheme
 }</code></pre>
 </div>
 
-Green Colorscheme 
+Green Colorscheme
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -848,7 +848,7 @@ Green Colorscheme
 
 See also:
 
-  * [color](../dot-language/attributes/color.md)
+  * [color](/docs/d/graph-viz/dot-language/attributes/color)
 
 _Valid on:_
 
@@ -865,11 +865,11 @@ _Valid on:_
 
 Comments are inserted into output
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
 Device-dependent.
 
-Example 
+Example
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -887,8 +887,8 @@ Example
 </div>
 
 Outputs SVG with comments:
-    
-    
+
+
     <?xml version="1.0" encoding="UTF-8" standalone="no"?>
     <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
      "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
@@ -923,7 +923,7 @@ Outputs SVG with comments:
     </g>
     </g>
     </svg>
-    
+
 
 _Valid on:_
 
@@ -939,9 +939,9 @@ _Valid on:_
 
 If true, allow edges between clusters
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
-See [lhead](../dot-language/attributes/lhead.md) and [ltail](../dot-language/attributes/ltail.md).
+See [lhead](/docs/d/graph-viz/dot-language/attributes/lhead) and [ltail](/docs/d/graph-viz/dot-language/attributes/ltail).
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -964,7 +964,7 @@ See [lhead](../dot-language/attributes/lhead.md) and [ltail](../dot-language/att
 
   node1 -&gt; node2 [label="1"];
   node3 -&gt; node4 [label="2" ltail="cluster_a"];
-  
+
   node5 -&gt; node6 [label="3" lhead="cluster_b"];
   node7 -&gt; node8 [label="4" ltail="cluster_a" lhead="cluster_b"];
 }</code></pre>
@@ -984,12 +984,12 @@ _Valid on:_
 
 If true, use edge concentrators
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
-This merges multiedges into a single edge and causes partially parallel edges to share part of their paths. The latter feature is not yet available outside of `dot`.  
+This merges multiedges into a single edge and causes partially parallel edges to share part of their paths. The latter feature is not yet available outside of `dot`.
 Only works for non-contiguous nodes.
 
-Example 
+Example
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -1018,7 +1018,7 @@ _Valid on:_
 
 If false, the edge is not used in ranking the nodes
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `true`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `true`_
 
 For example in the graph:
 
@@ -1054,7 +1054,7 @@ _Valid on:_
 
 Factor damping force motions.
 
-type: _[double](../dot-language/attribute-types/double.md), default: `0.99`, minimum: `0.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.99`, minimum: `0.0`_
 
 On each iteration, a node's movement is limited to this factor of its potential motion. By being less than `1.0`, the system tends to "cool", thereby preventing cycling.
 
@@ -1072,11 +1072,11 @@ _Valid on:_
 
 Whether to connect the edge label to the edge with a line
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
 If true, attach edge label to edge by a 2-segment polyline, underlining the label, then going to the closest point of spline.
 
-Example 
+Example
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -1104,11 +1104,11 @@ _Valid on:_
 
 The distance between nodes in separate connected components
 
-type: _[double](../dot-language/attribute-types/double.md), default: `1+(avg. len)*sqrt(|V|)`, minimum: `epsilon`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1+(avg. len)*sqrt(|V|)`, minimum: `epsilon`_
 
 If set too small, connected components may overlap.
 
-Only applicable if `[pack](../dot-language/attributes/pack.md)=false`.
+Only applicable if `[pack](/docs/d/graph-viz/dot-language/attributes/pack)=false`.
 
 _Valid on:_
 
@@ -1124,7 +1124,7 @@ _Valid on:_
 
 Set the number of dimensions used for the layout
 
-type: _[int](../dot-language/attribute-types/int.md), default: `2`, minimum: `2`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `2`, minimum: `2`_
 
 The maximum value allowed is `10`.
 
@@ -1142,7 +1142,7 @@ _Valid on:_
 
 Set the number of dimensions used for rendering
 
-type: _[int](../dot-language/attribute-types/int.md), default: `2`, minimum: `2`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `2`, minimum: `2`_
 
 The maximum value allowed is `10`.
 
@@ -1166,15 +1166,15 @@ _Valid on:_
 
 Edge type for drawing arrowheads
 
-type: _[dirType](../dot-language/attribute-types/dir-type.md), default: `forward` (directed) , `none` (undirected) _
+type: _[dirType](/docs/d/graph-viz/dot-language/attribute-types/dir-type), default: `forward` (directed) , `none` (undirected) _
 
 Indicates which ends of the edge should be decorated with an arrowhead.
 
-The actual style of the arrowhead can be specified using the [arrowhead](../dot-language/attributes/arrowhead.md) and [arrowtail](../dot-language/attributes/arrowtail.md) attributes.
+The actual style of the arrowhead can be specified using the [arrowhead](/docs/d/graph-viz/dot-language/attributes/arrowhead) and [arrowtail](/docs/d/graph-viz/dot-language/attributes/arrowtail) attributes.
 
 See [limitation](#undir_note).
 
-Example 
+Example
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -1203,13 +1203,13 @@ _Valid on:_
 
 Whether to constrain most edges to point downwards
 
-type: _[string](../dot-language/attribute-types/string.md) | [bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string) | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
 If true, constraints are generated for each edge in the largest (heuristic) directed acyclic subgraph such that the edge must point downwards.
 
-Only valid when `[mode](../dot-language/attributes/mode.md)="ipsep"`.
+Only valid when `[mode](/docs/d/graph-viz/dot-language/attributes/mode)="ipsep"`.
 
-If `hier`, generates level constraints similar to those used with `[mode](../dot-language/attributes/mode.md)="hier"`. The main difference is that, in the latter case, only these constraints are involved, so a faster solver can be used.
+If `hier`, generates level constraints similar to those used with `[mode](/docs/d/graph-viz/dot-language/attributes/mode)="hier"`. The main difference is that, in the latter case, only these constraints are involved, so a faster solver can be used.
 
 _Valid on:_
 
@@ -1223,15 +1223,15 @@ _Valid on:_
 
 ###  distortion
 
-Distortion factor for `[shape](../dot-language/attributes/shape.md)=[polygon](/doc/info/shapes.html#polygon)`
+Distortion factor for `[shape](/docs/d/graph-viz/dot-language/attributes/shape)=[polygon](/doc/info/shapes.html#polygon)`
 
-type: _[double](../dot-language/attribute-types/double.md), default: `0.0`, minimum: `-100.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.0`, minimum: `-100.0`_
 
 Positive values cause top part to be larger than bottom; negative values do the opposite.
 
-See also [skew](../dot-language/attributes/skew.md).
+See also [skew](/docs/d/graph-viz/dot-language/attributes/skew).
 
-Example 
+Example
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -1258,7 +1258,7 @@ _Valid on:_
 
 Specifies the expected number of pixels per inch on a display device
 
-type: _[double](../dot-language/attribute-types/double.md), default: `96.0`, minimum: `0.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `96.0`, minimum: `0.0`_
 
 For `bitmap` output, `dpi` guarantees that text rendering will be done more accurately, both in size and in placement.
 
@@ -1276,17 +1276,17 @@ _Valid on:_
 
 ###  edgehref
 
-Synonym for [edgeURL](../dot-language/attributes/edge-url.md)
+Synonym for [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url)
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
 See also:
 
-  * [edgehref](../dot-language/attributes/edgehref.md), [edgeURL](../dot-language/attributes/edge-url.md)
-  * [headhref](../dot-language/attributes/headhref.md), [headURL](../dot-language/attributes/head-url.md)
-  * [labelhref](../dot-language/attributes/labelhref.md), [labelURL](../dot-language/attributes/label-url.md)
-  * [tailhref](../dot-language/attributes/tailhref.md), [tailURL](../dot-language/attributes/tail-url.md)
-  * [href](../dot-language/attributes/href.md), [URL](../dot-language/attributes/url.md)
+  * [edgehref](/docs/d/graph-viz/dot-language/attributes/edgehref), [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url)
+  * [headhref](/docs/d/graph-viz/dot-language/attributes/headhref), [headURL](/docs/d/graph-viz/dot-language/attributes/head-url)
+  * [labelhref](/docs/d/graph-viz/dot-language/attributes/labelhref), [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url)
+  * [tailhref](/docs/d/graph-viz/dot-language/attributes/tailhref), [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url)
+  * [href](/docs/d/graph-viz/dot-language/attributes/href), [URL](/docs/d/graph-viz/dot-language/attributes/url)
 
 _Valid on:_
 
@@ -1300,15 +1300,15 @@ _Valid on:_
 
 ###  edgetarget
 
-Browser window to use for the [edgeURL](../dot-language/attributes/edge-url.md) link
+Browser window to use for the [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url) link
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `<none>`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `<none>`_
 
-If the edge has a [URL](../dot-language/attributes/url.md) or [edgeURL](../dot-language/attributes/edge-url.md) attribute, `edgetarget` determines which window of the browser is used for the URL attached to the non-label part of the edge.
+If the edge has a [URL](/docs/d/graph-viz/dot-language/attributes/url) or [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url) attribute, `edgetarget` determines which window of the browser is used for the URL attached to the non-label part of the edge.
 
 Setting `edgetarget=_graphviz` will open a new window if it doesn't already exist, or reuse it if it does.
 
-If undefined, the value of the [target](../dot-language/attributes/target.md) is used instead.
+If undefined, the value of the [target](/docs/d/graph-viz/dot-language/attributes/target) is used instead.
 
 _Valid on:_
 
@@ -1324,12 +1324,12 @@ _Valid on:_
 
 Tooltip annotation attached to the non-label part of an edge
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
-  * [headtooltip](../dot-language/attributes/headtooltip.md).
-  * [labeltooltip](../dot-language/attributes/labeltooltip.md).
-  * [tailtooltip](../dot-language/attributes/tailtooltip.md).
-  * [tooltip](../dot-language/attributes/tooltip.md).
+  * [headtooltip](/docs/d/graph-viz/dot-language/attributes/headtooltip).
+  * [labeltooltip](/docs/d/graph-viz/dot-language/attributes/labeltooltip).
+  * [tailtooltip](/docs/d/graph-viz/dot-language/attributes/tailtooltip).
+  * [tooltip](/docs/d/graph-viz/dot-language/attributes/tooltip).
 
 _Valid on:_
 
@@ -1345,21 +1345,21 @@ _Valid on:_
 
 The link for the non-label parts of an edge
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
-`edgeURL` overrides any [URL](../dot-language/attributes/url.md) defined for the edge.
+`edgeURL` overrides any [URL](/docs/d/graph-viz/dot-language/attributes/url) defined for the edge.
 
-Also, `edgeURL` is used near the head or tail node unless overridden by [headURL](../dot-language/attributes/head-url.md) or [tailURL](../dot-language/attributes/tail-url.md), respectively.
+Also, `edgeURL` is used near the head or tail node unless overridden by [headURL](/docs/d/graph-viz/dot-language/attributes/head-url) or [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url), respectively.
 
 See [limitation](#undir_note).
 
 See also:
 
-  * [edgehref](../dot-language/attributes/edgehref.md), [edgeURL](../dot-language/attributes/edge-url.md)
-  * [headhref](../dot-language/attributes/headhref.md), [headURL](../dot-language/attributes/head-url.md)
-  * [labelhref](../dot-language/attributes/labelhref.md), [labelURL](../dot-language/attributes/label-url.md)
-  * [tailhref](../dot-language/attributes/tailhref.md), [tailURL](../dot-language/attributes/tail-url.md)
-  * [href](../dot-language/attributes/href.md), [URL](../dot-language/attributes/url.md)
+  * [edgehref](/docs/d/graph-viz/dot-language/attributes/edgehref), [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url)
+  * [headhref](/docs/d/graph-viz/dot-language/attributes/headhref), [headURL](/docs/d/graph-viz/dot-language/attributes/head-url)
+  * [labelhref](/docs/d/graph-viz/dot-language/attributes/labelhref), [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url)
+  * [tailhref](/docs/d/graph-viz/dot-language/attributes/tailhref), [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url)
+  * [href](/docs/d/graph-viz/dot-language/attributes/href), [URL](/docs/d/graph-viz/dot-language/attributes/url)
 
 _Valid on:_
 
@@ -1375,7 +1375,7 @@ _Valid on:_
 
 Terminating condition
 
-type: _[double](../dot-language/attribute-types/double.md), default: `.0001 * # nodes` (mode == KK) , `.0001` (mode == major) , `.01` (mode == sgd) _
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `.0001 * # nodes` (mode == KK) , `.0001` (mode == major) , `.01` (mode == sgd) _
 
 If the length squared of all energy gradients are less than `epsilon`, the algorithm stops.
 
@@ -1393,9 +1393,9 @@ _Valid on:_
 
 Margin used around polygons for purposes of spline edge routing
 
-type: _[addDouble](../dot-language/attribute-types/add-double.md) | [addPoint](../dot-language/attribute-types/add-point.md), default: `+3`_
+type: _[addDouble](/docs/d/graph-viz/dot-language/attribute-types/add-double) | [addPoint](/docs/d/graph-viz/dot-language/attribute-types/add-point), default: `+3`_
 
-The interpretation is the same as given for [sep](../dot-language/attributes/sep.md). `esep` should normally be strictly less than [sep](../dot-language/attributes/sep.md).
+The interpretation is the same as given for [sep](/docs/d/graph-viz/dot-language/attributes/sep). `esep` should normally be strictly less than [sep](/docs/d/graph-viz/dot-language/attributes/sep).
 
 _Valid on:_
 
@@ -1411,17 +1411,17 @@ _Valid on:_
 
 Color used to fill the background of a node or cluster
 
-type: _[color](../dot-language/attribute-types/color.md) | [colorList](../dot-language/attribute-types/color-list.md), default: `lightgrey` (nodes) , `black` (clusters) _
+type: _[color](/docs/d/graph-viz/dot-language/attribute-types/color) | [colorList](/docs/d/graph-viz/dot-language/attribute-types/color-list), default: `lightgrey` (nodes) , `black` (clusters) _
 
-Assuming `[style](../dot-language/attributes/style.md)=filled`, or a filled [arrowhead](../dot-language/attributes/arrowhead.md).
+Assuming `[style](/docs/d/graph-viz/dot-language/attributes/style)=filled`, or a filled [arrowhead](/docs/d/graph-viz/dot-language/attributes/arrowhead).
 
-If `fillcolor` is not defined, [color](../dot-language/attributes/color.md) is used. (For clusters, if `color` is not defined, [bgcolor](../dot-language/attributes/bgcolor.md) is used.) If this is not defined, the default is used, except for `[shape](../dot-language/attributes/shape.md)=point` or when the output format is `MIF`, which use black by default.
+If `fillcolor` is not defined, [color](/docs/d/graph-viz/dot-language/attributes/color) is used. (For clusters, if `color` is not defined, [bgcolor](/docs/d/graph-viz/dot-language/attributes/bgcolor) is used.) If this is not defined, the default is used, except for `[shape](/docs/d/graph-viz/dot-language/attributes/shape)=point` or when the output format is `MIF`, which use black by default.
 
-If the value is a [colorList](../dot-language/attribute-types/color-list.md), a gradient fill is used. By default, this is a linear fill; setting `[style](../dot-language/attributes/style.md)=radial` will cause a radial fill. At present, only two colors are used. If the second color (after a colon) is missing, the default color is used for it.
+If the value is a [colorList](/docs/d/graph-viz/dot-language/attribute-types/color-list), a gradient fill is used. By default, this is a linear fill; setting `[style](/docs/d/graph-viz/dot-language/attributes/style)=radial` will cause a radial fill. At present, only two colors are used. If the second color (after a colon) is missing, the default color is used for it.
 
-See also the [gradientangle](../dot-language/attributes/gradientangle.md) attribute for setting the gradient angle.
+See also the [gradientangle](/docs/d/graph-viz/dot-language/attributes/gradientangle) attribute for setting the gradient angle.
 
-Note that a cluster inherits the root graph's attributes if defined. Thus, if the root graph has defined a `fillcolor`, this will override a [color](../dot-language/attributes/color.md) or [bgcolor](../dot-language/attributes/bgcolor.md) attribute set for the cluster.
+Note that a cluster inherits the root graph's attributes if defined. Thus, if the root graph has defined a `fillcolor`, this will override a [color](/docs/d/graph-viz/dot-language/attributes/color) or [bgcolor](/docs/d/graph-viz/dot-language/attributes/bgcolor) attribute set for the cluster.
 
 _Valid on:_
 
@@ -1437,15 +1437,15 @@ _Valid on:_
 
 Whether to use the specified width and height attributes to choose node size (rather than sizing to fit the node contents)
 
-type: _[bool](../dot-language/attribute-types/bool.md) | [string](../dot-language/attribute-types/string.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `false`_
 
-If `false`, the size of a node is determined by smallest width and height needed to contain its label and image, if any, with a margin specified by the [margin](../dot-language/attributes/margin.md) attribute.
+If `false`, the size of a node is determined by smallest width and height needed to contain its label and image, if any, with a margin specified by the [margin](/docs/d/graph-viz/dot-language/attributes/margin) attribute.
 
-The width and height must also be at least as large as the sizes specified by the [width](../dot-language/attributes/width.md) and [height](../dot-language/attributes/height.md) attributes, which specify the minimum values for these parameters.
+The width and height must also be at least as large as the sizes specified by the [width](/docs/d/graph-viz/dot-language/attributes/width) and [height](/docs/d/graph-viz/dot-language/attributes/height) attributes, which specify the minimum values for these parameters.
 
-If `true`, the node size is specified by the values of the [width](../dot-language/attributes/width.md) and [height](../dot-language/attributes/height.md) attributes only and is not expanded to contain the text label. There will be a warning if the label (with margin) cannot fit within these limits.
+If `true`, the node size is specified by the values of the [width](/docs/d/graph-viz/dot-language/attributes/width) and [height](/docs/d/graph-viz/dot-language/attributes/height) attributes only and is not expanded to contain the text label. There will be a warning if the label (with margin) cannot fit within these limits.
 
-If the [fixedsize](../dot-language/attributes/fixedsize.md) attribute is set to `shape`, the [width](../dot-language/attributes/width.md) and [height](../dot-language/attributes/height.md) attributes also determine the size of the node shape, but the label can be much larger. Both the label and shape sizes are used when avoiding node overlap, but all edges to the node ignore the label and only contact the node shape. No warning is given if the label is too large.
+If the [fixedsize](/docs/d/graph-viz/dot-language/attributes/fixedsize) attribute is set to `shape`, the [width](/docs/d/graph-viz/dot-language/attributes/width) and [height](/docs/d/graph-viz/dot-language/attributes/height) attributes also determine the size of the node shape, but the label can be much larger. Both the label and shape sizes are used when avoiding node overlap, but all edges to the node ignore the label and only contact the node shape. No warning is given if the label is too large.
 
 _Valid on:_
 
@@ -1459,7 +1459,7 @@ _Valid on:_
 
 Color used for text
 
-type: _[color](../dot-language/attribute-types/color.md), default: `black`_
+type: _[color](/docs/d/graph-viz/dot-language/attribute-types/color), default: `black`_
 
 _Valid on:_
 
@@ -1476,7 +1476,7 @@ _Valid on:_
 
 Font used for text
 
-type: _[string](../dot-language/attribute-types/string.md), default: `"Times-Roman"`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `"Times-Roman"`_
 
 This very much depends on the output format and, for non-bitmap output such as PostScript or SVG, the availability of the font when the graph is displayed or printed. As such, it is best to rely on font faces that are generally available, such as Times-Roman, Helvetica or Courier.
 
@@ -1484,7 +1484,7 @@ How font names are resolved also depends on the underlying library that handles 
 
 Note that various font attributes, such as weight and slant, can be built into the font name. Unfortunately, the syntax varies depending on which font system is dominant. Thus, using `fontname="times bold italic"` will produce a bold, slanted Times font using Pango, the usual main font library. Alternatively, `fontname="times:italic"` will produce a slanted Times font from fontconfig, while `fontname="times-bold"` will resolve to a bold Times using Quartz. You will need to ascertain which package is used by your Graphviz system and refer to the relevant documentation.
 
-If Graphviz is not built with a high-level font library, fontname will be considered the name of a Type 1 or True Type font file. If you specify `fontname=schlbk`, the tool will look for a file named `schlbk.ttf` or `schlbk.pfa` or `schlbk.pfb` in one of the directories specified by the [fontpath](../dot-language/attributes/fontpath.md) attribute. The lookup does support various aliases for the common fonts.
+If Graphviz is not built with a high-level font library, fontname will be considered the name of a Type 1 or True Type font file. If you specify `fontname=schlbk`, the tool will look for a file named `schlbk.ttf` or `schlbk.pfa` or `schlbk.pfb` in one of the directories specified by the [fontpath](/docs/d/graph-viz/dot-language/attributes/fontpath) attribute. The lookup does support various aliases for the common fonts.
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -1520,7 +1520,7 @@ _Valid on:_
 
 Allows user control of how basic fontnames are represented in SVG output
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
 If `fontnames` is undefined or `hd`, fontconfig font conventions are used. The default `Times-Roman` font will be mapped to an equivalent available system font, such as `Times New Roman` (Windows) or `Times` (some Linux).
 
@@ -1542,7 +1542,7 @@ _Valid on:_
 
 Directory list used by [libgd](https://libgd.github.io/) to search for bitmap fonts
 
-type: _[string](../dot-language/attribute-types/string.md), default: `<system-dependent>`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `<system-dependent>`_
 
 Used if Graphviz was not built with the [fontconfig library](https://www.freedesktop.org/wiki/Software/fontconfig/).
 
@@ -1566,7 +1566,7 @@ _Valid on:_
 
 Font size, [in points](/doc/info/attrs.html#points), used for text
 
-type: _[double](../dot-language/attribute-types/double.md), default: `14.0`, minimum: `1.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `14.0`, minimum: `1.0`_
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -1600,11 +1600,11 @@ _Valid on:_
 
 ###  forcelabels
 
-Whether to force placement of all [xlabels](../dot-language/attributes/xlabel.md), even if overlapping
+Whether to force placement of all [xlabels](/docs/d/graph-viz/dot-language/attributes/xlabel), even if overlapping
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `true`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `true`_
 
-If true, all [xlabel](../dot-language/attributes/xlabel.md) attributes are placed, even if there is some overlap with nodes or other labels.
+If true, all [xlabel](/docs/d/graph-viz/dot-language/attributes/xlabel) attributes are placed, even if there is some overlap with nodes or other labels.
 
 _Valid on:_
 
@@ -1618,7 +1618,7 @@ _Valid on:_
 
 If a gradient fill is being used, this determines the angle of the fill
 
-type: _[int](../dot-language/attribute-types/int.md), default: `0`, minimum: `0`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `0`, minimum: `0`_
 
 For linear fills, the colors transform along a line specified by the angle and the center of the object. For radial fills, a value of zero causes the colors to transform radially from the center; for non-zero values, the colors transform from a point near the object's periphery as specified by the value.
 
@@ -1638,7 +1638,7 @@ _Valid on:_
 
 Name for a group of nodes, for bundling edges avoiding crossings.
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
 If the end points of an edge belong to the same group, i.e., have the same `group` attribute, parameters are set to avoid crossings and keep the edges straight.
 
@@ -1656,7 +1656,7 @@ _Valid on:_
 
 Center position of an edge's head label
 
-type: _[point](../dot-language/attribute-types/point.md)_
+type: _[point](/docs/d/graph-viz/dot-language/attribute-types/point)_
 
 [In points](/doc/info/attrs.html#points).
 
@@ -1674,7 +1674,7 @@ _Valid on:_
 
 If true, the head of an edge is clipped to the boundary of the head node
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `true`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `true`_
 
 Otherwise, the end of the edge goes to the center of the node, or the center of a port, if applicable.
 
@@ -1688,17 +1688,17 @@ _Valid on:_
 
 ###  headhref
 
-Synonym for [headURL](../dot-language/attributes/head-url.md)
+Synonym for [headURL](/docs/d/graph-viz/dot-language/attributes/head-url)
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
 See also:
 
-  * [edgehref](../dot-language/attributes/edgehref.md), [edgeURL](../dot-language/attributes/edge-url.md)
-  * [headhref](../dot-language/attributes/headhref.md), [headURL](../dot-language/attributes/head-url.md)
-  * [labelhref](../dot-language/attributes/labelhref.md), [labelURL](../dot-language/attributes/label-url.md)
-  * [tailhref](../dot-language/attributes/tailhref.md), [tailURL](../dot-language/attributes/tail-url.md)
-  * [href](../dot-language/attributes/href.md), [URL](../dot-language/attributes/url.md)
+  * [edgehref](/docs/d/graph-viz/dot-language/attributes/edgehref), [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url)
+  * [headhref](/docs/d/graph-viz/dot-language/attributes/headhref), [headURL](/docs/d/graph-viz/dot-language/attributes/head-url)
+  * [labelhref](/docs/d/graph-viz/dot-language/attributes/labelhref), [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url)
+  * [tailhref](/docs/d/graph-viz/dot-language/attributes/tailhref), [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url)
+  * [href](/docs/d/graph-viz/dot-language/attributes/href), [URL](/docs/d/graph-viz/dot-language/attributes/url)
 
 _Valid on:_
 
@@ -1714,7 +1714,7 @@ _Valid on:_
 
 Text label to be placed near head of edge
 
-type: _[lblString](../dot-language/attribute-types/lbl-string.md), default: `""`_
+type: _[lblString](/docs/d/graph-viz/dot-language/attribute-types/lbl-string), default: `""`_
 
 See [limitation](#undir_note).
 
@@ -1730,7 +1730,7 @@ _Valid on:_
 
 Indicates where on the head node to attach the head of the edge
 
-type: _[portPos](../dot-language/attribute-types/port-pos.md), default: `center`_
+type: _[portPos](/docs/d/graph-viz/dot-language/attribute-types/port-pos), default: `center`_
 
 In the default case, the edge is aimed towards the center of the node, and then clipped at the node boundary.
 
@@ -1746,13 +1746,13 @@ _Valid on:_
 
 ###  headtarget
 
-Browser window to use for the [headURL](../dot-language/attributes/head-url.md) link
+Browser window to use for the [headURL](/docs/d/graph-viz/dot-language/attributes/head-url) link
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `<none>`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `<none>`_
 
-If the edge has a [headURL](../dot-language/attributes/head-url.md), `headtarget` determines which window of the browser is used for the URL. Setting `headURL=_graphviz` will open a new window if the window doesn't already exist, or reuse the window if it does.
+If the edge has a [headURL](/docs/d/graph-viz/dot-language/attributes/head-url), `headtarget` determines which window of the browser is used for the URL. Setting `headURL=_graphviz` will open a new window if the window doesn't already exist, or reuse the window if it does.
 
-If undefined, the value of the [target](../dot-language/attributes/target.md) is used.
+If undefined, the value of the [target](/docs/d/graph-viz/dot-language/attributes/target) is used.
 
 _Valid on:_
 
@@ -1768,16 +1768,16 @@ _Valid on:_
 
 Tooltip annotation attached to the head of an edge
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
-Used only if the edge has a [headURL](../dot-language/attributes/head-url.md) attribute.
+Used only if the edge has a [headURL](/docs/d/graph-viz/dot-language/attributes/head-url) attribute.
 
 See also:
 
-  * [edgetooltip](../dot-language/attributes/edgetooltip.md).
-  * [labeltooltip](../dot-language/attributes/labeltooltip.md).
-  * [tailtooltip](../dot-language/attributes/tailtooltip.md).
-  * [tooltip](../dot-language/attributes/tooltip.md).
+  * [edgetooltip](/docs/d/graph-viz/dot-language/attributes/edgetooltip).
+  * [labeltooltip](/docs/d/graph-viz/dot-language/attributes/labeltooltip).
+  * [tailtooltip](/docs/d/graph-viz/dot-language/attributes/tailtooltip).
+  * [tooltip](/docs/d/graph-viz/dot-language/attributes/tooltip).
 
 _Valid on:_
 
@@ -1793,19 +1793,19 @@ _Valid on:_
 
 If defined, `headURL` is output as part of the head label of the edge
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
-Also, this value is used near the head node, overriding any [URL](../dot-language/attributes/url.md) value.
+Also, this value is used near the head node, overriding any [URL](/docs/d/graph-viz/dot-language/attributes/url) value.
 
 See [limitation](#undir_note).
 
 See also:
 
-  * [edgehref](../dot-language/attributes/edgehref.md), [edgeURL](../dot-language/attributes/edge-url.md)
-  * [headhref](../dot-language/attributes/headhref.md), [headURL](../dot-language/attributes/head-url.md)
-  * [labelhref](../dot-language/attributes/labelhref.md), [labelURL](../dot-language/attributes/label-url.md)
-  * [tailhref](../dot-language/attributes/tailhref.md), [tailURL](../dot-language/attributes/tail-url.md)
-  * [href](../dot-language/attributes/href.md), [URL](../dot-language/attributes/url.md)
+  * [edgehref](/docs/d/graph-viz/dot-language/attributes/edgehref), [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url)
+  * [headhref](/docs/d/graph-viz/dot-language/attributes/headhref), [headURL](/docs/d/graph-viz/dot-language/attributes/head-url)
+  * [labelhref](/docs/d/graph-viz/dot-language/attributes/labelhref), [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url)
+  * [tailhref](/docs/d/graph-viz/dot-language/attributes/tailhref), [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url)
+  * [href](/docs/d/graph-viz/dot-language/attributes/href), [URL](/docs/d/graph-viz/dot-language/attributes/url)
 
 _Valid on:_
 
@@ -1821,9 +1821,9 @@ _Valid on:_
 
 Height of node, in inches
 
-type: _[double](../dot-language/attribute-types/double.md), default: `0.5`, minimum: `0.02`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.5`, minimum: `0.02`_
 
-This is taken as the initial, minimum height of the node. If [fixedsize](../dot-language/attributes/fixedsize.md) is true, this will be the final height of the node. Otherwise, if the node label requires more height to fit, the node's height will be increased to contain the label.
+This is taken as the initial, minimum height of the node. If [fixedsize](/docs/d/graph-viz/dot-language/attributes/fixedsize) is true, this will be the final height of the node. Otherwise, if the node label requires more height to fit, the node's height will be increased to contain the label.
 
 If the output format is `dot`, the value given to `height` will be the final value.
 
@@ -1837,7 +1837,7 @@ If the node shape is regular, the width and height are made identical:
 
 If a value below the minimum value (0.02) is set, it will be rounded up to this minimum.
 
-Height Example 
+Height Example
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -1855,7 +1855,7 @@ Height Example
 
 See also:
 
-  * [width](../dot-language/attributes/width.md)
+  * [width](/docs/d/graph-viz/dot-language/attributes/width)
 
 _Valid on:_
 
@@ -1867,17 +1867,17 @@ _Valid on:_
 
 ###  href
 
-Synonym for [URL](../dot-language/attributes/url.md)
+Synonym for [URL](/docs/d/graph-viz/dot-language/attributes/url)
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
 See also:
 
-  * [edgehref](../dot-language/attributes/edgehref.md), [edgeURL](../dot-language/attributes/edge-url.md)
-  * [headhref](../dot-language/attributes/headhref.md), [headURL](../dot-language/attributes/head-url.md)
-  * [labelhref](../dot-language/attributes/labelhref.md), [labelURL](../dot-language/attributes/label-url.md)
-  * [tailhref](../dot-language/attributes/tailhref.md), [tailURL](../dot-language/attributes/tail-url.md)
-  * [href](../dot-language/attributes/href.md), [URL](../dot-language/attributes/url.md)
+  * [edgehref](/docs/d/graph-viz/dot-language/attributes/edgehref), [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url)
+  * [headhref](/docs/d/graph-viz/dot-language/attributes/headhref), [headURL](/docs/d/graph-viz/dot-language/attributes/head-url)
+  * [labelhref](/docs/d/graph-viz/dot-language/attributes/labelhref), [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url)
+  * [tailhref](/docs/d/graph-viz/dot-language/attributes/tailhref), [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url)
+  * [href](/docs/d/graph-viz/dot-language/attributes/href), [URL](/docs/d/graph-viz/dot-language/attributes/url)
 
 _Valid on:_
 
@@ -1896,7 +1896,7 @@ _Valid on:_
 
 Identifier for graph objects
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
 Allows the graph author to provide an identifier for graph objects which is to be included in the output.
 
@@ -1927,7 +1927,7 @@ _Valid on:_
 
 Gives the name of a file containing an image to be displayed inside a node
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
 The image file must be in one of the recognized [formats](/docs/outputs/#image-formats), typically JPEG, PNG, GIF, BMP, SVG, or Postscript, and be able to be converted into the desired output format.
 
@@ -1939,7 +1939,7 @@ The file must contain the image size information:
 
 
 
-Unlike with the [shapefile](../dot-language/attributes/shapefile.md) attribute, the image is treated as node content rather than the entire node. In particular, an image can be contained in a node of any shape, not just a rectangle.
+Unlike with the [shapefile](/docs/d/graph-viz/dot-language/attributes/shapefile) attribute, the image is treated as node content rather than the entire node. In particular, an image can be contained in a node of any shape, not just a rectangle.
 
 Only paths to local resources are supported. If you want to use a URL to a remote resource, see the [dot_url_resolve.py](https://gitlab.com/graphviz/graphviz/-/blob/main/contrib/dot_url_resolve.py) script.
 
@@ -1955,9 +1955,9 @@ _Valid on:_
 
 A list of directories in which to look for image files
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
-When specified by the [image](../dot-language/attributes/image.md) attribute or using the `IMG` element in [HTML-like labels](/doc/info/shapes.html#html).
+When specified by the [image](/docs/d/graph-viz/dot-language/attributes/image) attribute or using the `IMG` element in [HTML-like labels](/doc/info/shapes.html#html).
 
 `imagepath` should be a list of (absolute or relative) pathnames, each separated by a semicolon `;` (for Windows) or a colon `:` (all other OS).
 
@@ -1977,7 +1977,7 @@ _Valid on:_
 
 Controls how an image is positioned within its containing node
 
-type: _[string](../dot-language/attribute-types/string.md), default: `"mc"`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `"mc"`_
 
 `imagepos` only has an effect when the image is smaller than the containing node.
 
@@ -2007,11 +2007,11 @@ _Valid on:_
 
 Controls how an image fills its containing node
 
-type: _[bool](../dot-language/attribute-types/bool.md) | [string](../dot-language/attribute-types/string.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `false`_
 
-In general, the image is given its natural size, (cf. [dpi](../dot-language/attributes/dpi.md)), and the node size is made large enough to contain its image, its label, its margin, and its peripheries.
+In general, the image is given its natural size, (cf. [dpi](/docs/d/graph-viz/dot-language/attributes/dpi)), and the node size is made large enough to contain its image, its label, its margin, and its peripheries.
 
-Its width and height will also be at least as large as its minimum [width](../dot-language/attributes/width.md) and [height](../dot-language/attributes/height.md). If, however, `fixedsize=true`, the width and height attributes specify the exact size of the node.
+Its width and height will also be at least as large as its minimum [width](/docs/d/graph-viz/dot-language/attributes/width) and [height](/docs/d/graph-viz/dot-language/attributes/height). If, however, `fixedsize=true`, the width and height attributes specify the exact size of the node.
 
   * During rendering, in the default case (`imagescale=false`), the image retains its natural size.
   * If `imagescale=true`, the image is uniformly scaled (i.e., its aspect ratio is preserved) to fit inside the node. At least one dimension of the image will be as large as possible given the size of the node.
@@ -2035,13 +2035,13 @@ _Valid on:_
 
 ###  inputscale
 
-Scales the input [positions](../dot-language/attributes/pos.md) to convert between length units
+Scales the input [positions](/docs/d/graph-viz/dot-language/attributes/pos) to convert between length units
 
-type: _[double](../dot-language/attribute-types/double.md), default: `<none>`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `<none>`_
 
-For layout algorithms that support initial input positions (specified by the [pos](../dot-language/attributes/pos.md) attribute), this attribute can be used to appropriately scale the values.
+For layout algorithms that support initial input positions (specified by the [pos](/docs/d/graph-viz/dot-language/attributes/pos) attribute), this attribute can be used to appropriately scale the values.
 
-By default, [fdp](/docs/layouts/fdp/) and [neato](/docs/layouts/neato/) interpret the x and y values of [pos](../dot-language/attributes/pos.md) as being in inches. (**NOTE:** `neato -n(2)` treats the coordinates as being in points, being the unit used by the layout algorithms for the pos attribute.) Thus, if the graph has pos attributes in points, one should set `inputscale=72`. This can also be set on the command line using the [-s` flag](/doc/info/command.html#-s).
+By default, [fdp](/docs/layouts/fdp/) and [neato](/docs/layouts/neato/) interpret the x and y values of [pos](/docs/d/graph-viz/dot-language/attributes/pos) as being in inches. (**NOTE:** `neato -n(2)` treats the coordinates as being in points, being the unit used by the layout algorithms for the pos attribute.) Thus, if the graph has pos attributes in points, one should set `inputscale=72`. This can also be set on the command line using the [-s` flag](/doc/info/command.html#-s).
 
 If unset, no scaling is done and the units on input are treated as inches.
 
@@ -2061,11 +2061,11 @@ _Valid on:_
 
 Spring constant used in virtual physical model
 
-type: _[double](../dot-language/attribute-types/double.md), default: `0.3`, minimum: `0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.3`, minimum: `0`_
 
 It roughly corresponds to an ideal edge length (in inches), in that increasing `K` tends to increase the distance between nodes.
 
-Note that the edge attribute [len](../dot-language/attributes/len.md) can be used to override this value for adjacent nodes.
+Note that the edge attribute [len](/docs/d/graph-viz/dot-language/attributes/len) can be used to override this value for adjacent nodes.
 
 _Valid on:_
 
@@ -2082,9 +2082,9 @@ _Valid on:_
 
 Text label attached to objects
 
-type: _[lblString](../dot-language/attribute-types/lbl-string.md), default: `"\N"` (nodes) , `""` (otherwise) _
+type: _[lblString](/docs/d/graph-viz/dot-language/attribute-types/lbl-string), default: `"\N"` (nodes) , `""` (otherwise) _
 
-If a node's [shape](../dot-language/attributes/shape.md) is record, then the label can have a [special format](/doc/info/shapes.html#record) which describes the record layout.
+If a node's [shape](/docs/d/graph-viz/dot-language/attributes/shape) is record, then the label can have a [special format](/doc/info/shapes.html#record) which describes the record layout.
 
 Note that a node's default label is `"\N"`, so the node's name or ID becomes its label.
 
@@ -2092,7 +2092,7 @@ Technically, a node's name can be an HTML string but this will not mean that the
 
 To get an HTML-like label, the label attribute value itself must be an HTML string.
 
-Example: Van Gogh Paintings 
+Example: Van Gogh Paintings
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -2110,7 +2110,7 @@ Example: Van Gogh Paintings
     spwgfh [label="Self-Portrait with Grey Felt Hat"]
     spaap [label="Self-Portrait as a Painter"]
   }
-  
+
   subgraph cluster_flowers {
     label="Flowers"
 
@@ -2135,7 +2135,7 @@ _Valid on:_
 
 Whether to treat a node whose name has the form `|edgelabel|*` as a special node representing an edge label.
 
-type: _[int](../dot-language/attribute-types/int.md), default: `0`, minimum: `0`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `0`, minimum: `0`_
 
   * The default, `label_scheme=0`, produces no effect.
   * If `label_scheme=1`, `sfdp` uses a penalty-based method to make that kind of node close to the center of its neighbor.
@@ -2156,9 +2156,9 @@ _Valid on:_
 
 The angle (in degrees) in polar coordinates of the head & tail edge labels.
 
-type: _[double](../dot-language/attribute-types/double.md), default: `-25.0`, minimum: `-180.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `-25.0`, minimum: `-180.0`_
 
-Determines, along with [labeldistance](../dot-language/attributes/labeldistance.md), where the [headlabel](../dot-language/attributes/headlabel.md) / [taillabel](../dot-language/attributes/taillabel.md) are placed with respect to the head / tail in polar coordinates.
+Determines, along with [labeldistance](/docs/d/graph-viz/dot-language/attributes/labeldistance), where the [headlabel](/docs/d/graph-viz/dot-language/attributes/headlabel) / [taillabel](/docs/d/graph-viz/dot-language/attributes/taillabel) are placed with respect to the head / tail in polar coordinates.
 
 The origin in the coordinate system is the point where the edge touches the node. The ray of 0 degrees goes from the origin back along the edge, parallel to the edge at the origin.
 
@@ -2174,15 +2174,15 @@ _Valid on:_
 
 ###  labeldistance
 
-Scaling factor for the distance of [headlabel](../dot-language/attributes/headlabel.md) / [taillabel](../dot-language/attributes/taillabel.md) from the head / tail nodes.
+Scaling factor for the distance of [headlabel](/docs/d/graph-viz/dot-language/attributes/headlabel) / [taillabel](/docs/d/graph-viz/dot-language/attributes/taillabel) from the head / tail nodes.
 
-type: _[double](../dot-language/attribute-types/double.md), default: `1.0`, minimum: `0.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1.0`, minimum: `0.0`_
 
 The default distance is 10 points.
 
 `labeldistance` multiplies that default.
 
-See [labelangle](../dot-language/attributes/labelangle.md) for more details.
+See [labelangle](/docs/d/graph-viz/dot-language/attributes/labelangle) for more details.
 
 _Valid on:_
 
@@ -2196,7 +2196,7 @@ _Valid on:_
 
 If true, allows edge labels to be less constrained in position
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
 In particular, it may appear on top of other edges.
 
@@ -2210,11 +2210,11 @@ _Valid on:_
 
 ###  labelfontcolor
 
-Color used for [headlabel](../dot-language/attributes/headlabel.md) and [taillabel](../dot-language/attributes/taillabel.md).
+Color used for [headlabel](/docs/d/graph-viz/dot-language/attributes/headlabel) and [taillabel](/docs/d/graph-viz/dot-language/attributes/taillabel).
 
-type: _[color](../dot-language/attribute-types/color.md), default: `black`_
+type: _[color](/docs/d/graph-viz/dot-language/attribute-types/color), default: `black`_
 
-If not set, defaults to edge's [fontcolor](../dot-language/attributes/fontcolor.md).
+If not set, defaults to edge's [fontcolor](/docs/d/graph-viz/dot-language/attributes/fontcolor).
 
 _Valid on:_
 
@@ -2228,11 +2228,11 @@ _Valid on:_
 
 Font for `headlabel` and `taillabel`
 
-type: _[string](../dot-language/attribute-types/string.md), default: `"Times-Roman"`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `"Times-Roman"`_
 
-Font used for [headlabel](../dot-language/attributes/headlabel.md) and [taillabel](../dot-language/attributes/taillabel.md).
+Font used for [headlabel](/docs/d/graph-viz/dot-language/attributes/headlabel) and [taillabel](/docs/d/graph-viz/dot-language/attributes/taillabel).
 
-If not set, defaults to edge's [fontname](../dot-language/attributes/fontname.md).
+If not set, defaults to edge's [fontname](/docs/d/graph-viz/dot-language/attributes/fontname).
 
 _Valid on:_
 
@@ -2246,11 +2246,11 @@ _Valid on:_
 
 Font size of `headlabel` and `taillabel`
 
-type: _[double](../dot-language/attribute-types/double.md), default: `14.0`, minimum: `1.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `14.0`, minimum: `1.0`_
 
-Font size, [in points](/doc/info/attrs.html#points), used for [headlabel](../dot-language/attributes/headlabel.md) and [taillabel](../dot-language/attributes/taillabel.md).
+Font size, [in points](/doc/info/attrs.html#points), used for [headlabel](/docs/d/graph-viz/dot-language/attributes/headlabel) and [taillabel](/docs/d/graph-viz/dot-language/attributes/taillabel).
 
-If not set, defaults to edge's [fontsize](../dot-language/attributes/fontsize.md).
+If not set, defaults to edge's [fontsize](/docs/d/graph-viz/dot-language/attributes/fontsize).
 
 _Valid on:_
 
@@ -2262,17 +2262,17 @@ _Valid on:_
 
 ###  labelhref
 
-Synonym for [labelURL](../dot-language/attributes/label-url.md)
+Synonym for [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url)
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
 See also:
 
-  * [edgehref](../dot-language/attributes/edgehref.md), [edgeURL](../dot-language/attributes/edge-url.md)
-  * [headhref](../dot-language/attributes/headhref.md), [headURL](../dot-language/attributes/head-url.md)
-  * [labelhref](../dot-language/attributes/labelhref.md), [labelURL](../dot-language/attributes/label-url.md)
-  * [tailhref](../dot-language/attributes/tailhref.md), [tailURL](../dot-language/attributes/tail-url.md)
-  * [href](../dot-language/attributes/href.md), [URL](../dot-language/attributes/url.md)
+  * [edgehref](/docs/d/graph-viz/dot-language/attributes/edgehref), [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url)
+  * [headhref](/docs/d/graph-viz/dot-language/attributes/headhref), [headURL](/docs/d/graph-viz/dot-language/attributes/head-url)
+  * [labelhref](/docs/d/graph-viz/dot-language/attributes/labelhref), [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url)
+  * [tailhref](/docs/d/graph-viz/dot-language/attributes/tailhref), [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url)
+  * [href](/docs/d/graph-viz/dot-language/attributes/href), [URL](/docs/d/graph-viz/dot-language/attributes/url)
 
 _Valid on:_
 
@@ -2288,7 +2288,7 @@ _Valid on:_
 
 Justification for graph & cluster labels
 
-type: _[string](../dot-language/attribute-types/string.md), default: `"c"`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `"c"`_
 
   * If `labeljust=r`, the label is right-justified within bounding rectangle
   * If `labeljust=l`, left-justified
@@ -2298,7 +2298,7 @@ type: _[string](../dot-language/attribute-types/string.md), default: `"c"`_
 
 Note that a subgraph inherits attributes from its parent. Thus, if the root graph sets `labeljust=l`, the subgraph inherits this value.
 
-Graph label justifications 
+Graph label justifications
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -2314,7 +2314,7 @@ Graph label justifications
 }</code></pre>
 </div>
 
-Graph label justifications 
+Graph label justifications
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -2330,7 +2330,7 @@ Graph label justifications
 }</code></pre>
 </div>
 
-Cluster label justifications 
+Cluster label justifications
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -2371,7 +2371,7 @@ _Valid on:_
 
 Vertical placement of labels for nodes, root graphs and clusters
 
-type: _[string](../dot-language/attribute-types/string.md), default: `"t"` (clusters) , `"b"` (root graphs) , `"c"` (nodes) _
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `"t"` (clusters) , `"b"` (root graphs) , `"c"` (nodes) _
 
 For graphs and clusters, only `labelloc=t` and `labelloc=b` are allowed, corresponding to placement at the top and bottom, respectively.
 
@@ -2385,7 +2385,7 @@ If `labelloc=t`, `labelloc=c`, `labelloc=b`, the label is aligned with the top, 
 
 By default, the label is vertically centered.
 
-Label at top of graph 
+Label at top of graph
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -2401,7 +2401,7 @@ Label at top of graph
 }</code></pre>
 </div>
 
-Label at bottom of graph 
+Label at bottom of graph
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -2417,7 +2417,7 @@ Label at bottom of graph
 }</code></pre>
 </div>
 
-Cluster Label Locations 
+Cluster Label Locations
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -2441,7 +2441,7 @@ Cluster Label Locations
 }</code></pre>
 </div>
 
-Node label positions 
+Node label positions
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -2469,15 +2469,15 @@ _Valid on:_
 
 ###  labeltarget
 
-Browser window to open [labelURL](../dot-language/attributes/label-url.md) links in
+Browser window to open [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url) links in
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `<none>`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `<none>`_
 
-If the edge has a [URL](../dot-language/attributes/url.md) or [labelURL](../dot-language/attributes/label-url.md) attribute, this attribute determines which window of the browser is used for the URL attached to the label.
+If the edge has a [URL](/docs/d/graph-viz/dot-language/attributes/url) or [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url) attribute, this attribute determines which window of the browser is used for the URL attached to the label.
 
 Setting `labeltarget=_graphviz` will open a new window if it doesn't already exist, or reuse it if it does.
 
-If undefined, the value of the [target](../dot-language/attributes/target.md) is used.
+If undefined, the value of the [target](/docs/d/graph-viz/dot-language/attributes/target) is used.
 
 _Valid on:_
 
@@ -2493,12 +2493,12 @@ _Valid on:_
 
 Tooltip annotation attached to label of an edge
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
-  * [edgetooltip](../dot-language/attributes/edgetooltip.md).
-  * [headtooltip](../dot-language/attributes/headtooltip.md).
-  * [tailtooltip](../dot-language/attributes/tailtooltip.md).
-  * [tooltip](../dot-language/attributes/tooltip.md).
+  * [edgetooltip](/docs/d/graph-viz/dot-language/attributes/edgetooltip).
+  * [headtooltip](/docs/d/graph-viz/dot-language/attributes/headtooltip).
+  * [tailtooltip](/docs/d/graph-viz/dot-language/attributes/tailtooltip).
+  * [tooltip](/docs/d/graph-viz/dot-language/attributes/tooltip).
 
 _Valid on:_
 
@@ -2514,17 +2514,17 @@ _Valid on:_
 
 If defined, `labelURL` is the link used for the label of an edge
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
-`labelURL` overrides any [URL](../dot-language/attributes/url.md) defined for the edge.
+`labelURL` overrides any [URL](/docs/d/graph-viz/dot-language/attributes/url) defined for the edge.
 
 See also:
 
-  * [edgehref](../dot-language/attributes/edgehref.md), [edgeURL](../dot-language/attributes/edge-url.md)
-  * [headhref](../dot-language/attributes/headhref.md), [headURL](../dot-language/attributes/head-url.md)
-  * [labelhref](../dot-language/attributes/labelhref.md), [labelURL](../dot-language/attributes/label-url.md)
-  * [tailhref](../dot-language/attributes/tailhref.md), [tailURL](../dot-language/attributes/tail-url.md)
-  * [href](../dot-language/attributes/href.md), [URL](../dot-language/attributes/url.md)
+  * [edgehref](/docs/d/graph-viz/dot-language/attributes/edgehref), [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url)
+  * [headhref](/docs/d/graph-viz/dot-language/attributes/headhref), [headURL](/docs/d/graph-viz/dot-language/attributes/head-url)
+  * [labelhref](/docs/d/graph-viz/dot-language/attributes/labelhref), [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url)
+  * [tailhref](/docs/d/graph-viz/dot-language/attributes/tailhref), [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url)
+  * [href](/docs/d/graph-viz/dot-language/attributes/href), [URL](/docs/d/graph-viz/dot-language/attributes/url)
 
 _Valid on:_
 
@@ -2540,11 +2540,11 @@ _Valid on:_
 
 If true, the graph is rendered in landscape mode
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
-Synonymous with `[rotate](../dot-language/attributes/rotate.md)=90` or `[orientation](../dot-language/attributes/orientation.md)=landscape`.
+Synonymous with `[rotate](/docs/d/graph-viz/dot-language/attributes/rotate)=90` or `[orientation](/docs/d/graph-viz/dot-language/attributes/orientation)=landscape`.
 
-Rotations 
+Rotations
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -2561,8 +2561,8 @@ Rotations
 
 See also:
 
-  * [rotate](../dot-language/attributes/rotate.md)
-  * [orientation](../dot-language/attributes/orientation.md)
+  * [rotate](/docs/d/graph-viz/dot-language/attributes/rotate)
+  * [orientation](/docs/d/graph-viz/dot-language/attributes/orientation)
 
 _Valid on:_
 
@@ -2576,7 +2576,7 @@ _Valid on:_
 
 Specifies layers in which the node, edge or cluster is present
 
-type: _[layerRange](../dot-language/attribute-types/layer-range.md), default: `""`_
+type: _[layerRange](/docs/d/graph-viz/dot-language/attribute-types/layer-range), default: `""`_
 
 _Valid on:_
 
@@ -2590,9 +2590,9 @@ _Valid on:_
 
 ###  layerlistsep
 
-The separator characters used to split attributes of type [layerRange](../dot-language/attribute-types/layer-range.md) into a list of ranges.
+The separator characters used to split attributes of type [layerRange](/docs/d/graph-viz/dot-language/attribute-types/layer-range) into a list of ranges.
 
-type: _[string](../dot-language/attribute-types/string.md), default: `","`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `","`_
 
 _Valid on:_
 
@@ -2606,7 +2606,7 @@ _Valid on:_
 
 A linearly ordered list of layer names attached to the graph
 
-type: _[layerList](../dot-language/attribute-types/layer-list.md), default: `""`_
+type: _[layerList](/docs/d/graph-viz/dot-language/attribute-types/layer-list), default: `""`_
 
 The graph is then output in separate layers. Only those components belonging to the current output layer appear.
 
@@ -2624,7 +2624,7 @@ _Valid on:_
 
 Selects a list of layers to be emitted
 
-type: _[layerRange](../dot-language/attribute-types/layer-range.md), default: `""`_
+type: _[layerRange](/docs/d/graph-viz/dot-language/attribute-types/layer-range), default: `""`_
 
 _Valid on:_
 
@@ -2636,9 +2636,9 @@ _Valid on:_
 
 ###  layersep
 
-The separator characters for splitting the [layers](../dot-language/attributes/layers.md) attribute into a list of layer names.
+The separator characters for splitting the [layers](/docs/d/graph-viz/dot-language/attributes/layers) attribute into a list of layer names.
 
-type: _[string](../dot-language/attribute-types/string.md), default: `":\t "`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `":\t "`_
 
 _Valid on:_
 
@@ -2652,7 +2652,7 @@ _Valid on:_
 
 Which [layout engine](/docs/layouts/) to use
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
 Specifies the name of the [layout engine](/docs/layouts/) to use, such as `dot` or `neato`.
 
@@ -2674,11 +2674,11 @@ _Valid on:_
 
 Preferred edge length, in inches
 
-type: _[double](../dot-language/attribute-types/double.md), default: `1.0` (neato) , `0.3` (fdp) _
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1.0` (neato) , `0.3` (fdp) _
 
 See also:
 
-  * [minlen](../dot-language/attributes/minlen.md)
+  * [minlen](/docs/d/graph-viz/dot-language/attributes/minlen)
 
 _Valid on:_
 
@@ -2694,7 +2694,7 @@ _Valid on:_
 
 Number of levels allowed in the multilevel scheme
 
-type: _[int](../dot-language/attribute-types/int.md), default: `INT_MAX`, minimum: `0.0`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `INT_MAX`, minimum: `0.0`_
 
 _Valid on:_
 
@@ -2710,9 +2710,9 @@ _Valid on:_
 
 strictness of neato level constraints
 
-type: _[double](../dot-language/attribute-types/double.md), default: `0.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.0`_
 
-Specifies strictness of level constraints in [neato](/docs/layouts/neato/) when `[mode](../dot-language/attributes/mode.md)="ipsep"` or `[mode](../dot-language/attributes/mode.md)=hier`.
+Specifies strictness of level constraints in [neato](/docs/layouts/neato/) when `[mode](/docs/d/graph-viz/dot-language/attributes/mode)="ipsep"` or `[mode](/docs/d/graph-viz/dot-language/attributes/mode)=hier`.
 
 Larger positive values mean stricter constraints, which demand more separation between levels. On the other hand, negative values will relax the constraints by allowing some overlap between the levels.
 
@@ -2730,9 +2730,9 @@ _Valid on:_
 
 Logical head of an edge
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
-When [compound](../dot-language/attributes/compound.md) is true, if `lhead` is defined and is the name of a cluster containing the real head, the edge is clipped to the boundary of the cluster.
+When [compound](/docs/d/graph-viz/dot-language/attributes/compound) is true, if `lhead` is defined and is the name of a cluster containing the real head, the edge is clipped to the boundary of the cluster.
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -2755,7 +2755,7 @@ When [compound](../dot-language/attributes/compound.md) is true, if `lhead` is d
 
   node1 -&gt; node2 [label="1"];
   node3 -&gt; node4 [label="2" ltail="cluster_a"];
-  
+
   node5 -&gt; node6 [label="3" lhead="cluster_b"];
   node7 -&gt; node8 [label="4" ltail="cluster_a" lhead="cluster_b"];
 }</code></pre>
@@ -2777,7 +2777,7 @@ _Valid on:_
 
 Height of graph or cluster label, in inches
 
-type: _[double](../dot-language/attribute-types/double.md)_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double)_
 
 _Valid on:_
 
@@ -2794,11 +2794,11 @@ _Valid on:_
 
 How long strings should get before overflowing to next line, for text output.
 
-type: _[int](../dot-language/attribute-types/int.md), default: `128`, minimum: `60`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `128`, minimum: `60`_
 
 Example, where an 80-character long string (`"a " * 40`) is broken up onto two lines, when printed as [canonical output](/docs/outputs/canon/):
-    
-    
+
+
     $ echo 'digraph G { linelength=60; N0 [label="a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a "]; }' | dot -Tcanon
     digraph G {
             graph [linelength=60];
@@ -2806,7 +2806,7 @@ Example, where an 80-character long string (`"a " * 40`) is broken up onto two l
             N0      [label="a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a \
     a a a a a a a a a a "];
     }
-    
+
 
 The text overflows when the _label_ reaches the given size.
 
@@ -2824,7 +2824,7 @@ _Valid on:_
 
 Label center position
 
-type: _[point](../dot-language/attribute-types/point.md)_
+type: _[point](/docs/d/graph-viz/dot-language/attribute-types/point)_
 
 Label center position, [in points](/doc/info/attrs.html#points).
 
@@ -2844,9 +2844,9 @@ _Valid on:_
 
 Logical tail of an edge
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
-When `[compound](../dot-language/attributes/compound.md)=true`, if `ltail` is defined and is the name of a cluster containing the real tail, the edge is clipped to the boundary of the cluster.
+When `[compound](/docs/d/graph-viz/dot-language/attributes/compound)=true`, if `ltail` is defined and is the name of a cluster containing the real tail, the edge is clipped to the boundary of the cluster.
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -2869,7 +2869,7 @@ When `[compound](../dot-language/attributes/compound.md)=true`, if `ltail` is de
 
   node1 -&gt; node2 [label="1"];
   node3 -&gt; node4 [label="2" ltail="cluster_a"];
-  
+
   node5 -&gt; node6 [label="3" lhead="cluster_b"];
   node7 -&gt; node8 [label="4" ltail="cluster_a" lhead="cluster_b"];
 }</code></pre>
@@ -2891,7 +2891,7 @@ _Valid on:_
 
 Width of graph or cluster label, in inches
 
-type: _[double](../dot-language/attribute-types/double.md)_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double)_
 
 _Valid on:_
 
@@ -2908,17 +2908,17 @@ _Valid on:_
 
 For graphs, this sets x and y margins of canvas, in inches
 
-type: _[double](../dot-language/attribute-types/double.md) | [point](../dot-language/attribute-types/point.md), default: `<device-dependent>`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double) | [point](/docs/d/graph-viz/dot-language/attribute-types/point), default: `<device-dependent>`_
 
 If the margin is a single double, both margins are set equal to the given value.
 
-Note that the margin is not part of the drawing but just empty space left around the drawing. The margin basically corresponds to a translation of drawing, as would be necessary to center a drawing on a page. Nothing is actually drawn in the margin. To actually extend the background of a drawing, see the [pad](../dot-language/attributes/pad.md) attribute.
+Note that the margin is not part of the drawing but just empty space left around the drawing. The margin basically corresponds to a translation of drawing, as would be necessary to center a drawing on a page. Nothing is actually drawn in the margin. To actually extend the background of a drawing, see the [pad](/docs/d/graph-viz/dot-language/attributes/pad) attribute.
 
 For clusters, `margin` specifies the space between the nodes in the cluster and the cluster bounding box. By default, this is 8 points.
 
 For nodes, this attribute specifies space left around the node's label. By default, the value is `0.11,0.055`.
 
-Nodes Example: Wide Margins, Tall Margins, and Equal Margins 
+Nodes Example: Wide Margins, Tall Margins, and Equal Margins
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -2934,7 +2934,7 @@ Nodes Example: Wide Margins, Tall Margins, and Equal Margins
 }</code></pre>
 </div>
 
-Example: Cluster and Graph Margins 
+Example: Cluster and Graph Margins
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -2946,7 +2946,7 @@ Example: Cluster and Graph Margins
   <pre><code class="language-dot">graph {
     bgcolor=lightgray
     margin=0 # in inches
-    
+
     subgraph cluster_one {
       margin=8 # in points
       a
@@ -2974,7 +2974,7 @@ _Valid on:_
 
 Sets the number of iterations used
 
-type: _[int](../dot-language/attribute-types/int.md), default: `100 * # nodes` (mode == KK) , `200` (mode == major) , `30` (mode == sgd) , `600` (fdp) _
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `100 * # nodes` (mode == KK) , `200` (mode == major) , `30` (mode == sgd) , `600` (fdp) _
 
 _Valid on:_
 
@@ -2990,7 +2990,7 @@ _Valid on:_
 
 Scale factor for mincross (mc) edge crossing minimizer parameters
 
-type: _[double](../dot-language/attribute-types/double.md), default: `1.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1.0`_
 
 Multiplicative scale factor used to alter the `MinQuit` (default = 8) and `MaxIter` (default = 24) parameters used during crossing minimization.
 
@@ -3010,7 +3010,7 @@ _Valid on:_
 
 Specifies the minimum separation between all nodes
 
-type: _[double](../dot-language/attribute-types/double.md), default: `1.0`, minimum: `0.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1.0`, minimum: `0.0`_
 
 _Valid on:_
 
@@ -3026,11 +3026,11 @@ _Valid on:_
 
 Minimum edge length (rank difference between head and tail)
 
-type: _[int](../dot-language/attribute-types/int.md), default: `1`, minimum: `0`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `1`, minimum: `0`_
 
 See also:
 
-  * [len](../dot-language/attributes/len.md)
+  * [len](/docs/d/graph-viz/dot-language/attributes/len)
 
 _Valid on:_
 
@@ -3046,20 +3046,20 @@ _Valid on:_
 
 Technique for optimizing the layout
 
-type: _[string](../dot-language/attribute-types/string.md), default: `major`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `major`_
 
 [neato](/docs/layouts/neato/) supports modes:
 
   * `mode="major"`: `neato` uses stress majorization1.
   * `mode="KK"`: `neato` uses the Kamada-Kawai2 version of the gradient descent method. `KK` is sometimes appreciably faster for small (number of nodes < 100) graphs. A significant disadvantage is that `KK` may cycle.
-  * `mode="sgd"`: `neato` uses a version of the Stochastic Gradient Descent3 method. `sgd`'s advantage is faster and more reliable convergence than both the previous methods, while `sgd`'s disadvantage is that it runs in a fixed number of iterations and may require larger values of [maxiter](../dot-language/attributes/maxiter.md) in some graphs.
+  * `mode="sgd"`: `neato` uses a version of the Stochastic Gradient Descent3 method. `sgd`'s advantage is faster and more reliable convergence than both the previous methods, while `sgd`'s disadvantage is that it runs in a fixed number of iterations and may require larger values of [maxiter](/docs/d/graph-viz/dot-language/attributes/maxiter) in some graphs.
 
 
 
 There are two experimental modes in `neato`:
 
   * `mode="hier"`, which adds a top-down directionality similar to the layout used in `dot`, and
-  * `mode="ipsep"`, which allows the graph to specify minimum vertical and horizontal distances between nodes. (See the [sep](../dot-language/attributes/sep.md) attribute.)
+  * `mode="ipsep"`, which allows the graph to specify minimum vertical and horizontal distances between nodes. (See the [sep](/docs/d/graph-viz/dot-language/attributes/sep) attribute.)
 
 
 
@@ -3088,16 +3088,16 @@ _Valid on:_
 
 Specifies how the distance matrix is computed for the input graph
 
-type: _[string](../dot-language/attribute-types/string.md), default: `shortpath`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `shortpath`_
 
-The distance matrix specifies the ideal distance between every pair of nodes. `neato` attempts to find a layout which best achieves these distances. By default, it uses the length of the shortest path, where the length of each edge is given by its [len](../dot-language/attributes/len.md) attribute.
+The distance matrix specifies the ideal distance between every pair of nodes. `neato` attempts to find a layout which best achieves these distances. By default, it uses the length of the shortest path, where the length of each edge is given by its [len](/docs/d/graph-viz/dot-language/attributes/len) attribute.
 
   * If `model="circuit"`, neato uses the circuit resistance model to compute the distances. This tends to emphasize clusters.
   * If `model="subset"`, neato uses the subset model. This sets the edge length to be the number of nodes that are neighbors of exactly one of the end points, and then calculates the shortest paths. This helps to separate nodes with high degree.
 
 
 
-For more control of distances, one can use `model=mds`. In this case, the [len](../dot-language/attributes/len.md) of an edge is used as the ideal distance between its vertices.
+For more control of distances, one can use `model=mds`. In this case, the [len](/docs/d/graph-viz/dot-language/attributes/len) of an edge is used as the ideal distance between its vertices.
 
 A shortest path calculation is only used for pairs of nodes not connected by an edge. Thus, by supplying a complete graph, the input can specify all of the relevant distances.
 
@@ -3115,7 +3115,7 @@ _Valid on:_
 
 Whether to use a single global ranking, ignoring clusters
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
 The original ranking algorithm in `dot` is recursive on clusters. This can produce fewer ranks and a more compact layout, but sometimes at the cost of a head node being place on a higher rank than the tail node. It also assumes that a node is not constrained in separate, incompatible subgraphs. For example, a node cannot be in a cluster and also be constrained by `rank=same` with a node not in the cluster.
 
@@ -3135,11 +3135,11 @@ _Valid on:_
 
 In `dot`, `nodesep` specifies the minimum space between two adjacent nodes in the same rank, in inches
 
-type: _[double](../dot-language/attribute-types/double.md), default: `0.25`, minimum: `0.02`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.25`, minimum: `0.02`_
 
 For other layouts, `nodesep` affects the spacing between loops on a single node, or multiedges between a pair of nodes.
 
-Small node separation 
+Small node separation
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -3154,7 +3154,7 @@ Small node separation
 }</code></pre>
 </div>
 
-Large node separation 
+Large node separation
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -3181,15 +3181,15 @@ _Valid on:_
 
 Whether to justify multiline text vs the previous text line (rather than the side of the container).
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
-By default, the justification of multi-line labels is done within the largest context that makes sense. Thus, in the label of a polygonal node, a left-justified line will align with the left side of the node (shifted by the prescribed [margin](../dot-language/attributes/margin.md)). In record nodes, left-justified line will line up with the left side of the enclosing column of fields. If `nojustify=true`, multi-line labels will be justified in the context of itself.
+By default, the justification of multi-line labels is done within the largest context that makes sense. Thus, in the label of a polygonal node, a left-justified line will align with the left side of the node (shifted by the prescribed [margin](/docs/d/graph-viz/dot-language/attributes/margin)). In record nodes, left-justified line will line up with the left side of the enclosing column of fields. If `nojustify=true`, multi-line labels will be justified in the context of itself.
 
 For example, if `nojustify` is set, the first label line is long, and the second is shorter and left-justified, the second will align with the left-most character in the first line, regardless of how large the node might be.
 
 See this example containing the `\l` (left-justify) escape-string:
 
-Nojustify causes text to align with previous text line, not left side of box 
+Nojustify causes text to align with previous text line, not left side of box
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -3206,7 +3206,7 @@ Nojustify causes text to align with previous text line, not left side of box
 }</code></pre>
 </div>
 
-Nojustify causes text to align with previous text line, not record column 
+Nojustify causes text to align with previous text line, not record column
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -3237,7 +3237,7 @@ _Valid on:_
 
 normalizes coordinates of final layout
 
-type: _[double](../dot-language/attribute-types/double.md) | [bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double) | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
 So that the first point is at the origin, and then rotates the layout so that the angle of the first edge is specified by the value of `normalize` in degrees.
 
@@ -3259,7 +3259,7 @@ _Valid on:_
 
 Whether to avoid translating layout to the origin point
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
 By default, the final layout is translated so that the lower-left corner of the bounding box is at the origin.
 
@@ -3281,7 +3281,7 @@ _Valid on:_
 
 Sets number of iterations in network simplex applications
 
-type: _[double](../dot-language/attribute-types/double.md)_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double)_
 
 `nslimit` is used in computing `node x coordinates`.
 
@@ -3301,7 +3301,7 @@ _Valid on:_
 
 Sets number of iterations in network simplex applications
 
-type: _[double](../dot-language/attribute-types/double.md)_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double)_
 
 `nslimit1` is used for ranking nodes.
 
@@ -3321,11 +3321,11 @@ _Valid on:_
 
 Whether to draw circo graphs around one circle.
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
 Observe two examples of rendering the same graph:
 
-Example: Multiple Blocks 
+Example: Multiple Blocks
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -3343,7 +3343,7 @@ Example: Multiple Blocks
     N2 -&gt; N3
     N3 -&gt; N4
     N4 -&gt; N0
-    
+
     N4 -&gt; N5
     N5 -&gt; N6
     N6 -&gt; N7
@@ -3352,7 +3352,7 @@ Example: Multiple Blocks
 }</code></pre>
 </div>
 
-Example: One Block 
+Example: One Block
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -3370,7 +3370,7 @@ Example: One Block
     N2 -&gt; N3
     N3 -&gt; N4
     N4 -&gt; N0
-    
+
     N4 -&gt; N5
     N5 -&gt; N6
     N6 -&gt; N7
@@ -3393,7 +3393,7 @@ _Valid on:_
 
 Constrains the left-to-right ordering of node edges.
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
 If `ordering="out"`, then the outedges of a node, that is, edges with the node as its tail node, must appear left-to-right in the same order in which they are defined in the input.
 
@@ -3418,13 +3418,13 @@ _Valid on:_
 
 node shape rotation angle, or graph orientation
 
-type: _[double](../dot-language/attribute-types/double.md) | [string](../dot-language/attribute-types/string.md), default: `0.0`, `""`, minimum: `-360.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double) | [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `0.0`, `""`, minimum: `-360.0`_
 
 When used on nodes: Angle, in degrees, to rotate polygon node shapes. For any number of polygon sides, 0 degrees rotation results in a flat base. When used on graphs: If `"[lL]*"`, sets graph orientation to landscape.
 
-Used only if [rotate](../dot-language/attributes/rotate.md) is not defined.
+Used only if [rotate](/docs/d/graph-viz/dot-language/attributes/rotate) is not defined.
 
-Node Orientations 
+Node Orientations
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -3449,7 +3449,7 @@ Node Orientations
 }</code></pre>
 </div>
 
-Landscape Graph Orientation 
+Landscape Graph Orientation
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -3466,8 +3466,8 @@ Landscape Graph Orientation
 
 See also:
 
-  * [orientation](../dot-language/attributes/orientation.md)
-  * [rotate](../dot-language/attributes/rotate.md)
+  * [orientation](/docs/d/graph-viz/dot-language/attributes/orientation)
+  * [rotate](/docs/d/graph-viz/dot-language/attributes/rotate)
 
 _Valid on:_
 
@@ -3482,7 +3482,7 @@ _Valid on:_
 
 Specify order in which nodes and edges are drawn
 
-type: _[outputMode](../dot-language/attribute-types/output-mode.md), default: `breadthfirst`_
+type: _[outputMode](/docs/d/graph-viz/dot-language/attribute-types/output-mode), default: `breadthfirst`_
 
 _Valid on:_
 
@@ -3496,9 +3496,9 @@ _Valid on:_
 
 Determines if and how node overlaps should be removed
 
-type: _[string](../dot-language/attribute-types/string.md) | [bool](../dot-language/attribute-types/bool.md), default: `true`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string) | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `true`_
 
-Nodes are first enlarged using the [sep](../dot-language/attributes/sep.md) attribute. If `true` , overlaps are retained. If the value is `"scale"`, overlaps are removed by uniformly scaling in x and y. If the value converts to `"false"`, and it is available, Prism, a proximity graph-based algorithm, is used to remove node overlaps. This can also be invoked explicitly with `overlap=prism`. This technique starts with a small scaling up, controlled by the [overlap_scaling](../dot-language/attributes/overlap_scaling.md) attribute, which can remove a significant portion of the overlap. The prism option also accepts an optional non-negative integer suffix. This can be used to control the number of attempts made at overlap removal. By default, `overlap="prism"` is equivalent to `overlap="prism1000"`. Setting `overlap="prism0"` causes only the scaling phase to be run.
+Nodes are first enlarged using the [sep](/docs/d/graph-viz/dot-language/attributes/sep) attribute. If `true` , overlaps are retained. If the value is `"scale"`, overlaps are removed by uniformly scaling in x and y. If the value converts to `"false"`, and it is available, Prism, a proximity graph-based algorithm, is used to remove node overlaps. This can also be invoked explicitly with `overlap=prism`. This technique starts with a small scaling up, controlled by the [overlap_scaling](/docs/d/graph-viz/dot-language/attributes/overlap_scaling) attribute, which can remove a significant portion of the overlap. The prism option also accepts an optional non-negative integer suffix. This can be used to control the number of attempts made at overlap removal. By default, `overlap="prism"` is equivalent to `overlap="prism1000"`. Setting `overlap="prism0"` causes only the scaling phase to be run.
 
 If Prism is not available, or the version of Graphviz is earlier than 2.28, `"overlap=false"` uses a Voronoi-based technique. This can always be invoked explicitly with `"overlap=voronoi"`.
 
@@ -3512,7 +3512,7 @@ If the value is `"vpsc"`, overlap removal is done as a quadratic optimization to
 
 If the value is `"orthoxy"` or `"orthoyx"`, overlaps are moved by optimizing two constraint problems, one for the x axis and one for the y. The suffix indicates which axis is processed first. If the value is "ortho", the technique is similar to "orthoxy" except a heuristic is used to reduce the bias between the two passes. If the value is `"ortho_yx"`, the technique is the same as `"ortho"`, except the roles of x and y are reversed. The values `"portho"`, `"porthoxy"`, `"porthoxy"`, and `"portho_yx"` are similar to the previous four, except only pseudo-orthogonal ordering is enforced.
 
-If the layout is done by neato with `[mode](../dot-language/attributes/mode.md)="ipsep"`, then one can use `overlap=ipsep`. In this case, the overlap removal constraints are incorporated into the layout algorithm itself. N.B. At present, this only supports one level of clustering.
+If the layout is done by neato with `[mode](/docs/d/graph-viz/dot-language/attributes/mode)="ipsep"`, then one can use `overlap=ipsep`. In this case, the overlap removal constraints are incorporated into the layout algorithm itself. N.B. At present, this only supports one level of clustering.
 
 Except for `fdp` and `sfdp`, the layouts assume `overlap="true"` as the default. Fdp first uses a number of passes using a built-in, force-directed technique to try to remove overlaps. Thus, `fdp` accepts `overlap` with an integer prefix followed by a colon, specifying the number of tries. If there is no prefix, no initial tries will be performed. If there is nothing following a colon, none of the above methods will be attempted. By default, `fdp` uses `overlap="9:prism"`. Note that `overlap="true"`, `overlap="0:true"` and `overlap="0:"` all turn off all overlap removal.
 
@@ -3534,9 +3534,9 @@ _Valid on:_
 
 Scale layout by factor, to reduce node overlap.
 
-type: _[double](../dot-language/attribute-types/double.md), default: `-4`, minimum: `-1e+10`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `-4`, minimum: `-1e+10`_
 
-When `[overlap](../dot-language/attributes/overlap.md)=prism`, the layout is scaled by this factor, thereby removing a fair amount of node overlap, and making node overlap removal faster and better able to retain the graph's shape.
+When `[overlap](/docs/d/graph-viz/dot-language/attributes/overlap)=prism`, the layout is scaled by this factor, thereby removing a fair amount of node overlap, and making node overlap removal faster and better able to retain the graph's shape.
 
   * If `overlap_scaling` is negative, the layout is scaled by `-1*overlap_scaling` times the average label size.
 
@@ -3551,7 +3551,7 @@ _Valid on:_
 
 
 
-**Note:** [prism](../dot-language/attributes/overlap.md), [neato](/docs/layouts/neato/), [sfdp](/docs/layouts/sfdp/), [fdp](/docs/layouts/fdp/), [circo](/docs/layouts/circo/), [twopi](/docs/layouts/twopi/) only. _
+**Note:** [prism](/docs/d/graph-viz/dot-language/attributes/overlap), [neato](/docs/layouts/neato/), [sfdp](/docs/layouts/sfdp/), [fdp](/docs/layouts/fdp/), [circo](/docs/layouts/circo/), [twopi](/docs/layouts/twopi/) only. _
 
 [ Search the Graphviz codebase for `"overlap_scaling"` __](https://gitlab.com/search?group_id=1996273&project_id=4207231&repository_ref=main&scope=blobs&search=%22overlap_scaling%22)
 
@@ -3559,7 +3559,7 @@ _Valid on:_
 
 Whether the overlap removal algorithm should perform a compression pass to reduce the size of the layout
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `true`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `true`_
 
 _Valid on:_
 
@@ -3567,7 +3567,7 @@ _Valid on:_
 
 
 
-**Note:** [prism](../dot-language/attributes/overlap.md) only. _
+**Note:** [prism](/docs/d/graph-viz/dot-language/attributes/overlap) only. _
 
 [ Search the Graphviz codebase for `"overlap_shrink"` __](https://gitlab.com/search?group_id=1996273&project_id=4207231&repository_ref=main&scope=blobs&search=%22overlap_shrink%22)
 
@@ -3575,11 +3575,11 @@ _Valid on:_
 
 Whether each connected component of the graph should be laid out separately, and then the graphs packed together.
 
-type: _[bool](../dot-language/attribute-types/bool.md) | [int](../dot-language/attribute-types/int.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | [int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `false`_
 
 If `pack` has an integral value, this is used as the size, in [points](/doc/info/attrs.html#points),of a margin around each part; otherwise, a default margin of `8` is used.
 
-If pack is interpreted as `false`, the entire graph is laid out together. The granularity and method of packing is influenced by the [packmode](../dot-language/attributes/packmode.md) attribute.
+If pack is interpreted as `false`, the entire graph is laid out together. The granularity and method of packing is influenced by the [packmode](/docs/d/graph-viz/dot-language/attributes/packmode) attribute.
 
 For layouts which always do packing, such as `twopi`, the `pack` attribute is just used to set the margin.
 
@@ -3597,9 +3597,9 @@ _Valid on:_
 
 How connected components should be packed
 
-type: _[packMode](../dot-language/attribute-types/pack-mode.md), default: `node`_
+type: _[packMode](/docs/d/graph-viz/dot-language/attribute-types/pack-mode), default: `node`_
 
-(cf [packMode](../dot-language/attribute-types/pack-mode.md)). Note that defining `packmode` will automatically turn on packing as though one had set `pack=true`.
+(cf [packMode](/docs/d/graph-viz/dot-language/attribute-types/pack-mode)). Note that defining `packmode` will automatically turn on packing as though one had set `pack=true`.
 
 _Valid on:_
 
@@ -3613,7 +3613,7 @@ _Valid on:_
 
 Inches to extend the drawing area around the minimal area needed to draw the graph
 
-type: _[double](../dot-language/attribute-types/double.md) | [point](../dot-language/attribute-types/point.md), default: `0.0555` (4 points)_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double) | [point](/docs/d/graph-viz/dot-language/attribute-types/point), default: `0.0555` (4 points)_
 
 If `pad` is a single double, both the x and y pad values are set equal to the given value. This area is part of the drawing and will be filled with the background color, if appropriate.
 
@@ -3631,13 +3631,13 @@ _Valid on:_
 
 Width and height of output pages, in inches
 
-type: _[double](../dot-language/attribute-types/double.md) | [point](../dot-language/attribute-types/point.md)_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double) | [point](/docs/d/graph-viz/dot-language/attribute-types/point)_
 
 If only a single value is given, this is used for both the width and height.
 
-If `page` is set and is smaller than the size of the layout, a rectangular array of pages of the specified page size is overlaid on the layout, with origins aligned in the lower-left corner, thereby partitioning the layout into pages. The pages are then produced one at a time, in [pagedir](../dot-language/attributes/pagedir.md) order.
+If `page` is set and is smaller than the size of the layout, a rectangular array of pages of the specified page size is overlaid on the layout, with origins aligned in the lower-left corner, thereby partitioning the layout into pages. The pages are then produced one at a time, in [pagedir](/docs/d/graph-viz/dot-language/attributes/pagedir) order.
 
-At present, `page` only works for PostScript output. For other types of output, use another tool to split the output into multiple output files, or use [viewport](../dot-language/attributes/viewport.md) to generate multiple files.
+At present, `page` only works for PostScript output. For other types of output, use another tool to split the output into multiple output files, or use [viewport](/docs/d/graph-viz/dot-language/attributes/viewport) to generate multiple files.
 
 _Valid on:_
 
@@ -3651,9 +3651,9 @@ _Valid on:_
 
 The order in which pages are emitted
 
-type: _[pagedir](../dot-language/attribute-types/pagedir.md), default: `BL`_
+type: _[pagedir](/docs/d/graph-viz/dot-language/attribute-types/pagedir), default: `BL`_
 
-Used only if [page](../dot-language/attributes/page.md) is set and applicable.
+Used only if [page](/docs/d/graph-viz/dot-language/attributes/page) is set and applicable.
 
 Limited to one of the 8 row or column major orders.
 
@@ -3669,15 +3669,15 @@ _Valid on:_
 
 Color used to draw the bounding box around a cluster
 
-type: _[color](../dot-language/attribute-types/color.md), default: `black`_
+type: _[color](/docs/d/graph-viz/dot-language/attribute-types/color), default: `black`_
 
-If `pencolor` is not defined, [color](../dot-language/attributes/color.md) is used.
+If `pencolor` is not defined, [color](/docs/d/graph-viz/dot-language/attributes/color) is used.
 
-If [color](../dot-language/attributes/color.md) is not defined, [bgcolor](../dot-language/attributes/bgcolor.md) is used.
+If [color](/docs/d/graph-viz/dot-language/attributes/color) is not defined, [bgcolor](/docs/d/graph-viz/dot-language/attributes/bgcolor) is used.
 
-If [bgcolor](../dot-language/attributes/bgcolor.md) is not defined, the default is used.
+If [bgcolor](/docs/d/graph-viz/dot-language/attributes/bgcolor) is not defined, the default is used.
 
-Note that a cluster inherits the root graph's attributes if defined. Thus, if the root graph has defined a `pencolor`, this will override a [color](../dot-language/attributes/color.md) or [bgcolor](../dot-language/attributes/bgcolor.md) attribute set for the cluster.
+Note that a cluster inherits the root graph's attributes if defined. Thus, if the root graph has defined a `pencolor`, this will override a [color](/docs/d/graph-viz/dot-language/attributes/color) or [bgcolor](/docs/d/graph-viz/dot-language/attributes/bgcolor) attribute set for the cluster.
 
 _Valid on:_
 
@@ -3691,13 +3691,13 @@ _Valid on:_
 
 Specifies the width of the pen, in points, used to draw lines and curves
 
-type: _[double](../dot-language/attribute-types/double.md), default: `1.0`, minimum: `0.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1.0`, minimum: `0.0`_
 
 including the boundaries of edges and clusters.
 
 `penwidth` value is inherited by subclusters, and has no effect on text.
 
-Previous to 31 January 2008, the effect of `penwidth=W` was achieved by including `setlinewidth(W)` as part of a [style](../dot-language/attributes/style.md) specification.
+Previous to 31 January 2008, the effect of `penwidth=W` was achieved by including `setlinewidth(W)` as part of a [style](/docs/d/graph-viz/dot-language/attributes/style) specification.
 
 If both attributes are set, `penwidth` will be used.
 
@@ -3715,7 +3715,7 @@ _Valid on:_
 
 Set number of peripheries used in polygonal shapes and cluster boundaries
 
-type: _[int](../dot-language/attribute-types/int.md), default: `<shape default>` (nodes) , `1` (clusters) , minimum: `0`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `<shape default>` (nodes) , `1` (clusters) , minimum: `0`_
 
 Note that [user-defined shapes](/doc/info/shapes.html#epsf) are treated as a form of box shape, so the default peripheries value is 1 and the user-defined shape will be drawn in a bounding rectangle. Setting `peripheries=0` will turn this off.
 
@@ -3734,13 +3734,13 @@ _Valid on:_
 
 Keeps the node at the node's given input position
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
-If true and the node has a [pos](../dot-language/attributes/pos.md) attribute on input, `neato` or `fdp` prevents the node from moving from the input position. This property can also be specified in the [pos](../dot-language/attributes/pos.md) attribute itself (cf. the [point](../dot-language/attribute-types/point.md) type).
+If true and the node has a [pos](/docs/d/graph-viz/dot-language/attributes/pos) attribute on input, `neato` or `fdp` prevents the node from moving from the input position. This property can also be specified in the [pos](/docs/d/graph-viz/dot-language/attributes/pos) attribute itself (cf. the [point](/docs/d/graph-viz/dot-language/attribute-types/point) type).
 
 **Note:** Due to an artifact of the implementation, previous to 27 Feb 2014, final coordinates are translated to the origin. Thus, if you look at the output coordinates given in the (x)dot or plain format, pinned nodes will not have the same output coordinates as were given on input. If this is important, a simple workaround is to maintain the coordinates of a pinned node. The vector difference between the old and new coordinates will give the translation, which can then be subtracted from all of the appropriate coordinates.
 
-After 27 Feb 2014, this translation can be avoided in `neato` by setting `[notranslate](../dot-language/attributes/notranslate.md)=true`. However, if the graph specifies [node overlap removal](../dot-language/attributes/overlap.md) or a change in aspect [ratio](../dot-language/attributes/ratio.md), node coordinates may still change.
+After 27 Feb 2014, this translation can be avoided in `neato` by setting `[notranslate](/docs/d/graph-viz/dot-language/attributes/notranslate)=true`. However, if the graph specifies [node overlap removal](/docs/d/graph-viz/dot-language/attributes/overlap) or a change in aspect [ratio](/docs/d/graph-viz/dot-language/attributes/ratio), node coordinates may still change.
 
 _Valid on:_
 
@@ -3756,7 +3756,7 @@ _Valid on:_
 
 Position of node, or spline control points
 
-type: _[point](../dot-language/attribute-types/point.md) | [splineType](../dot-language/attribute-types/spline-type.md)_
+type: _[point](/docs/d/graph-viz/dot-language/attribute-types/point) | [splineType](/docs/d/graph-viz/dot-language/attribute-types/spline-type)_
 
 For nodes, the position indicates the center of the node. On output, the coordinates are in [points](/doc/info/attrs.html#points).
 
@@ -3779,7 +3779,7 @@ _Valid on:_
 
 Quadtree scheme to use
 
-type: _[quadType](../dot-language/attribute-types/quad-type.md) | [bool](../dot-language/attribute-types/bool.md), default: `normal`_
+type: _[quadType](/docs/d/graph-viz/dot-language/attribute-types/quad-type) | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `normal`_
 
   * `quadtree=true` aliases `quadtree=normal`
   * `quadtree=false` aliases `quadtree=none`
@@ -3799,7 +3799,7 @@ _Valid on:_
 
 If `quantum > 0.0`, node label dimensions will be rounded to integral multiples of the quantum
 
-type: _[double](../dot-language/attribute-types/double.md), default: `0.0`, minimum: `0.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.0`, minimum: `0.0`_
 
 _Valid on:_
 
@@ -3813,13 +3813,13 @@ _Valid on:_
 
 Radius of rounded corners on orthogonal edges
 
-type: _[double](../dot-language/attribute-types/double.md), default: `0`, minimum: `0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0`, minimum: `0`_
 
-Controls the radius of rounded corners on orthogonal edges. This attribute only has an effect when [splines=ortho](../dot-language/attributes/splines.md) is set in the graph. When set to a value greater than 0, edge corners are rendered as smooth circular arcs instead of sharp 90-degree angles. The value specifies the radius of the arc in points. A value of 0 (default) produces square corners.
+Controls the radius of rounded corners on orthogonal edges. This attribute only has an effect when [splines=ortho](/docs/d/graph-viz/dot-language/attributes/splines) is set in the graph. When set to a value greater than 0, edge corners are rendered as smooth circular arcs instead of sharp 90-degree angles. The value specifies the radius of the arc in points. A value of 0 (default) produces square corners.
 
 Available from Graphviz version ≥ 14.1.0.
 
-Orthogonal Edges with Rounded Corners 
+Orthogonal Edges with Rounded Corners
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -3849,7 +3849,7 @@ Orthogonal Edges with Rounded Corners
 
 See also:
 
-  * [splines](../dot-language/attributes/splines.md)
+  * [splines](/docs/d/graph-viz/dot-language/attributes/splines)
 
 _Valid on:_
 
@@ -3863,7 +3863,7 @@ _Valid on:_
 
 Rank constraints on the nodes in a subgraph
 
-type: _[rankType](../dot-language/attribute-types/rank-type.md)_
+type: _[rankType](/docs/d/graph-viz/dot-language/attribute-types/rank-type)_
 
   * If `rank="same"`, all nodes are placed on the same rank.
   * If `rank="min"`, all nodes are placed on the minimum rank.
@@ -3891,13 +3891,13 @@ _Valid on:_
 
 Sets direction of graph layout
 
-type: _[rankdir](../dot-language/attribute-types/rankdir.md), default: `TB`_
+type: _[rankdir](/docs/d/graph-viz/dot-language/attribute-types/rankdir), default: `TB`_
 
 For example, if `rankdir="LR"`, and barring cycles, an edge `T -> H;` will go from left to right. By default, graphs are laid out from top to bottom.
 
 This attribute also has a side-effect in determining how record nodes are interpreted. See [record shapes](/doc/info/shapes.html#record).
 
-Top to bottom (default) 
+Top to bottom (default)
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -3912,7 +3912,7 @@ Top to bottom (default)
 }</code></pre>
 </div>
 
-Bottom to top 
+Bottom to top
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -3927,7 +3927,7 @@ Bottom to top
 }</code></pre>
 </div>
 
-Left to right 
+Left to right
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -3942,7 +3942,7 @@ Left to right
 }</code></pre>
 </div>
 
-Right to left 
+Right to left
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -3971,7 +3971,7 @@ _Valid on:_
 
 Specifies separation between ranks
 
-type: _[double](../dot-language/attribute-types/double.md) | [doubleList](../dot-language/attribute-types/double-list.md), default: `0.5` (dot) , `1.0` (twopi) , minimum: `0.02`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double) | [doubleList](/docs/d/graph-viz/dot-language/attribute-types/double-list), default: `0.5` (dot) , `1.0` (twopi) , minimum: `0.02`_
 
 In `dot`, sets the desired rank separation, in inches.
 
@@ -3993,21 +3993,21 @@ _Valid on:_
 
 Sets the aspect ratio (drawing height/drawing width) for the drawing
 
-type: _[double](../dot-language/attribute-types/double.md) | [string](../dot-language/attribute-types/string.md)_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double) | [string](/docs/d/graph-viz/dot-language/attribute-types/string)_
 
-Note that this is adjusted before the [size](../dot-language/attributes/size.md) attribute constraints are enforced.
+Note that this is adjusted before the [size](/docs/d/graph-viz/dot-language/attributes/size) attribute constraints are enforced.
 
 In addition, the calculations usually ignore the node sizes, so the final drawing size may only approximate what is desired.
 
 If `ratio` is numeric, `ratio` is taken as the desired aspect ratio. Then, if the actual aspect ratio is less than the desired ratio, the drawing height is scaled up to achieve the desired ratio; if the actual ratio is greater than that desired ratio, the drawing width is scaled up.
 
-If `ratio="fill"` and the [size](../dot-language/attributes/size.md) attribute is set, node positions are scaled, separately in both x and y, so that the final drawing exactly fills the specified size. If both [size](../dot-language/attributes/size.md) values exceed the width and height of the drawing, then both coordinate values of each node are scaled up accordingly. However, if either size dimension is smaller than the corresponding dimension in the drawing, one dimension is scaled up so that the final drawing has the same aspect ratio as specified by [size](../dot-language/attributes/size.md). Then, when rendered, the layout will be scaled down uniformly in both dimensions to fit the given [size](../dot-language/attributes/size.md), which may cause nodes and text to shrink as well. This may not be what the user wants, but it avoids the hard problem of how to reposition the nodes in an acceptable fashion to reduce the drawing size.
+If `ratio="fill"` and the [size](/docs/d/graph-viz/dot-language/attributes/size) attribute is set, node positions are scaled, separately in both x and y, so that the final drawing exactly fills the specified size. If both [size](/docs/d/graph-viz/dot-language/attributes/size) values exceed the width and height of the drawing, then both coordinate values of each node are scaled up accordingly. However, if either size dimension is smaller than the corresponding dimension in the drawing, one dimension is scaled up so that the final drawing has the same aspect ratio as specified by [size](/docs/d/graph-viz/dot-language/attributes/size). Then, when rendered, the layout will be scaled down uniformly in both dimensions to fit the given [size](/docs/d/graph-viz/dot-language/attributes/size), which may cause nodes and text to shrink as well. This may not be what the user wants, but it avoids the hard problem of how to reposition the nodes in an acceptable fashion to reduce the drawing size.
 
-If `ratio="compress"` and the [size](../dot-language/attributes/size.md) attribute is set, dot attempts to compress the initial layout to fit in the given size. This achieves a tighter packing of nodes but reduces the balance and symmetry. This feature only works in dot.
+If `ratio="compress"` and the [size](/docs/d/graph-viz/dot-language/attributes/size) attribute is set, dot attempts to compress the initial layout to fit in the given size. This achieves a tighter packing of nodes but reduces the balance and symmetry. This feature only works in dot.
 
-If `ratio="expand"`, the [size](../dot-language/attributes/size.md) attribute is set, and both the width and the height of the graph are less than the value in [size](../dot-language/attributes/size.md), node positions are scaled uniformly until at least one dimension fits [size](../dot-language/attributes/size.md) exactly. Note that this is distinct from using [size](../dot-language/attributes/size.md) as the desired size, as here the drawing is expanded before edges are generated and all node and text sizes remain unchanged.
+If `ratio="expand"`, the [size](/docs/d/graph-viz/dot-language/attributes/size) attribute is set, and both the width and the height of the graph are less than the value in [size](/docs/d/graph-viz/dot-language/attributes/size), node positions are scaled uniformly until at least one dimension fits [size](/docs/d/graph-viz/dot-language/attributes/size) exactly. Note that this is distinct from using [size](/docs/d/graph-viz/dot-language/attributes/size) as the desired size, as here the drawing is expanded before edges are generated and all node and text sizes remain unchanged.
 
-If `ratio="auto"`, the [page](../dot-language/attributes/page.md) attribute is set and the graph cannot be drawn on a single page, then [size](../dot-language/attributes/size.md) is set to an "ideal" value.
+If `ratio="auto"`, the [page](/docs/d/graph-viz/dot-language/attributes/page) attribute is set and the graph cannot be drawn on a single page, then [size](/docs/d/graph-viz/dot-language/attributes/size) is set to an "ideal" value.
 
 In particular, the size in a given dimension will be the smallest integral multiple of the page size in that dimension which is at least half the current size. The two dimensions are then scaled independently to the new size. This feature only works in `dot`.
 
@@ -4023,7 +4023,7 @@ _Valid on:_
 
 Rectangles for fields of records, [in points](/doc/info/attrs.html#points)
 
-type: _[rect](../dot-language/attribute-types/rect.md)_
+type: _[rect](/docs/d/graph-viz/dot-language/attribute-types/rect)_
 
 _Valid on:_
 
@@ -4039,7 +4039,7 @@ _Valid on:_
 
 If true, force polygon to be regular.
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `false`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`_
 
 If true, the vertices of the polygon will lie on a circle whose center is the center of the node.
 
@@ -4070,7 +4070,7 @@ _Valid on:_
 
 If there are multiple clusters, whether to run edge crossing minimization a second time.
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `true`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `true`_
 
 _Valid on:_
 
@@ -4086,7 +4086,7 @@ _Valid on:_
 
 The power of the repulsive force used in an extended Fruchterman-Reingold
 
-type: _[double](../dot-language/attribute-types/double.md), default: `1.0`, minimum: `0.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1.0`, minimum: `0.0`_
 
 force directed model. Values larger than `1` tend to reduce the warping effect at the expense of less clustering.
 
@@ -4102,9 +4102,9 @@ _Valid on:_
 
 ###  resolution
 
-Synonym for [dpi](../dot-language/attributes/dpi.md).
+Synonym for [dpi](/docs/d/graph-viz/dot-language/attributes/dpi).
 
-type: _[double](../dot-language/attribute-types/double.md), default: `96.0`, minimum: `0.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `96.0`, minimum: `0.0`_
 
 _Valid on:_
 
@@ -4120,7 +4120,7 @@ _Valid on:_
 
 Specifies nodes to be used as the center of the layout
 
-type: _[string](../dot-language/attribute-types/string.md) | [bool](../dot-language/attribute-types/bool.md), default: `<none>` (graphs) , `false` (nodes) _
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string) | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `<none>` (graphs) , `false` (nodes) _
 
 The center of the layout will be the root of the generated spanning tree.
 
@@ -4150,9 +4150,9 @@ _Valid on:_
 
 If `rotate=90`, sets drawing orientation to landscape
 
-type: _[int](../dot-language/attribute-types/int.md), default: `0`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `0`_
 
-Rotations 
+Rotations
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -4169,8 +4169,8 @@ Rotations
 
 See also:
 
-  * [landscape](../dot-language/attributes/landscape.md)
-  * [orientation](../dot-language/attributes/orientation.md)
+  * [landscape](/docs/d/graph-viz/dot-language/attributes/landscape)
+  * [orientation](/docs/d/graph-viz/dot-language/attributes/orientation)
 
 _Valid on:_
 
@@ -4184,7 +4184,7 @@ _Valid on:_
 
 Rotates the final layout counter-clockwise by the specified number of degrees
 
-type: _[double](../dot-language/attribute-types/double.md), default: `0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0`_
 
 _Valid on:_
 
@@ -4200,7 +4200,7 @@ _Valid on:_
 
 Edges with the same head and the same `samehead` value are aimed at the same point on the head
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
 This has no effect on loops.
 
@@ -4208,7 +4208,7 @@ Prior to Graphviz 8.0.1, each node can have at most 5 unique `samehead` values.
 
 See [limitation](#undir_note).
 
-See also [sametail](../dot-language/attributes/sametail.md).
+See also [sametail](/docs/d/graph-viz/dot-language/attributes/sametail).
 
 _Valid on:_
 
@@ -4224,7 +4224,7 @@ _Valid on:_
 
 Edges with the same tail and the same `sametail` value are aimed at the same point on the tail.
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
 This has no effect on loops.
 
@@ -4232,7 +4232,7 @@ Prior to Graphviz 8.0.1, each node can have at most 5 unique `sametail` values.
 
 See [limitation](#undir_note).
 
-See also [samehead](../dot-language/attributes/samehead.md).
+See also [samehead](/docs/d/graph-viz/dot-language/attributes/samehead).
 
 _Valid on:_
 
@@ -4248,9 +4248,9 @@ _Valid on:_
 
 Gives the number of points used for a circle/ellipse node
 
-type: _[int](../dot-language/attribute-types/int.md), default: `8` (output) , `20` (overlap and image maps) _
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `8` (output) , `20` (overlap and image maps) _
 
-Used if the input graph defines the [vertices](../dot-language/attributes/vertices.md) attribute, and output is `dot` or `xdot`.
+Used if the input graph defines the [vertices](/docs/d/graph-viz/dot-language/attributes/vertices) attribute, and output is `dot` or `xdot`.
 
 It plays the same role in `neato`, when adjusting the layout to avoid overlapping nodes, and in image maps.
 
@@ -4266,7 +4266,7 @@ _Valid on:_
 
 Scales layout by the given factor after the initial layout
 
-type: _[double](../dot-language/attribute-types/double.md) | [point](../dot-language/attribute-types/point.md)_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double) | [point](/docs/d/graph-viz/dot-language/attribute-types/point)_
 
 If only a single number is given, that number scales both width and height.
 
@@ -4284,7 +4284,7 @@ _Valid on:_
 
 During network simplex, the maximum number of edges with negative cut values to search when looking for an edge with minimum cut value.
 
-type: _[int](../dot-language/attribute-types/int.md), default: `30`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `30`_
 
 _Valid on:_
 
@@ -4300,7 +4300,7 @@ _Valid on:_
 
 Margin to leave around nodes when removing node overlap
 
-type: _[addDouble](../dot-language/attribute-types/add-double.md) | [addPoint](../dot-language/attribute-types/add-point.md), default: `+4`_
+type: _[addDouble](/docs/d/graph-viz/dot-language/attribute-types/add-double) | [addPoint](/docs/d/graph-viz/dot-language/attribute-types/add-point), default: `+4`_
 
 This guarantees a minimal non-zero distance between nodes.
 
@@ -4310,9 +4310,9 @@ Without a plus sign, the node is scaled by `1 + w` in the x coordinate and `1 + 
 
 If only a single number is given, this is used for both dimensions.
 
-If unset but [esep](../dot-language/attributes/esep.md) is defined, the `sep` values will be set to the [esep](../dot-language/attributes/esep.md) values divided by `0.8`. If [esep](../dot-language/attributes/esep.md) is unset, the default value is used.
+If unset but [esep](/docs/d/graph-viz/dot-language/attributes/esep) is defined, the `sep` values will be set to the [esep](/docs/d/graph-viz/dot-language/attributes/esep) values divided by `0.8`. If [esep](/docs/d/graph-viz/dot-language/attributes/esep) is unset, the default value is used.
 
-Example: No separation 
+Example: No separation
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -4331,7 +4331,7 @@ Example: No separation
 }</code></pre>
 </div>
 
-Example: separation of 3 
+Example: separation of 3
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -4364,7 +4364,7 @@ _Valid on:_
 
 Sets the [shape](/doc/info/shapes.html) of a node
 
-type: _[shape](../dot-language/attribute-types/shape.md), default: `ellipse`_
+type: _[shape](/docs/d/graph-viz/dot-language/attribute-types/shape), default: `ellipse`_
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -4391,13 +4391,13 @@ _Valid on:_
 
 A file containing user-supplied node content
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
 _(Deprecated)_.
 
-Sets the node's `[shape](../dot-language/attributes/shape.md)="[box](/doc/info/shapes.html#polygon)"`. The image in the shapefile must be rectangular. The image formats supported as well as the precise semantics of how the file is used depends on the [output format](/docs/outputs/). For further details, see [Image Formats](/docs/outputs/#image-formats) and [External PostScript files](https://www.graphviz.org/faq/#ext_image).
+Sets the node's `[shape](/docs/d/graph-viz/dot-language/attributes/shape)="[box](/doc/info/shapes.html#polygon)"`. The image in the shapefile must be rectangular. The image formats supported as well as the precise semantics of how the file is used depends on the [output format](/docs/outputs/). For further details, see [Image Formats](/docs/outputs/#image-formats) and [External PostScript files](https://www.graphviz.org/faq/#ext_image).
 
-There is one exception to this usage: If `[shape](../dot-language/attributes/shape.md)="epsf"`, `shapefile` gives a filename containing a definition of the node in PostScript. The graphics defined must be contain all of the node content, including any desired boundaries. For further details, see [External PostScript files](https://www.graphviz.org/faq/#ext_ps_file).
+There is one exception to this usage: If `[shape](/docs/d/graph-viz/dot-language/attributes/shape)="epsf"`, `shapefile` gives a filename containing a definition of the node in PostScript. The graphics defined must be contain all of the node content, including any desired boundaries. For further details, see [External PostScript files](https://www.graphviz.org/faq/#ext_ps_file).
 
 Only paths to local resources are supported. If you want to use a URL to a remote resource, see the [dot_url_resolve.py](https://gitlab.com/graphviz/graphviz/-/blob/main/contrib/dot_url_resolve.py) script.
 
@@ -4413,7 +4413,7 @@ _Valid on:_
 
 Print guide boxes for debugging
 
-type: _[int](../dot-language/attribute-types/int.md), default: `0`, minimum: `0`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `0`, minimum: `0`_
 
 Print guide boxes in PostScript at the beginning of routesplines if `showboxes=1`, or at the end if `showboxes=2`. (Debugging, TB mode only!)
 
@@ -4431,11 +4431,11 @@ _Valid on:_
 
 ###  sides
 
-Number of sides when `[shape](../dot-language/attributes/shape.md)=polygon`
+Number of sides when `[shape](/docs/d/graph-viz/dot-language/attributes/shape)=polygon`
 
-type: _[int](../dot-language/attribute-types/int.md), default: `4`, minimum: `0`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `4`, minimum: `0`_
 
-Example: Polygons with 3-6 sides 
+Example: Polygons with 3-6 sides
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -4464,7 +4464,7 @@ _Valid on:_
 
 Maximum width and height of drawing, in inches
 
-type: _[double](../dot-language/attribute-types/double.md) | [point](../dot-language/attribute-types/point.md)_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double) | [point](/docs/d/graph-viz/dot-language/attribute-types/point)_
 
 If only a single number is given, this is used for both the width and the height.
 
@@ -4472,7 +4472,7 @@ If defined and the drawing is larger than the given size, the drawing is uniform
 
 If `size` ends in an exclamation point `"!"`, then `size` is taken to be the desired minimum size. In this case, if both dimensions of the drawing are less than `size`, the drawing is scaled up uniformly until at least one dimension equals its dimension in `size`.
 
-There is some interaction between the `size` and [ratio](../dot-language/attributes/ratio.md) attributes.
+There is some interaction between the `size` and [ratio](/docs/d/graph-viz/dot-language/attributes/ratio) attributes.
 
 _Valid on:_
 
@@ -4484,15 +4484,15 @@ _Valid on:_
 
 ###  skew
 
-Skew factor for `[shape](../dot-language/attributes/shape.md)=polygon`
+Skew factor for `[shape](/docs/d/graph-viz/dot-language/attributes/shape)=polygon`
 
-type: _[double](../dot-language/attribute-types/double.md), default: `0.0`, minimum: `-100.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.0`, minimum: `-100.0`_
 
 Positive values skew top of polygon to right; negative to left.
 
-See also [distortion](../dot-language/attributes/distortion.md).
+See also [distortion](/docs/d/graph-viz/dot-language/attributes/distortion).
 
-Example 
+Example
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -4519,7 +4519,7 @@ _Valid on:_
 
 Specifies a post-processing step used to smooth out an uneven distribution of nodes.
 
-type: _[smoothType](../dot-language/attribute-types/smooth-type.md), default: `"none"`_
+type: _[smoothType](/docs/d/graph-viz/dot-language/attribute-types/smooth-type), default: `"none"`_
 
 _Valid on:_
 
@@ -4533,11 +4533,11 @@ _Valid on:_
 
 ###  sortv
 
-Sort order of graph components for ordering [packmode](../dot-language/attributes/packmode.md) packing.
+Sort order of graph components for ordering [packmode](/docs/d/graph-viz/dot-language/attributes/packmode) packing.
 
-type: _[int](../dot-language/attribute-types/int.md), default: `0`, minimum: `0`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int), default: `0`, minimum: `0`_
 
-If [packmode](../dot-language/attributes/packmode.md) indicates an array packing, `sortv` specifies an insertion order among the components, with smaller values inserted first.
+If [packmode](/docs/d/graph-viz/dot-language/attributes/packmode) indicates an array packing, `sortv` specifies an insertion order among the components, with smaller values inserted first.
 
 _Valid on:_
 
@@ -4553,7 +4553,7 @@ _Valid on:_
 
 Controls how, and if, edges are represented
 
-type: _[bool](../dot-language/attribute-types/bool.md) | [string](../dot-language/attribute-types/string.md)_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool) | [string](/docs/d/graph-viz/dot-language/attribute-types/string)_
 
 If `splines=true`, edges are drawn as splines routed around nodes; if `splines=false`, edges are drawn as line segments. If `splines=none` or `splines=""`, no edges are drawn at all.
 
@@ -4565,20 +4565,20 @@ In addition, `splines=polyline` specifies that edges should be drawn as polyline
 
 (25 Sep 2012) `splines=curved` specifies edges should be drawn as curved arcs.
 
-![](/doc/info/spline_none.png) | ![](/doc/info/spline_line.png)  
----|---  
-splines=none  
-splines="" | splines=line  
-splines=false  
-![](/doc/info/spline_polyline.png) | ![](/doc/info/spline_curved.png)  
-splines=polyline | splines=curved  
-![](/doc/info/spline_ortho.png) | ![](/doc/info/spline_spline.png)  
-splines=ortho | splines=spline  
-splines=true  
-  
+![](/doc/info/spline_none.png) | ![](/doc/info/spline_line.png)
+---|---
+splines=none
+splines="" | splines=line
+splines=false
+![](/doc/info/spline_polyline.png) | ![](/doc/info/spline_curved.png)
+splines=polyline | splines=curved
+![](/doc/info/spline_ortho.png) | ![](/doc/info/spline_spline.png)
+splines=ortho | splines=spline
+splines=true
+
 By default, `splines` is unset. How this is interpreted depends on the layout engine. For `dot`, the default is to draw edges as splines. For all other layouts, the default is to draw edges as line segments.
 
-Note that for these latter layouts, if `splines="true"`, this requires non-overlapping nodes (cf. [overlap](../dot-language/attributes/overlap.md)). If `fdp` is used for layout and `splines="compound"`, then the edges are drawn to avoid clusters as well as nodes.
+Note that for these latter layouts, if `splines="true"`, this requires non-overlapping nodes (cf. [overlap](/docs/d/graph-viz/dot-language/attributes/overlap)). If `fdp` is used for layout and `splines="compound"`, then the edges are drawn to avoid clusters as well as nodes.
 
 _Valid on:_
 
@@ -4592,13 +4592,13 @@ _Valid on:_
 
 Parameter used to determine the initial layout of nodes
 
-type: _[startType](../dot-language/attribute-types/start-type.md), default: `""`_
+type: _[startType](/docs/d/graph-viz/dot-language/attribute-types/start-type), default: `""`_
 
 If unset, the nodes are randomly placed in a unit square with the same seed is always used for the random number generator, so the initial placement is repeatable.
 
 The following examples have the same graph, but render differently due to their `start` values:
 
-Set random seed to 1 
+Set random seed to 1
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -4614,7 +4614,7 @@ Set random seed to 1
 }</code></pre>
 </div>
 
-Set random seed to 2, graph looks different 
+Set random seed to 2, graph looks different
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -4644,7 +4644,7 @@ _Valid on:_
 
 Set style information for components of the graph
 
-type: _[style](../dot-language/attribute-types/style.md), default: `""`_
+type: _[style](/docs/d/graph-viz/dot-language/attribute-types/style), default: `""`_
 
 For cluster subgraphs, if `style="filled"`, the cluster box's background is filled.
 
@@ -4696,14 +4696,14 @@ _Valid on:_
 
 A URL or pathname specifying an XML style sheet, used in SVG output
 
-type: _[string](../dot-language/attribute-types/string.md), default: `""`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`_
 
-Combine with [class](../dot-language/attributes/class.md) to style elements using CSS selectors.
+Combine with [class](/docs/d/graph-viz/dot-language/attributes/class) to style elements using CSS selectors.
 
 See also:
 
-  * [class](../dot-language/attributes/class.md)
-  * [id](../dot-language/attributes/id.md)
+  * [class](/docs/d/graph-viz/dot-language/attributes/class)
+  * [id](/docs/d/graph-viz/dot-language/attributes/id)
 
 _Valid on:_
 
@@ -4719,7 +4719,7 @@ _Valid on:_
 
 Position of an edge's tail label, [in points](/doc/info/attrs.html#points).
 
-type: _[point](../dot-language/attribute-types/point.md)_
+type: _[point](/docs/d/graph-viz/dot-language/attribute-types/point)_
 
 The position indicates the center of the label.
 
@@ -4737,7 +4737,7 @@ _Valid on:_
 
 If true, the tail of an edge is clipped to the boundary of the tail node
 
-type: _[bool](../dot-language/attribute-types/bool.md), default: `true`_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `true`_
 
 otherwise, the end of the edge goes to the center of the node, or the center of a port, if applicable.
 
@@ -4751,17 +4751,17 @@ _Valid on:_
 
 ###  tailhref
 
-Synonym for [tailURL](../dot-language/attributes/tail-url.md).
+Synonym for [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url).
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
 See also:
 
-  * [edgehref](../dot-language/attributes/edgehref.md), [edgeURL](../dot-language/attributes/edge-url.md)
-  * [headhref](../dot-language/attributes/headhref.md), [headURL](../dot-language/attributes/head-url.md)
-  * [labelhref](../dot-language/attributes/labelhref.md), [labelURL](../dot-language/attributes/label-url.md)
-  * [tailhref](../dot-language/attributes/tailhref.md), [tailURL](../dot-language/attributes/tail-url.md)
-  * [href](../dot-language/attributes/href.md), [URL](../dot-language/attributes/url.md)
+  * [edgehref](/docs/d/graph-viz/dot-language/attributes/edgehref), [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url)
+  * [headhref](/docs/d/graph-viz/dot-language/attributes/headhref), [headURL](/docs/d/graph-viz/dot-language/attributes/head-url)
+  * [labelhref](/docs/d/graph-viz/dot-language/attributes/labelhref), [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url)
+  * [tailhref](/docs/d/graph-viz/dot-language/attributes/tailhref), [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url)
+  * [href](/docs/d/graph-viz/dot-language/attributes/href), [URL](/docs/d/graph-viz/dot-language/attributes/url)
 
 _Valid on:_
 
@@ -4777,7 +4777,7 @@ _Valid on:_
 
 Text label to be placed near tail of edge
 
-type: _[lblString](../dot-language/attribute-types/lbl-string.md), default: `""`_
+type: _[lblString](/docs/d/graph-viz/dot-language/attribute-types/lbl-string), default: `""`_
 
 See [limitation](#undir_note).
 
@@ -4793,7 +4793,7 @@ _Valid on:_
 
 Indicates where on the tail node to attach the tail of the edge
 
-type: _[portPos](../dot-language/attribute-types/port-pos.md), default: `center`_
+type: _[portPos](/docs/d/graph-viz/dot-language/attribute-types/port-pos), default: `center`_
 
 See [limitation](#undir_note).
 
@@ -4807,15 +4807,15 @@ _Valid on:_
 
 ###  tailtarget
 
-Browser window to use for the [tailURL](../dot-language/attributes/tail-url.md) link
+Browser window to use for the [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url) link
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `<none>`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `<none>`_
 
-If the edge has a [tailURL](../dot-language/attributes/tail-url.md), `tailtarget` determines which window of the browser is used for the URL.
+If the edge has a [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url), `tailtarget` determines which window of the browser is used for the URL.
 
 Setting `tailtarget=_graphviz` will open a new window if it doesn't already exist, or reuse it if it does.
 
-If undefined, the value of the [target](../dot-language/attributes/target.md) is used.
+If undefined, the value of the [target](/docs/d/graph-viz/dot-language/attributes/target) is used.
 
 _Valid on:_
 
@@ -4831,14 +4831,14 @@ _Valid on:_
 
 Tooltip annotation attached to the tail of an edge
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
-Used only if the edge has a [tailURL](../dot-language/attributes/tail-url.md) attribute.
+Used only if the edge has a [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url) attribute.
 
-  * [edgetooltip](../dot-language/attributes/edgetooltip.md).
-  * [headtooltip](../dot-language/attributes/headtooltip.md).
-  * [labeltooltip](../dot-language/attributes/labeltooltip.md).
-  * [tooltip](../dot-language/attributes/tooltip.md).
+  * [edgetooltip](/docs/d/graph-viz/dot-language/attributes/edgetooltip).
+  * [headtooltip](/docs/d/graph-viz/dot-language/attributes/headtooltip).
+  * [labeltooltip](/docs/d/graph-viz/dot-language/attributes/labeltooltip).
+  * [tooltip](/docs/d/graph-viz/dot-language/attributes/tooltip).
 
 _Valid on:_
 
@@ -4854,19 +4854,19 @@ _Valid on:_
 
 If defined, `tailURL` is output as part of the tail label of the edge
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
-Also, this value is used near the tail node, overriding any [URL](../dot-language/attributes/url.md) value.
+Also, this value is used near the tail node, overriding any [URL](/docs/d/graph-viz/dot-language/attributes/url) value.
 
 See [limitation](#undir_note).
 
 See also:
 
-  * [edgehref](../dot-language/attributes/edgehref.md), [edgeURL](../dot-language/attributes/edge-url.md)
-  * [headhref](../dot-language/attributes/headhref.md), [headURL](../dot-language/attributes/head-url.md)
-  * [labelhref](../dot-language/attributes/labelhref.md), [labelURL](../dot-language/attributes/label-url.md)
-  * [tailhref](../dot-language/attributes/tailhref.md), [tailURL](../dot-language/attributes/tail-url.md)
-  * [href](../dot-language/attributes/href.md), [URL](../dot-language/attributes/url.md)
+  * [edgehref](/docs/d/graph-viz/dot-language/attributes/edgehref), [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url)
+  * [headhref](/docs/d/graph-viz/dot-language/attributes/headhref), [headURL](/docs/d/graph-viz/dot-language/attributes/head-url)
+  * [labelhref](/docs/d/graph-viz/dot-language/attributes/labelhref), [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url)
+  * [tailhref](/docs/d/graph-viz/dot-language/attributes/tailhref), [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url)
+  * [href](/docs/d/graph-viz/dot-language/attributes/href), [URL](/docs/d/graph-viz/dot-language/attributes/url)
 
 _Valid on:_
 
@@ -4880,9 +4880,9 @@ _Valid on:_
 
 ###  target
 
-If the object has a [URL](../dot-language/attributes/url.md), this attribute determines which window of the browser is used for the URL.
+If the object has a [URL](/docs/d/graph-viz/dot-language/attributes/url), this attribute determines which window of the browser is used for the URL.
 
-type: _[escString](../dot-language/attribute-types/esc-string.md) | [string](../dot-language/attribute-types/string.md), default: `<none>`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string) | [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `<none>`_
 
 See [W3C documentation](http://www.w3.org/TR/html401/present/frames.html#adef-target).
 
@@ -4901,23 +4901,23 @@ _Valid on:_
 
 ###  TBbalance
 
-Which [rank](../dot-language/attributes/rank.md) to move floating (loose) nodes to
+Which [rank](/docs/d/graph-viz/dot-language/attributes/rank) to move floating (loose) nodes to
 
-type: _[string](../dot-language/attribute-types/string.md), default: `''`_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `''`_
 
 Valid options:
 
-  * `"min"`: Move floating (loose) nodes to minimum [rank](../dot-language/attributes/rank.md).
-  * `"max"`: Move floating (loose) nodes to maximum [rank](../dot-language/attributes/rank.md).
+  * `"min"`: Move floating (loose) nodes to minimum [rank](/docs/d/graph-viz/dot-language/attributes/rank).
+  * `"max"`: Move floating (loose) nodes to maximum [rank](/docs/d/graph-viz/dot-language/attributes/rank).
   * Otherwise, floating nodes are placed anywhere.
 
 
 
-Despite the name `TBbalance` ("Top-Bottom Balance"), this also works with left-right ranks, e.g. [rankdir=LR](../dot-language/attributes/rankdir.md).
+Despite the name `TBbalance` ("Top-Bottom Balance"), this also works with left-right ranks, e.g. [rankdir=LR](/docs/d/graph-viz/dot-language/attributes/rankdir).
 
 Examples:
 
-Default Behaviour 
+Default Behaviour
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -4932,13 +4932,13 @@ Default Behaviour
     { rank="min"; "min" }
     { rank="max"; "max" }
     "min" -&gt; "middle" -&gt; "max"
-    
+
     "Floater 1"
     "Floater 2"
 }</code></pre>
 </div>
 
-Floating nodes moved to min rank 
+Floating nodes moved to min rank
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -4954,13 +4954,13 @@ Floating nodes moved to min rank
     { rank="min"; "min" }
     { rank="max"; "max" }
     "min" -&gt; "middle" -&gt; "max"
-    
+
     "Floater 1"
     "Floater 2"
 }</code></pre>
 </div>
 
-Floating nodes moved to max rank 
+Floating nodes moved to max rank
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -4976,7 +4976,7 @@ Floating nodes moved to max rank
     { rank="min"; "min" }
     { rank="max"; "max" }
     "min" -&gt; "middle" -&gt; "max"
-    
+
     "Floater 1"
     "Floater 2"
 }</code></pre>
@@ -4996,13 +4996,13 @@ _Valid on:_
 
 Tooltip (mouse hover text) attached to the node, edge, cluster, or graph
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `""`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`_
 
-If `tooltip` is unset, Graphviz will use the object's [label](../dot-language/attributes/label.md) if defined.
+If `tooltip` is unset, Graphviz will use the object's [label](/docs/d/graph-viz/dot-language/attributes/label) if defined.
 
 Note that if the `label` is a record specification or an HTML-like label, the resulting tooltip may be unhelpful. In this case, if tooltips will be generated, the user should set a `tooltip` attribute explicitly.
 
-Tooltips 
+Tooltips
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -5025,10 +5025,10 @@ Tooltips
 
 See also:
 
-  * [edgetooltip](../dot-language/attributes/edgetooltip.md).
-  * [headtooltip](../dot-language/attributes/headtooltip.md).
-  * [labeltooltip](../dot-language/attributes/labeltooltip.md).
-  * [tailtooltip](../dot-language/attributes/tailtooltip.md).
+  * [edgetooltip](/docs/d/graph-viz/dot-language/attributes/edgetooltip).
+  * [headtooltip](/docs/d/graph-viz/dot-language/attributes/headtooltip).
+  * [labeltooltip](/docs/d/graph-viz/dot-language/attributes/labeltooltip).
+  * [tailtooltip](/docs/d/graph-viz/dot-language/attributes/tailtooltip).
 
 _Valid on:_
 
@@ -5047,15 +5047,15 @@ _Valid on:_
 
 Whether internal bitmap rendering relies on a truecolor color model or uses
 
-type: _[bool](../dot-language/attribute-types/bool.md)_
+type: _[bool](/docs/d/graph-viz/dot-language/attribute-types/bool)_
 
 color palette.
 
-If `truecolor` is unset, `truecolor` is not used unless there is a [shapefile](../dot-language/attributes/shapefile.md) property for some node in the graph. The output model will use the input model when possible.
+If `truecolor` is unset, `truecolor` is not used unless there is a [shapefile](/docs/d/graph-viz/dot-language/attributes/shapefile) property for some node in the graph. The output model will use the input model when possible.
 
 Use of color palettes results in less memory usage during creation of the bitmaps and smaller output files.
 
-Usually, the only time it is necessary to specify the `truecolor` model is if the graph uses more than 256 colors. However, if one uses `[bgcolor](../dot-language/attributes/bgcolor.md)=transparent` with a color palette, font antialiasing can show up as a fuzzy white area around characters. Using `truecolor=true` avoids this problem.
+Usually, the only time it is necessary to specify the `truecolor` model is if the graph uses more than 256 colors. However, if one uses `[bgcolor](/docs/d/graph-viz/dot-language/attributes/bgcolor)=transparent` with a color palette, font antialiasing can show up as a fuzzy white area around characters. Using `truecolor=true` avoids this problem.
 
 _Valid on:_
 
@@ -5071,27 +5071,27 @@ _Valid on:_
 
 Hyperlinks incorporated into device-dependent output
 
-type: _[escString](../dot-language/attribute-types/esc-string.md), default: `<none>`_
+type: _[escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `<none>`_
 
 At present, used in `ps2`, `cmap`, `i*map` and `svg` formats. For all these formats, URLs can be attached to nodes, edges and clusters. URL attributes can also be attached to the root graph in `ps2`, `cmap` and `i*map` formats. This serves as the base URL for relative URLs in the former, and as the default image map file in the latter.
 
 For `svg`, `cmapx` and `imap` output, the active area for a node is its visible image. For example, an unfilled node with no drawn boundary will only be active on its label. For other output, the active area is its bounding box. The active area for a cluster is its bounding box. For edges, the active areas are small circles where the edge contacts its head and tail nodes. In addition, for `svg`, `cmapx` and `imap`, the active area includes a thin polygon approximating the edge. The circles may overlap the related node, and the edge URL dominates. If the edge has a label, this will also be active. Finally, if the edge has a head or tail label, this will also be active.
 
-For edges, the attributes [headURL](../dot-language/attributes/head-url.md), [tailURL](../dot-language/attributes/tail-url.md), [labelURL](../dot-language/attributes/label-url.md) and [edgeURL](../dot-language/attributes/edge-url.md) allow control of various parts of an edge.
+For edges, the attributes [headURL](/docs/d/graph-viz/dot-language/attributes/head-url), [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url), [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url) and [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url) allow control of various parts of an edge.
 
 if active areas of two edges overlap, it is unspecified which area dominates.
 
 See also:
 
-  * [edgehref](../dot-language/attributes/edgehref.md), [edgeURL](../dot-language/attributes/edge-url.md)
-  * [headhref](../dot-language/attributes/headhref.md), [headURL](../dot-language/attributes/head-url.md)
-  * [labelhref](../dot-language/attributes/labelhref.md), [labelURL](../dot-language/attributes/label-url.md)
-  * [tailhref](../dot-language/attributes/tailhref.md), [tailURL](../dot-language/attributes/tail-url.md)
-  * [href](../dot-language/attributes/href.md), [URL](../dot-language/attributes/url.md)
+  * [edgehref](/docs/d/graph-viz/dot-language/attributes/edgehref), [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url)
+  * [headhref](/docs/d/graph-viz/dot-language/attributes/headhref), [headURL](/docs/d/graph-viz/dot-language/attributes/head-url)
+  * [labelhref](/docs/d/graph-viz/dot-language/attributes/labelhref), [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url)
+  * [tailhref](/docs/d/graph-viz/dot-language/attributes/tailhref), [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url)
+  * [href](/docs/d/graph-viz/dot-language/attributes/href), [URL](/docs/d/graph-viz/dot-language/attributes/url)
 
 
 
-Example: Van Gogh Paintings with Links 
+Example: Van Gogh Paintings with Links
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -5111,7 +5111,7 @@ Example: Van Gogh Paintings with Links
     "Self-Portrait with Grey Felt Hat" [URL="https://www.vangoghmuseum.nl/en/collection/s0016V1962"]
     "Self-Portrait as a Painter" [URL="https://www.vangoghmuseum.nl/en/collection/s0022V1962"]
   }
-  
+
   subgraph cluster_flowers {
     URL="https://en.wikipedia.org/wiki/Sunflowers_(Van_Gogh_series)"
     label="Flowers"
@@ -5139,11 +5139,11 @@ _Valid on:_
 
 Sets the coordinates of the vertices of the node's polygon, in inches
 
-type: _[pointList](../dot-language/attribute-types/point-list.md)_
+type: _[pointList](/docs/d/graph-viz/dot-language/attribute-types/point-list)_
 
 Used if the node is polygonal, and output is `dot` or `xdot`.
 
-If the node is an ellipse or circle, the [samplepoints](../dot-language/attributes/samplepoints.md) attribute affects the output.
+If the node is an ellipse or circle, the [samplepoints](/docs/d/graph-viz/dot-language/attributes/samplepoints) attribute affects the output.
 
 _Valid on:_
 
@@ -5159,9 +5159,9 @@ _Valid on:_
 
 Clipping window on final drawing
 
-type: _[viewPort](../dot-language/attribute-types/view-port.md), default: `""`_
+type: _[viewPort](/docs/d/graph-viz/dot-language/attribute-types/view-port), default: `""`_
 
-`viewport` supersedes any [size](../dot-language/attributes/size.md) attribute. The width and height of the viewport specify precisely the final size of the output.
+`viewport` supersedes any [size](/docs/d/graph-viz/dot-language/attributes/size) attribute. The width and height of the viewport specify precisely the final size of the output.
 
 _Valid on:_
 
@@ -5175,7 +5175,7 @@ _Valid on:_
 
 Tuning margin of Voronoi technique
 
-type: _[double](../dot-language/attribute-types/double.md), default: `0.05`, minimum: `0.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.05`, minimum: `0.0`_
 
 Factor to scale up drawing to allow margin for expansion in [Voronoi technique](https://en.wikipedia.org/wiki/Voronoi_diagram). `dim' = (1+2*margin)*dim`.
 
@@ -5193,17 +5193,17 @@ _Valid on:_
 
 Weight of edge
 
-type: _[int](../dot-language/attribute-types/int.md) | [double](../dot-language/attribute-types/double.md), default: `1`, minimum: `0(dot,twopi)`, `1(neato,fdp)`_
+type: _[int](/docs/d/graph-viz/dot-language/attribute-types/int) | [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1`, minimum: `0(dot,twopi)`, `1(neato,fdp)`_
 
 In `dot`, the heavier the weight, the shorter, straighter and more vertical the edge is.
 
 For `twopi`, `weight=0` indicates the edge should not be used in constructing a spanning tree from the root.
 
-For other layouts, a larger weight encourages the layout to make the edge length closer to that specified by the [len](../dot-language/attributes/len.md) attribute.
+For other layouts, a larger weight encourages the layout to make the edge length closer to that specified by the [len](/docs/d/graph-viz/dot-language/attributes/len) attribute.
 
 Weights in `dot` must be integers.
 
-Edge Weights 
+Edge Weights
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -5231,9 +5231,9 @@ _Valid on:_
 
 Width of node, in inches
 
-type: _[double](../dot-language/attribute-types/double.md), default: `0.75`, minimum: `0.01`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.75`, minimum: `0.01`_
 
-This is taken as the initial, minimum width of the node. If [fixedsize](../dot-language/attributes/fixedsize.md) is true, this will be the final width of the node. Otherwise, if the node label requires more width to fit, the node's width will be increased to contain the label.
+This is taken as the initial, minimum width of the node. If [fixedsize](/docs/d/graph-viz/dot-language/attributes/fixedsize) is true, this will be the final width of the node. Otherwise, if the node label requires more width to fit, the node's width will be increased to contain the label.
 
 If the output format is `dot`, the value given to `width` will be the final value.
 
@@ -5247,7 +5247,7 @@ If the node shape is regular, the width and height are made identical:
 
 If a value below the minimum value (0.01) is set, it will be rounded up to this minimum.
 
-Width Example 
+Width Example
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -5275,7 +5275,7 @@ _Valid on:_
 
 Determines the version of `xdot` used in output
 
-type: _[string](../dot-language/attribute-types/string.md)_
+type: _[string](/docs/d/graph-viz/dot-language/attribute-types/string)_
 
 Only used for `xdot` output.
 
@@ -5295,19 +5295,19 @@ _Valid on:_
 
 External label for a node or edge
 
-type: _[lblString](../dot-language/attribute-types/lbl-string.md), default: `""`_
+type: _[lblString](/docs/d/graph-viz/dot-language/attribute-types/lbl-string), default: `""`_
 
   * For nodes, the label will be placed outside of the node but near it.
   * For edges, the label will be placed near the center of the edge. This can be useful in dot to avoid the occasional problem when the use of edge labels distorts the layout.
-  * For other layouts, the xlabel attribute can be viewed as a synonym for the [label](../dot-language/attributes/label.md) attribute.
+  * For other layouts, the xlabel attribute can be viewed as a synonym for the [label](/docs/d/graph-viz/dot-language/attributes/label) attribute.
 
 
 
 These labels are added after all nodes and edges have been placed.
 
-The labels will be placed so that they do not overlap any node or label. This means it may not be possible to place all of them. To force placing all of them, set `[forcelabels](../dot-language/attributes/forcelabels.md)=true`.
+The labels will be placed so that they do not overlap any node or label. This means it may not be possible to place all of them. To force placing all of them, set `[forcelabels](/docs/d/graph-viz/dot-language/attributes/forcelabels)=true`.
 
-External Labels on Nodes and Edges 
+External Labels on Nodes and Edges
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">
@@ -5336,7 +5336,7 @@ _Valid on:_
 
 Position of an exterior label, [in points](/doc/info/attrs.html#points)
 
-type: _[point](../dot-language/attribute-types/point.md)_
+type: _[point](/docs/d/graph-viz/dot-language/attribute-types/point)_
 
 The position indicates the center of the label.
 
@@ -5355,13 +5355,13 @@ _Valid on:_
 
 Z-coordinate value for 3D layouts and displays
 
-type: _[double](../dot-language/attribute-types/double.md), default: `0.0`_
+type: _[double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.0`_
 
-**Deprecated:** Use [pos](../dot-language/attributes/pos.md) attribute, along with [dimen](../dot-language/attributes/dimen.md) and/or [dim](../dot-language/attributes/dim.md) to specify dimensions.
+**Deprecated:** Use [pos](/docs/d/graph-viz/dot-language/attributes/pos) attribute, along with [dimen](/docs/d/graph-viz/dot-language/attributes/dimen) and/or [dim](/docs/d/graph-viz/dot-language/attributes/dim) to specify dimensions.
 
-If the graph has [dim](../dot-language/attributes/dim.md) set to 3 (or more), neato will use a node's `z` value for the z coordinate of its initial position if its [pos](../dot-language/attributes/pos.md) attribute is also defined.
+If the graph has [dim](/docs/d/graph-viz/dot-language/attributes/dim) set to 3 (or more), neato will use a node's `z` value for the z coordinate of its initial position if its [pos](/docs/d/graph-viz/dot-language/attributes/pos) attribute is also defined.
 
-Even if no `z` values are specified in the input, it is necessary to declare a `z` attribute for nodes, e.g, using `node[z=""]` in order to get z values on output. Thus, setting `[dim](../dot-language/attributes/dim.md)=3` but not declaring `z` will cause `neato -Tvrml` to layout the graph in 3D but project the layout onto the xy-plane for the rendering. If the `z` attribute is declared, the final rendering will be in 3D.
+Even if no `z` values are specified in the input, it is necessary to declare a `z` attribute for nodes, e.g, using `node[z=""]` in order to get z values on output. Thus, setting `[dim](/docs/d/graph-viz/dot-language/attributes/dim)=3` but not declaring `z` will cause `neato -Tvrml` to layout the graph in 3D but project the layout onto the xy-plane for the rendering. If the `z` attribute is declared, the final rendering will be in 3D.
 
 _Valid on:_
 

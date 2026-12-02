@@ -2,7 +2,7 @@
 
 Specifies layers in which the node, edge or cluster is present
 
-type: [layerRange](../attribute-types/layerRange.md), default: `""`
+type: [layerRange](/docs/d/graph-viz/dot-language/attribute-types/layer-range), default: `""`
 
 _Valid on:_
 

@@ -2,7 +2,7 @@
 
 Specifies the minimum separation between all nodes
 
-type: [double](../attribute-types/double.md), default: `1.0`, minimum: `0.0`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1.0`, minimum: `0.0`
 
 _Valid on:_
 

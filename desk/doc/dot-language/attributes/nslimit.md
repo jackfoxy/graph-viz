@@ -2,7 +2,7 @@
 
 Sets number of iterations in network simplex applications
 
-type: [double](../attribute-types/double.md)
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double)
 
 `nslimit` is used in computing `node x coordinates`.
 

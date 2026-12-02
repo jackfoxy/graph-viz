@@ -2,9 +2,9 @@
 
 Height of node, in inches
 
-type: [double](../attribute-types/double.md), default: `0.5`, minimum: `0.02`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `0.5`, minimum: `0.02`
 
-This is taken as the initial, minimum height of the node. If [fixedsize](fixedsize.md) is true, this will be the final height of the node. Otherwise, if the node label requires more height to fit, the node's height will be increased to contain the label.
+This is taken as the initial, minimum height of the node. If [fixedsize](/docs/d/graph-viz/dot-language/attributes/fixedsize) is true, this will be the final height of the node. Otherwise, if the node label requires more height to fit, the node's height will be increased to contain the label.
 
 If the output format is `dot`, the value given to `height` will be the final value.
 
@@ -36,7 +36,7 @@ Height Example
 
 See also:
 
-  * [width](width.md)
+  * [width](/docs/d/graph-viz/dot-language/attributes/width)
 
 _Valid on:_
 

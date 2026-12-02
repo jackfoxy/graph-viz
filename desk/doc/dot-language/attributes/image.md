@@ -2,7 +2,7 @@
 
 Gives the name of a file containing an image to be displayed inside a node
 
-type: [string](../attribute-types/string.md), default: `""`
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`
 
 The image file must be in one of the recognized [formats](/docs/outputs/#image-formats), typically JPEG, PNG, GIF, BMP, SVG, or Postscript, and be able to be converted into the desired output format.
 
@@ -14,7 +14,7 @@ The file must contain the image size information:
 
 
 
-Unlike with the [shapefile](shapefile.md) attribute, the image is treated as node content rather than the entire node. In particular, an image can be contained in a node of any shape, not just a rectangle.
+Unlike with the [shapefile](/docs/d/graph-viz/dot-language/attributes/shapefile) attribute, the image is treated as node content rather than the entire node. In particular, an image can be contained in a node of any shape, not just a rectangle.
 
 Only paths to local resources are supported. If you want to use a URL to a remote resource, see the [dot_url_resolve.py](https://gitlab.com/graphviz/graphviz/-/blob/main/contrib/dot_url_resolve.py) script.
 

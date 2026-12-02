@@ -1,10 +1,10 @@
 # Color Names
 
-Color names are resolved in the context of a [color scheme](attributes/colorscheme.md). Graphviz currently supports the [X11 scheme](color-names.md#x11), the [SVG scheme](#svg), and the [Brewer schemes](#brewer), with X11 being the default.
+Color names are resolved in the context of a [color scheme](/docs/d/graph-viz/dot-language/attributes/colorscheme). Graphviz currently supports the [X11 scheme](/docs/d/graph-viz/dot-language/color-names#x11), the [SVG scheme](#svg), and the [Brewer schemes](#brewer), with X11 being the default.
 
 Color names are case-insensitive.
 
-In addtition to color names defined by schemes you can also use [custom colors](attribute-types/color.md).
+In addtition to color names defined by schemes you can also use [custom colors](/docs/d/graph-viz/dot-language/attribute-types/color).
 
 The Brewer color schemes below are covered by this [license](#brewer_license).
 

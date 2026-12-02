@@ -2,9 +2,9 @@
 
 Scale layout by factor, to reduce node overlap.
 
-type: [double](../attribute-types/double.md), default: `-4`, minimum: `-1e+10`
+type: [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `-4`, minimum: `-1e+10`
 
-When `[overlap](overlap.md)=prism`, the layout is scaled by this factor, thereby removing a fair amount of node overlap, and making node overlap removal faster and better able to retain the graph's shape.
+When `[overlap](/docs/d/graph-viz/dot-language/attributes/overlap)=prism`, the layout is scaled by this factor, thereby removing a fair amount of node overlap, and making node overlap removal faster and better able to retain the graph's shape.
 
   * If `overlap_scaling` is negative, the layout is scaled by `-1*overlap_scaling` times the average label size.
 
@@ -19,4 +19,4 @@ _Valid on:_
 
 
 
-**Note:** [prism](overlap.md), [neato](/docs/layouts/neato/), [sfdp](/docs/layouts/sfdp/), [fdp](/docs/layouts/fdp/), [circo](/docs/layouts/circo/), [twopi](/docs/layouts/twopi/) only.
+**Note:** [prism](/docs/d/graph-viz/dot-language/attributes/overlap), [neato](/docs/layouts/neato/), [sfdp](/docs/layouts/sfdp/), [fdp](/docs/layouts/fdp/), [circo](/docs/layouts/circo/), [twopi](/docs/layouts/twopi/) only.

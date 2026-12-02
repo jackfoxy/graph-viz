@@ -10,5 +10,5 @@ The rectangle `llx,lly,urx,ury` gives the coordinates, in points, of the lower-l
 
 `rect` is a valid type for:
 
-  * [bb](../attributes/bb.md)
-  * [rects](../attributes/rects.md)
+  * [bb](/docs/d/graph-viz/dot-language/attributes/bb)
+  * [rects](/docs/d/graph-viz/dot-language/attributes/rects)

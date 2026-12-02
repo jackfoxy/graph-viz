@@ -2,9 +2,9 @@
 
 How connected components should be packed
 
-type: [packMode](../attribute-types/packMode.md), default: `node`
+type: [packMode](/docs/d/graph-viz/dot-language/attribute-types/pack-mode), default: `node`
 
-(cf [packMode](../attribute-types/packMode.md)). Note that defining `packmode` will automatically turn on packing as though one had set `pack=true`.
+(cf [packMode](/docs/d/graph-viz/dot-language/attribute-types/pack-mode)). Note that defining `packmode` will automatically turn on packing as though one had set `pack=true`.
 
 _Valid on:_
 

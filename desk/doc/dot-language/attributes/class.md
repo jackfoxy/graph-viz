@@ -2,16 +2,16 @@
 
 Classnames to attach to the node, edge, graph, or cluster's SVG element
 
-type: [string](../attribute-types/string.md), default: `""`
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`
 
-Combine with [stylesheet](stylesheet.md) for styling SVG output using CSS classnames.
+Combine with [stylesheet](/docs/d/graph-viz/dot-language/attributes/stylesheet) for styling SVG output using CSS classnames.
 
 Multiple space-separated classes are supported.
 
 See also:
 
-  * [stylesheet](stylesheet.md)
-  * [id](id.md)
+  * [stylesheet](/docs/d/graph-viz/dot-language/attributes/stylesheet)
+  * [id](/docs/d/graph-viz/dot-language/attributes/id)
 
 
 

@@ -2,13 +2,13 @@
 
 Edge type for drawing arrowheads
 
-type: [dirType](../attribute-types/dirType.md), default: `forward` (directed) , `none` (undirected)
+type: [dirType](/docs/d/graph-viz/dot-language/attribute-types/dir-type), default: `forward` (directed) , `none` (undirected)
 
 Indicates which ends of the edge should be decorated with an arrowhead.
 
-The actual style of the arrowhead can be specified using the [arrowhead](arrowhead.md) and [arrowtail](arrowtail.md) attributes.
+The actual style of the arrowhead can be specified using the [arrowhead](/docs/d/graph-viz/dot-language/attributes/arrowhead) and [arrowtail](/docs/d/graph-viz/dot-language/attributes/arrowtail) attributes.
 
-See [limitation](../attributes.md#undir_note).
+See [limitation](/docs/d/graph-viz/dot-language/attributes#undir_note).
 
 Example
 

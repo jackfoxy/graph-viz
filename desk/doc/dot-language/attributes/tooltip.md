@@ -2,9 +2,9 @@
 
 Tooltip (mouse hover text) attached to the node, edge, cluster, or graph
 
-type: [escString](../attribute-types/escString.md), default: `""`
+type: [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `""`
 
-If `tooltip` is unset, Graphviz will use the object's [label](label.md) if defined.
+If `tooltip` is unset, Graphviz will use the object's [label](/docs/d/graph-viz/dot-language/attributes/label) if defined.
 
 Note that if the `label` is a record specification or an HTML-like label, the resulting tooltip may be unhelpful. In this case, if tooltips will be generated, the user should set a `tooltip` attribute explicitly.
 
@@ -31,10 +31,10 @@ Tooltips
 
 See also:
 
-  * [edgetooltip](edgetooltip.md).
-  * [headtooltip](headtooltip.md).
-  * [labeltooltip](labeltooltip.md).
-  * [tailtooltip](tailtooltip.md).
+  * [edgetooltip](/docs/d/graph-viz/dot-language/attributes/edgetooltip).
+  * [headtooltip](/docs/d/graph-viz/dot-language/attributes/headtooltip).
+  * [labeltooltip](/docs/d/graph-viz/dot-language/attributes/labeltooltip).
+  * [tailtooltip](/docs/d/graph-viz/dot-language/attributes/tailtooltip).
 
 _Valid on:_
 

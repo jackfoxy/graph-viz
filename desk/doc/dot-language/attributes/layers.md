@@ -2,7 +2,7 @@
 
 A linearly ordered list of layer names attached to the graph
 
-type: [layerList](../attribute-types/layerList.md), default: `""`
+type: [layerList](/docs/d/graph-viz/dot-language/attribute-types/layer-list), default: `""`
 
 The graph is then output in separate layers. Only those components belonging to the current output layer appear.
 

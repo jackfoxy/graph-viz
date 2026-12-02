@@ -1,7 +1,7 @@
 # Keyboard shortcuts
 
 Graph Viz's own shortcuts. The editor's are in
-**[Ace editor keys](ace-keys.md)**.
+**[Ace editor keys](/docs/d/graph-viz/keyboard/ace-keys)**.
 
 ## Graph Viz
 
@@ -50,16 +50,16 @@ same table at load: no binding is written into the markup.
 ## Ace editor
 
 The DOT source pane uses the vendored Ace editor. Its full default keymap
-is in **[Ace editor keys](ace-keys.md)**, generated from the same manifest
+is in **[Ace editor keys](/docs/d/graph-viz/keyboard/ace-keys)**, generated from the same manifest
 the cross-app conflict gate reads. **Settings → Keybindings** selects the
 default or the Vim keymap.
 
 ## Dialogs
 
 Help and Settings navigate the same way in every app on this shell; see
-**[Dialog keyboard contract](modal-keys.md)**.
+**[Dialog keyboard contract](/docs/d/graph-viz/keyboard/modal-keys)**.
 
 ## Policy
 
 Why a chord is or is not available, and what it may displace:
-**[Key policy](key-policy.md)**.
+**[Key policy](/docs/d/graph-viz/keyboard/key-policy)**.

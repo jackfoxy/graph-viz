@@ -2,13 +2,13 @@
 
 Weight of edge
 
-type: [int](../attribute-types/int.md) | [double](../attribute-types/double.md), default: `1`, minimum: `0(dot,twopi)`, `1(neato,fdp)`
+type: [int](/docs/d/graph-viz/dot-language/attribute-types/int) | [double](/docs/d/graph-viz/dot-language/attribute-types/double), default: `1`, minimum: `0(dot,twopi)`, `1(neato,fdp)`
 
 In `dot`, the heavier the weight, the shorter, straighter and more vertical the edge is.
 
 For `twopi`, `weight=0` indicates the edge should not be used in constructing a spanning tree from the root.
 
-For other layouts, a larger weight encourages the layout to make the edge length closer to that specified by the [len](len.md) attribute.
+For other layouts, a larger weight encourages the layout to make the edge length closer to that specified by the [len](/docs/d/graph-viz/dot-language/attributes/len) attribute.
 
 Weights in `dot` must be integers.
 

@@ -19,4 +19,4 @@ These specify the 8 row or column major orders for traversing a rectangular arra
 
 `pagedir` is a valid type for:
 
-  * [pagedir](../attributes/pagedir.md)
+  * [pagedir](/docs/d/graph-viz/dot-language/attributes/pagedir)

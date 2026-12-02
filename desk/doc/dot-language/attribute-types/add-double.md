@@ -1,6 +1,6 @@
 # addDouble
 
-A [double](double.md) with an optional prefix `'+'`.
+A [double](/docs/d/graph-viz/dot-language/attribute-types/double) with an optional prefix `'+'`.
 
 If prefixed with `+`, the double becomes an addition from the default.
 
@@ -8,5 +8,5 @@ If prefixed with `+`, the double becomes an addition from the default.
 
 `addDouble` is a valid type for:
 
-  * [esep](../attributes/esep.md)
-  * [sep](../attributes/sep.md)
+  * [esep](/docs/d/graph-viz/dot-language/attributes/esep)
+  * [sep](/docs/d/graph-viz/dot-language/attributes/sep)

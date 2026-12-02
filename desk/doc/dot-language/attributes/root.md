@@ -2,7 +2,7 @@
 
 Specifies nodes to be used as the center of the layout
 
-type: [string](../attribute-types/string.md) | [bool](../attribute-types/bool.md), default: `<none>` (graphs) , `false` (nodes)
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string) | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `<none>` (graphs) , `false` (nodes)
 
 The center of the layout will be the root of the generated spanning tree.
 

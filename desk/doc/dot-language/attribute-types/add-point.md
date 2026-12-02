@@ -1,6 +1,6 @@
 # addPoint
 
-A [point](point.md) with an optional prefix `+`.
+A [point](/docs/d/graph-viz/dot-language/attribute-types/point) with an optional prefix `+`.
 
 If prefixed with `+`, the point becomes a vector addition from the default.
 
@@ -8,5 +8,5 @@ If prefixed with `+`, the point becomes a vector addition from the default.
 
 `addPoint` is a valid type for:
 
-  * [esep](../attributes/esep.md)
-  * [sep](../attributes/sep.md)
+  * [esep](/docs/d/graph-viz/dot-language/attributes/esep)
+  * [sep](/docs/d/graph-viz/dot-language/attributes/sep)

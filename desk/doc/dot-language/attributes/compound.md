@@ -2,9 +2,9 @@
 
 If true, allow edges between clusters
 
-type: [bool](../attribute-types/bool.md), default: `false`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`
 
-See [lhead](lhead.md) and [ltail](ltail.md).
+See [lhead](/docs/d/graph-viz/dot-language/attributes/lhead) and [ltail](/docs/d/graph-viz/dot-language/attributes/ltail).
 
 <div style="position: relative;">
   <button type="button" aria-label="Copy DOT source" title="Copy DOT source" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('code').textContent)" style="position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid currentColor; border-radius: 0.25rem; background: Canvas; color: CanvasText; cursor: pointer;">

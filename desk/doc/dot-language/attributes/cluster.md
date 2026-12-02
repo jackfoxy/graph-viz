@@ -2,7 +2,7 @@
 
 Whether the subgraph is a cluster
 
-type: [bool](../attribute-types/bool.md), default: `false`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`
 
 Subgraph clusters are rendered differently, e.g. [dot](/docs/layouts/dot/) renders a box around subgraph clusters, but doesn't draw a box around non-subgraph clusters.
 

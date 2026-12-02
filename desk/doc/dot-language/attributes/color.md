@@ -2,11 +2,11 @@
 
 Basic drawing color for graphics, not text
 
-type: [color](../attribute-types/color.md) | [colorList](../attribute-types/colorList.md), default: `black`
+type: [color](/docs/d/graph-viz/dot-language/attribute-types/color) | [colorList](/docs/d/graph-viz/dot-language/attribute-types/color-list), default: `black`
 
-For the latter, use the [fontcolor](fontcolor.md) attribute.
+For the latter, use the [fontcolor](/docs/d/graph-viz/dot-language/attributes/fontcolor) attribute.
 
-For edges, the value can either be a single color or a [colorList](../attribute-types/colorList.md).
+For edges, the value can either be a single color or a [colorList](/docs/d/graph-viz/dot-language/attribute-types/color-list).
 
 In the latter case, if `colorList` has no fractions, the edge is drawn using parallel splines or lines, one for each color in the list, in the order given.
 
@@ -59,7 +59,7 @@ yields:
 
 See also:
 
-  * [colorscheme](colorscheme.md)
+  * [colorscheme](/docs/d/graph-viz/dot-language/attributes/colorscheme)
 
 _Valid on:_
 

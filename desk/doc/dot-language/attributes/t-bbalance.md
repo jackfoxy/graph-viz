@@ -1,18 +1,18 @@
 # TBbalance
 
-Which [rank](rank.md) to move floating (loose) nodes to
+Which [rank](/docs/d/graph-viz/dot-language/attributes/rank) to move floating (loose) nodes to
 
-type: [string](../attribute-types/string.md), default: `''`
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `''`
 
 Valid options:
 
-  * `"min"`: Move floating (loose) nodes to minimum [rank](rank.md).
-  * `"max"`: Move floating (loose) nodes to maximum [rank](rank.md).
+  * `"min"`: Move floating (loose) nodes to minimum [rank](/docs/d/graph-viz/dot-language/attributes/rank).
+  * `"max"`: Move floating (loose) nodes to maximum [rank](/docs/d/graph-viz/dot-language/attributes/rank).
   * Otherwise, floating nodes are placed anywhere.
 
 
 
-Despite the name `TBbalance` ("Top-Bottom Balance"), this also works with left-right ranks, e.g. [rankdir=LR](rankdir.md).
+Despite the name `TBbalance` ("Top-Bottom Balance"), this also works with left-right ranks, e.g. [rankdir=LR](/docs/d/graph-viz/dot-language/attributes/rankdir).
 
 Examples:
 

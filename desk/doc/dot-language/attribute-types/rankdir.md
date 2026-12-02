@@ -15,4 +15,4 @@ Corresponding to directed graphs drawn from top to bottom, from left to right, f
 
 `rankdir` is a valid type for:
 
-  * [rankdir](../attributes/rankdir.md)
+  * [rankdir](/docs/d/graph-viz/dot-language/attributes/rankdir)

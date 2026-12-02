@@ -2,23 +2,23 @@
 
 Hyperlinks incorporated into device-dependent output
 
-type: [escString](../attribute-types/escString.md), default: `<none>`
+type: [escString](/docs/d/graph-viz/dot-language/attribute-types/esc-string), default: `<none>`
 
 At present, used in `ps2`, `cmap`, `i*map` and `svg` formats. For all these formats, URLs can be attached to nodes, edges and clusters. URL attributes can also be attached to the root graph in `ps2`, `cmap` and `i*map` formats. This serves as the base URL for relative URLs in the former, and as the default image map file in the latter.
 
 For `svg`, `cmapx` and `imap` output, the active area for a node is its visible image. For example, an unfilled node with no drawn boundary will only be active on its label. For other output, the active area is its bounding box. The active area for a cluster is its bounding box. For edges, the active areas are small circles where the edge contacts its head and tail nodes. In addition, for `svg`, `cmapx` and `imap`, the active area includes a thin polygon approximating the edge. The circles may overlap the related node, and the edge URL dominates. If the edge has a label, this will also be active. Finally, if the edge has a head or tail label, this will also be active.
 
-For edges, the attributes [headURL](head-url.md), [tailURL](tail-url.md), [labelURL](label-url.md) and [edgeURL](edge-url.md) allow control of various parts of an edge.
+For edges, the attributes [headURL](/docs/d/graph-viz/dot-language/attributes/head-url), [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url), [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url) and [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url) allow control of various parts of an edge.
 
 if active areas of two edges overlap, it is unspecified which area dominates.
 
 See also:
 
-  * [edgehref](edgehref.md), [edgeURL](edge-url.md)
-  * [headhref](headhref.md), [headURL](head-url.md)
-  * [labelhref](labelhref.md), [labelURL](label-url.md)
-  * [tailhref](tailhref.md), [tailURL](tail-url.md)
-  * [href](href.md), [URL](url.md)
+  * [edgehref](/docs/d/graph-viz/dot-language/attributes/edgehref), [edgeURL](/docs/d/graph-viz/dot-language/attributes/edge-url)
+  * [headhref](/docs/d/graph-viz/dot-language/attributes/headhref), [headURL](/docs/d/graph-viz/dot-language/attributes/head-url)
+  * [labelhref](/docs/d/graph-viz/dot-language/attributes/labelhref), [labelURL](/docs/d/graph-viz/dot-language/attributes/label-url)
+  * [tailhref](/docs/d/graph-viz/dot-language/attributes/tailhref), [tailURL](/docs/d/graph-viz/dot-language/attributes/tail-url)
+  * [href](/docs/d/graph-viz/dot-language/attributes/href), [URL](/docs/d/graph-viz/dot-language/attributes/url)
 
 
 

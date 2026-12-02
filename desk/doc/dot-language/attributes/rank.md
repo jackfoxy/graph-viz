@@ -2,7 +2,7 @@
 
 Rank constraints on the nodes in a subgraph
 
-type: [rankType](../attribute-types/rankType.md)
+type: [rankType](/docs/d/graph-viz/dot-language/attribute-types/rank-type)
 
   * If `rank="same"`, all nodes are placed on the same rank.
   * If `rank="min"`, all nodes are placed on the minimum rank.

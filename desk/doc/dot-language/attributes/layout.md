@@ -2,7 +2,7 @@
 
 Which [layout engine](/docs/layouts/) to use
 
-type: [string](../attribute-types/string.md), default: `""`
+type: [string](/docs/d/graph-viz/dot-language/attribute-types/string), default: `""`
 
 Specifies the name of the [layout engine](/docs/layouts/) to use, such as `dot` or `neato`.
 

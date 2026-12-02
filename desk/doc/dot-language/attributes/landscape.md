@@ -2,9 +2,9 @@
 
 If true, the graph is rendered in landscape mode
 
-type: [bool](../attribute-types/bool.md), default: `false`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `false`
 
-Synonymous with `[rotate](rotate.md)=90` or `[orientation](orientation.md)=landscape`.
+Synonymous with `[rotate](/docs/d/graph-viz/dot-language/attributes/rotate)=90` or `[orientation](/docs/d/graph-viz/dot-language/attributes/orientation)=landscape`.
 
 Rotations
 
@@ -23,8 +23,8 @@ Rotations
 
 See also:
 
-  * [rotate](rotate.md)
-  * [orientation](orientation.md)
+  * [rotate](/docs/d/graph-viz/dot-language/attributes/rotate)
+  * [orientation](/docs/d/graph-viz/dot-language/attributes/orientation)
 
 _Valid on:_
 

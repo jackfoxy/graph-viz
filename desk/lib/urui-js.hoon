@@ -1733,11 +1733,18 @@
   let explorerOrder = [...permanentViews];
   const docsTabs = [];
   let nextDocs = 1;
+  //  A closed docs tab keeps its panel, hidden in place, so reopening
+  //  the same page skips the reload.  Removing or moving an iframe
+  //  discards its page, so the panel never leaves the DOM; the tab's
+  //  button is detached and kept with it.  Keyed by path, oldest first.
+  const closedDocs = new Map();
+  const closedDocsLimit = 5;
   const refTabs = [];
   let nextRef = 1;
   let docsAvailable = null;
   let docsCheckPending = false;
   let docsTreeLoaded = false;
+  let docsVersion = '';
   let contextTarget = {};
 
   //  the permanent views come from the page; the strip's reorder keys
@@ -1790,7 +1797,7 @@
     if (selectedDocs && docsAvailable === true) {
       const frame = document.querySelector(`#${selectedDocs.id}-panel iframe`);
       if (frame && !frame.getAttribute('src')) {
-        frame.src = `${docsRoot}${selectedDocs.path}`;
+        frame.src = docsHref(selectedDocs.path);
       }
     }
     if (focus) {
@@ -1863,7 +1870,12 @@
     const links = frame.contentDocument?.querySelectorAll('a[href]') || [];
     for (const link of links) {
       if (!/^https?:$/.test(link.protocol)) continue;
-      if (link.origin === window.location.origin) continue;
+      if (link.origin === window.location.origin) {
+        //  links the page itself renders, its own navigation included
+        const page = docsRoot && link.pathname.startsWith(docsRoot);
+        if (docsVersion && page && !link.search) link.search = docsQuery();
+        continue;
+      }
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
     }
@@ -1981,6 +1993,7 @@
     for (const node of explorerPanelHost().querySelectorAll(panels)) {
       node.remove();
     }
+    if (docs) closedDocs.clear();
     for (const tab of docs ? docsTabs : refTabs) {
       createExplorerTab(tab, variant);
     }
@@ -1994,10 +2007,16 @@
     const tab = list[index];
     const wasActive = explorerView === id;
     const orderIndex = explorerOrder.indexOf(id);
-    document.querySelector(
+    const wrapper = document.querySelector(
       `[data-${variant === 'docs' ? 'docs' : 'ref'}-tab="${id}"]`
-    )?.remove();
-    document.querySelector(`#${id}-panel`)?.remove();
+    );
+    wrapper?.remove();
+    const panel = document.querySelector(`#${id}-panel`);
+    if (variant === 'docs' && wrapper && panel) {
+      keepClosedDocs(tab, wrapper, panel);
+    } else {
+      panel?.remove();
+    }
     list.splice(index, 1);
     explorerOrder = explorerOrder.filter((tabId) => tabId !== id);
     if (wasActive) {
@@ -2007,6 +2026,19 @@
       setExplorerView(neighbor || '', true);
     }
     return {tab, wasActive};
+  }
+
+  function keepClosedDocs(tab, wrapper, panel) {
+    panel.hidden = true;
+    const prior = closedDocs.get(tab.path);
+    if (prior && prior.panel !== panel) prior.panel.remove();
+    closedDocs.delete(tab.path);
+    closedDocs.set(tab.path, {tab, wrapper, panel});
+    while (closedDocs.size > closedDocsLimit) {
+      const [oldest, kept] = closedDocs.entries().next().value;
+      kept.panel.remove();
+      closedDocs.delete(oldest);
+    }
   }
 
   function closeDocsTab(id) {
@@ -2021,6 +2053,17 @@
     if (existing) {
       setHelpOpen(false);
       setExplorerView(existing.id, true);
+      return;
+    }
+    const kept = closedDocs.get(path);
+    if (kept) {
+      closedDocs.delete(path);
+      docsTabs.push(kept.tab);
+      explorerOrder.push(kept.tab.id);
+      elements.explorerTabs.append(kept.wrapper);
+      syncExplorerTabOrder();
+      setHelpOpen(false);
+      setExplorerView(kept.tab.id, true);
       return;
     }
     const tab = {id: `docs-${nextDocs++}`, title, path};
@@ -2140,6 +2183,20 @@
   // spaces per level, one nesting deep), and rendered as the collapsible
   // nav the help panel's docs tab shows.  Only the iframe a leaf opens
   // uses `config.docsRoot`.
+  //
+  // An `x-docs-version` header on `doc.toc` names the documentation's
+  // current revision.  Every page address under `docsRoot` then carries
+  // it as `?v=`, so a new revision is a new address: a plain reload
+  // misses every browser and server cache.  Without the header,
+  // addresses stay bare.
+
+  function docsQuery() {
+    return docsVersion ? `?v=${encodeURIComponent(docsVersion)}` : '';
+  }
+
+  function docsHref(path) {
+    return `${docsRoot}${path}${docsQuery()}`;
+  }
 
   function parseDocsToc(source) {
     const root = [];
@@ -2190,7 +2247,7 @@
       const docPath = path.join('/');
       const link = document.createElement('a');
       link.className = 'docs-help-link';
-      link.href = `${docsRoot}${docPath}`;
+      link.href = docsHref(docPath);
       link.dataset.docPath = docPath;
       link.textContent = entry.title;
       link.addEventListener('click', (event) => {
@@ -2211,6 +2268,7 @@
       });
       const contentType = response.headers.get('content-type') || '';
       if (!response.ok || !contentType.includes('text/plain')) return false;
+      docsVersion = response.headers.get('x-docs-version') || '';
       const entries = parseDocsToc(await response.text());
       if (!entries.length) return false;
       const tree = document.createDocumentFragment();

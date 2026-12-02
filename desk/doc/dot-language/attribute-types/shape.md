@@ -16,4 +16,4 @@ The record-based shape has largely been superseded and greatly generalized by [H
 
 `shape` is a valid type for:
 
-  * [shape](../attributes/shape.md)
+  * [shape](/docs/d/graph-viz/dot-language/attributes/shape)

@@ -2,9 +2,9 @@
 
 Label center position
 
-type: [point](../attribute-types/point.md)
+type: [point](/docs/d/graph-viz/dot-language/attribute-types/point)
 
-Label center position, [in points](../attributes.md#points).
+Label center position, [in points](/docs/d/graph-viz/dot-language/attributes#points).
 
 _Valid on:_
 

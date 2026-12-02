@@ -2,7 +2,7 @@
 
 If false, the edge is not used in ranking the nodes
 
-type: [bool](../attribute-types/bool.md), default: `true`
+type: [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `true`
 
 For example in the graph:
 

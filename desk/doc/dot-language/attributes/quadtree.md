@@ -2,7 +2,7 @@
 
 Quadtree scheme to use
 
-type: [quadType](../attribute-types/quadType.md) | [bool](../attribute-types/bool.md), default: `normal`
+type: [quadType](/docs/d/graph-viz/dot-language/attribute-types/quad-type) | [bool](/docs/d/graph-viz/dot-language/attribute-types/bool), default: `normal`
 
   * `quadtree=true` aliases `quadtree=normal`
   * `quadtree=false` aliases `quadtree=none`

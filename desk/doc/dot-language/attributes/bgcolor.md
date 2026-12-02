@@ -2,13 +2,13 @@
 
 Canvas background color
 
-type: [color](../attribute-types/color.md) | [colorList](../attribute-types/colorList.md), default: `<none>`
+type: [color](/docs/d/graph-viz/dot-language/attribute-types/color) | [colorList](/docs/d/graph-viz/dot-language/attribute-types/color-list), default: `<none>`
 
 When attached to the root graph, this color is used as the background for entire canvas.
 
-When a cluster attribute, it is used as the initial background for the cluster. If a cluster has a filled [style](style.md), the cluster's [fillcolor](fillcolor.md) will overlay the background color.
+When a cluster attribute, it is used as the initial background for the cluster. If a cluster has a filled [style](/docs/d/graph-viz/dot-language/attributes/style), the cluster's [fillcolor](/docs/d/graph-viz/dot-language/attributes/fillcolor) will overlay the background color.
 
-If the value is a [colorList](../attribute-types/colorList.md), a gradient fill is used. By default, this is a linear fill; setting `[style](style.md)=radial` will cause a radial fill. Only two colors are used. If the second color (after a colon) is missing, the default color is used for it. See also the [gradientangle](gradientangle.md) attribute for setting the gradient angle.
+If the value is a [colorList](/docs/d/graph-viz/dot-language/attribute-types/color-list), a gradient fill is used. By default, this is a linear fill; setting `[style](/docs/d/graph-viz/dot-language/attributes/style)=radial` will cause a radial fill. Only two colors are used. If the second color (after a colon) is missing, the default color is used for it. See also the [gradientangle](/docs/d/graph-viz/dot-language/attributes/gradientangle) attribute for setting the gradient angle.
 
 For certain output formats, such as PostScript, no fill is done for the root graph unless `bgcolor` is explicitly set.
 
