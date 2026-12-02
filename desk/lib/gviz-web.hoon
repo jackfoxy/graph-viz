@@ -56,6 +56,8 @@
               actions=~[%open %save %save-as %copy %ref]
               refs=&
               share=`['dot' 12.288 16.384]
+              kinds=~
+              modes=~
           ==
           :*  name=%svg
               noun='SVG'
@@ -66,6 +68,8 @@
               actions=~[%open %save %save-as %copy %ref]
               refs=&
               share=~
+              kinds=~
+              modes=~
           ==
       ==
       ~[[%dot-files %dot ~] [%svg-files %svg ~]]
