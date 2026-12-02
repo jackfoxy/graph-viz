@@ -58,6 +58,7 @@
               share=`['dot' 12.288 16.384]
               kinds=~
               modes=~
+              live=|
           ==
           :*  name=%svg
               noun='SVG'
@@ -70,6 +71,7 @@
               share=~
               kinds=~
               modes=~
+              live=|
           ==
       ==
       ~[[%dot-files %dot ~] [%svg-files %svg ~]]
